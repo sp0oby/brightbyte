@@ -13,8 +13,9 @@
   "body_font": "Andika-Regular.ttf",
   "body_bold_font": "Andika-Bold.ttf",
 
+  "_story_font_decision": "Fraunces Soft is the Brightbyte story font, decided by the owner 2026-11-17. Use it for every story book. An early-reader line (kids reading on their own) may get its own setting later.",
   "_story_font_options": {
-    "BBStory-Fraunces.ttf": "A - Fraunces Soft: warm storybook serif (chosen)",
+    "BBStory-Fraunces.ttf": "A - Fraunces Soft: warm storybook serif (THE BRAND STORY FONT)",
     "BBStory-Literata.ttf": "B - Literata: classic book serif",
     "BBStory-Nunito.ttf": "C - Nunito: rounded friendly sans",
     "Andika-Regular.ttf": "D - Andika: early-reader sans"

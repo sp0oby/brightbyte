@@ -63,8 +63,8 @@ Defined in `book_team.py`.
 - **Characters:** model sheets in `brand/refs/` (Pip, Remi). Reusable art in `brand/art/`.
 - **Style:** soft painterly retro-futurism, mint · peach · warm gold.
 - **Voice:** `brand/voice.md` (banned AI phrases, before/after examples).
-- **Typography:** `brand/typography.json`. Story text **Fraunces Soft 21 pt** (never shrunk; long
-  text gets trimmed), titles **Lilita One**, notes **Andika**. Change a font there and every new book follows.
+- **Typography (decided):** `brand/typography.json`. Story text **Fraunces Soft 21 pt** (never
+  shrunk; long text gets trimmed), titles **Lilita One**, notes **Andika**.
 - **Formats:** coloring 8.5×11 B&W · picture book 8.5×8.5 premium color, full bleed.
 
 ---
@@ -92,8 +92,9 @@ _archive/               <- old tests and drafts (safe to ignore)
 - Pilots are tests. Don't publish them; make full-length books.
 
 ## Next steps
-1. **Set up your KDP account** (bank + tax info). See SETUP.md.
-2. **Decide the story font:** keep Fraunces Soft (A), or switch to Nunito (C) in `brand/typography.json`.
+1. ✅ **KDP account created.** Make sure the bank account and tax interview are finished in
+   kdp.amazon.com → Your Account (both are required before you can publish).
+2. ✅ **Story font decided: Fraunces Soft** for every story book.
 3. **Pick the first real picture book.** Suggestion: your idea **"Remi and the AI Bot"** (how Remi
    meets Pip) as book #1 of the series, then the Wi-Fi mystery as #2.
 4. **Make a full 40-page coloring book.**

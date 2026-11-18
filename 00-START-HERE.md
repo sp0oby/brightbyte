@@ -55,7 +55,38 @@ AI spend uses the Anthropic API key in `.env`.
 
 The agents never post, upload, email or start ads. Those are always your steps.
 
-## The team (18 agents)
+## The website (brightbytestudio.com)
+The home of the whole series, in `website/`: a picture book you scroll. Meet Remi and Pip ("Let's find
+out!"), a walk through Remi's house where Pip shows the clever machine in each room, "One book. One
+big idea.", the bookshelf with a look inside, Pip's Mail Club at dusk, and The End. Plus `/free/`
+(free printables), `/privacy/` and a 404 page. Built with GSAP; it stays still for visitors who
+turn motion off, and works on phones.
+- **See it locally:** `.venv\Scripts\python.exe -m http.server 8790 --directory website`, then open
+  http://localhost:8790
+- **Publish it:** see SETUP.md, "Website on Vercel" (one command each time).
+- **The only file you edit:** `website/assets/js/config.js`: the Kit form number and each book's
+  Amazon link. Until they're filled in, the sign-up says "opens very soon" and sends nothing, and the
+  book button says "Coming soon to Amazon".
+- **Add a new book or new art:** add it to `tools/build_website_assets.py` and run it; add the book to
+  the shelf in `website/index.html`.
+- Book back pages now end with "Free coloring pages and activities: brightbytestudio.com/free"
+  (from `brand/site.json`).
+
+## Pip's Mail Club (monthly goodies)
+A free monthly email for **grown-ups** (parents and teachers; never children). Each month's pack is a
+letter from Pip, a coloring page and an activity sheet, all built around one big idea.
+1. In the Studio's **Pip's Mail Club** card, pick the month (an optional topic too) and click
+   **Make this month's goodies** twice. Cost: ~1–2 Higgsfield credits + up to $4 AI, about 10–15 min.
+   (Terminal: `.venv\Scripts\python.exe book_team.py --goodies --month 2026-12`)
+2. The team writes it, draws the coloring page, checks the art and words, and builds
+   `goodies/<YYYY-MM>/`: `goodies_pack.pdf` (3 pages), `coloring_page.pdf`, `activity_sheet.pdf`,
+   `email.md`. It also copies the pack to `website/club/<month>-<random>/goodies_pack.pdf`.
+3. **You:** publish the website (SETUP.md, "Website on Vercel") so the pack's link works.
+4. **You:** open **✉ Email draft** in the card, copy the subject, preview text and email into a
+   Kit broadcast, read it over, and send. The agents never send email.
+The site address comes from `brand/site.json` (`url`). Months never repeat an idea.
+
+## The team (19 agents)
 
 **Showrunner** (lead, plans and delegates) ·
 Story: **Concept Editor**, **Story Architect**, **Author**, **Line Editor** (makes every word sound
@@ -65,7 +96,8 @@ Art: **Art Director**, **Illustrator**, **Page Artist** (coloring), **Art Critic
 Production: **Layout**, **Page Check** (looks at every finished page), **Cover**, **Preflight** ·
 Publishing: **Amazon Listing** ·
 Marketing: **Strategist**, **Videographer**, **Marketing Check** (on cheaper models; video uses the
-cheapest Higgsfield model, Grok Lite, with Kling Turbo only as a fallback).
+cheapest Higgsfield model, Grok Lite, with Kling Turbo only as a fallback) ·
+Mail Club: **Goodies Maker** (the monthly pack and email draft).
 Defined in `book_team.py`.
 
 ## How every story teaches (the rules are in `book_team.py`, TEACHING_RULES)
@@ -106,6 +138,8 @@ the reader · Remi uses the idea on something new at the end · easy words, one 
 ```
 Brightbyte Studio.bat   <- double-click to start
 books/                  <- one folder per book (art, PDFs, KDP listing, previews, run log)
+goodies/                <- Pip's Mail Club: one folder per month (pack PDFs, email draft)
+website/                <- brightbytestudio.com (publish with: npx vercel --prod)
 brand/                  <- refs, art, fonts, voice.md, typography.json
 tools/                  <- print tools: interior, cover, preflight, preview (+ Higgsfield API fallback)
 studio/ + studio_server.py  <- the Studio

@@ -1,0 +1,67 @@
+{
+  "sizes": {
+    "logo": [
+      1400,
+      621
+    ],
+    "pip-remi-wave": [
+      1300,
+      1291
+    ],
+    "pip-wave": [
+      625,
+      900
+    ],
+    "remi-wave": [
+      464,
+      900
+    ],
+    "pip-listen": [
+      612,
+      1000
+    ],
+    "pip-sure": [
+      660,
+      1000
+    ],
+    "pip-letter": [
+      562,
+      1000
+    ],
+    "remi-binoculars": [
+      563,
+      1000
+    ],
+    "robin": [
+      474,
+      560
+    ],
+    "robin-grumpy": [
+      560,
+      553
+    ],
+    "mockingbird": [
+      700,
+      666
+    ],
+    "pip-remi-reading": [
+      1177,
+      1200
+    ],
+    "house": [
+      2400,
+      1357
+    ],
+    "remi-and-the-ai-bot/cover": [
+      1100,
+      1100
+    ]
+  },
+  "shelf": [
+    {
+      "slug": "remi-and-the-ai-bot",
+      "title": "Remi and the AI Bot",
+      "big_idea": "Pip guesses. People check."
+    }
+  ]
+}

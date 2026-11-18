@@ -40,6 +40,15 @@ CREAM = (1.0, 0.965, 0.90)
 TEXT_SIZE = 19
 
 
+def brand_site():
+    """brand/site.json (the website address), or {} if the brand has no website yet."""
+    p = ART.parent / "site.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+
+
 def trim_box(page_no):
     """(x, y, w, h) of the TRIMMED page inside the bleed page. Odd = right-hand page."""
     x = 0 if page_no % 2 == 1 else BLEED * inch
@@ -346,9 +355,13 @@ def main(book_dir):
     for k, (img, name, bio) in enumerate(bios):
         cx = x + k * (colw + 0.4 * inch)
         if img.exists():
-            place_image(c, img, cx, y + 2.0 * inch, colw, h - 3.0 * inch, mask="auto")
-        centered(c, [name], DISPLAY, 24, cx + colw / 2, y + 1.7 * inch)
-        centered(c, simpleSplit(bio, BODY, 13.5, colw), BODY, 13.5, cx + colw / 2, y + 1.3 * inch, color=SOFT)
+            place_image(c, img, cx, y + 2.2 * inch, colw, h - 3.2 * inch, mask="auto")
+        centered(c, [name], DISPLAY, 24, cx + colw / 2, y + 1.9 * inch)
+        centered(c, simpleSplit(bio, BODY, 13.5, colw), BODY, 13.5, cx + colw / 2, y + 1.5 * inch, color=SOFT)
+    site = brand_site()
+    if site.get("display"):  # the free printables live on the brand website
+        centered(c, [f"Free coloring pages and activities: {site['display']}{site.get('free_path', '/free')}"],
+                 BODY_BOLD, 12, x + w / 2, y + 0.22 * inch, color=INK)
     backmatter.append("meet")
     done()
 

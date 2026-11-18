@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /club/
+Sitemap: https://brightbytestudio.com/sitemap.xml

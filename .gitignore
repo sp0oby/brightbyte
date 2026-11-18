@@ -24,3 +24,10 @@ books/**/*.mp4
 books/**/.thumbs/
 books/**/print/
 books/**/preview/
+
+# --- Pip's Mail Club months: goodies.json, email.md and run_log.jsonl stay versioned ---
+goodies/**/*.png
+goodies/**/*.pdf
+goodies/**/.thumbs/
+goodies/**/preview/
+# website/club/<month>-<id>/goodies_pack.pdf IS committed: Vercel serves it to subscribers.

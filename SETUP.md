@@ -31,6 +31,37 @@ Double-click **`Brightbyte Studio.bat`** → http://127.0.0.1:8787. See `00-STAR
 
 ---
 
+## Website on Vercel (you do this part)
+The website is the `website` folder. Vercel hosts it for free.
+
+**First time (about 15 minutes):**
+1. Open a terminal in `C:\Users\brand\OneDrive\Desktop\Brightbyte\website` and run `npx vercel login`.
+   It opens your browser; sign in or create a free Vercel account there.
+2. Run `npx vercel --prod`. Answer: set up and deploy **yes**, your account as the scope, link to an
+   existing project **no**, project name **brightbyte-website**, directory **./** (the defaults are fine).
+   It prints a web address like `brightbyte-website.vercel.app`. Open it and look.
+3. In vercel.com → the project → **Settings → Domains**, add `brightbytestudio.com` and
+   `www.brightbytestudio.com`. Vercel shows the exact DNS records to add; put them in at the company
+   where you bought the domain. It can take from minutes to a few hours to go live.
+
+**Every time something changes** (a new month of goodies, a new book, an Amazon link):
+run `npx vercel --prod` in the `website` folder again.
+
+## Pip's Mail Club on Kit (you do this part)
+1. Create a free account at kit.com. Kit asks for a mailing address to print at the bottom of every
+   email (US anti-spam law). A PO box works if you don't want to use your home address.
+2. In Kit, make a **Form** (inline). Turn on the confirmation email (double opt-in). In the form's
+   settings, say it's for grown-ups. Optional: set the confirmation email's download to this month's
+   `goodies_pack.pdf`.
+3. Find the form's number (in its embed code: `app.kit.com/forms/<number>/...`) and paste it into
+   `website/assets/js/config.js` as `kitFormId: "<number>"`. Publish the website again.
+4. Sign up yourself on the live site to test it.
+5. **Each month:** Studio → Pip's Mail Club → **Make this month's goodies** → read the pack →
+   publish the website → in Kit, **Broadcasts → New**, paste the subject, preview text and email from
+   the Studio's **Email draft** → send yourself a test → send.
+
+---
+
 ## Troubleshooting
 | Problem | Fix |
 |---|---|

@@ -26,6 +26,7 @@ from starlette.routing import Route
 
 ROOT = pathlib.Path(__file__).resolve().parent
 BOOKS = ROOT / "books"
+GOODIES = ROOT / "goodies"                       # Pip's Mail Club: one folder per month (YYYY-MM)
 PY = ROOT / ".venv" / "Scripts" / "python.exe"
 IDEAS = ROOT / "story-ideas.md"
 UI = ROOT / "studio" / "studio.html"
@@ -58,6 +59,51 @@ def safe_path(book, rel=""):
     if BOOKS.resolve() not in p.parents and p != BOOKS.resolve():
         raise PermissionError("outside the books folder")
     return p
+
+
+def safe_goodies(month, rel=""):
+    p = (GOODIES / month / rel).resolve()
+    if GOODIES.resolve() not in p.parents:
+        raise PermissionError("outside the goodies folder")
+    return p
+
+
+def target_from(params):
+    """A file request names either a book (?book=) or a Mail Club month (?goodies=)."""
+    if params.get("goodies"):
+        return safe_goodies(params["goodies"], params.get("file", ""))
+    return safe_path(params["book"], params.get("file", ""))
+
+
+def month_options():
+    t = datetime.date.today().replace(day=1)
+    out = []
+    for _ in range(3):
+        out.append(t.strftime("%Y-%m"))
+        t = (t + datetime.timedelta(days=32)).replace(day=1)
+    return out
+
+
+def goodies_summary(d):
+    g = read_json(d / "goodies.json") or {}
+    events = read_events(d)
+    run = events[max((i for i, e in enumerate(events) if e.get("kind") == "start"), default=0):]
+    costs = [float(m.group(1)) for e in events for m in [re.search(r"total cost \$([\d.]+)", e.get("msg", ""))] if m]
+    pv = d / "preview"
+    running = is_running(f"goodies:{d.name}")
+    status = ("running" if running else "ready" if (d / "goodies_pack.pdf").exists()
+              else "stopped" if events else "empty")
+    email = (d / "email.md").read_text(encoding="utf-8-sig") if (d / "email.md").exists() else ""
+    return {
+        "id": d.name, "theme": g.get("theme", ""), "big_idea": g.get("big_idea", ""), "status": status,
+        "previews": [{"file": f"preview/{p.name}", "mtime": int(p.stat().st_mtime)}
+                     for p in sorted(pv.glob("pack_*.png"))] if pv.exists() else [],
+        "pdfs": [n for n in ("goodies_pack.pdf", "coloring_page.pdf", "activity_sheet.pdf") if (d / n).exists()],
+        "email": email, "web_path": g.get("web_path", ""),
+        "cost": round(sum(costs), 2) if costs else None,
+        "feed": [{"t": e.get("t"), "agent": e.get("agent"), "kind": e.get("kind"), "msg": e.get("msg", "")[:200]}
+                 for e in run[-6:]],
+    }
 
 
 def read_json(p):
@@ -264,11 +310,46 @@ async def api_book(request):
     })
 
 
+async def api_goodies(request):
+    GOODIES.mkdir(exist_ok=True)
+    months = [goodies_summary(d) for d in GOODIES.iterdir() if d.is_dir() and not d.name.startswith("_")]
+    months.sort(key=lambda m: m["id"], reverse=True)
+    return JSONResponse({"months": months, "options": month_options()})
+
+
+def start(cmd, run_id, product):
+    proc = subprocess.Popen(
+        cmd, cwd=str(ROOT), env=env_with_keys(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, encoding="utf-8", errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+    )
+    RUN.update(proc=proc, book=run_id, product=product, started=time.time(), out=[], exit=None)
+
+    def pump():
+        for line in proc.stdout:
+            line = line.rstrip()
+            if line:
+                RUN["out"].append(line)
+                del RUN["out"][:-300]
+        RUN["exit"] = proc.wait()
+
+    threading.Thread(target=pump, daemon=True).start()
+
+
 async def api_run(request):
     body = await request.json()
     with LOCK:
         if is_running():
-            return JSONResponse({"error": "A book is already being made. Stop it first."}, status_code=409)
+            return JSONResponse({"error": "The team is busy. Wait for it to finish or stop it first."},
+                                status_code=409)
+        if body.get("goodies"):                       # Pip's Mail Club month
+            month = str(body.get("month") or "").strip()
+            if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
+                return JSONResponse({"error": "Pick a month."}, status_code=400)
+            topic = (body.get("topic") or "").strip()[:300]
+            start([str(PY), "book_team.py", "--goodies", "--month", month, "--topic", topic],
+                  f"goodies:{month}", "goodies")
+            return JSONResponse({"ok": True, "goodies": month})
         product = body.get("product", "coloring")
         if product not in ("coloring", "picture"):
             return JSONResponse({"error": "unknown product"}, status_code=400)
@@ -298,22 +379,7 @@ async def api_run(request):
             if not existing:
                 return JSONResponse({"error": "Pick a finished book first."}, status_code=400)
             cmd += ["--market"]
-        proc = subprocess.Popen(
-            cmd, cwd=str(ROOT), env=env_with_keys(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            text=True, encoding="utf-8", errors="replace",
-            creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
-        )
-        RUN.update(proc=proc, book=book_id, product=product, started=time.time(), out=[], exit=None)
-
-        def pump():
-            for line in proc.stdout:
-                line = line.rstrip()
-                if line:
-                    RUN["out"].append(line)
-                    del RUN["out"][:-300]
-            RUN["exit"] = proc.wait()
-
-        threading.Thread(target=pump, daemon=True).start()
+        start(cmd, book_id, product)
     return JSONResponse({"ok": True, "book": book_id})
 
 
@@ -329,7 +395,7 @@ async def api_stop(request):
 
 async def api_open(request):
     body = await request.json()
-    target = safe_path(body["book"], body.get("file", ""))
+    target = target_from(body)
     if not target.exists():
         return JSONResponse({"error": "file not found"}, status_code=404)
     os.startfile(str(target))   # opens in the default app on THIS computer (PDF viewer, Explorer)
@@ -337,12 +403,13 @@ async def api_open(request):
 
 
 async def thumb(request):
-    book, rel = request.query_params["book"], request.query_params["file"]
-    w = max(80, min(int(request.query_params.get("w", 360)), 1800))
-    src = safe_path(book, rel)
+    qp = request.query_params
+    rel = qp["file"]
+    w = max(80, min(int(qp.get("w", 360)), 1800))
+    src = target_from(qp)
     if not src.exists():
         return JSONResponse({"error": "missing"}, status_code=404)
-    cache = safe_path(book, f".thumbs/{rel.replace('/', '_')}_{w}.jpg")
+    cache = target_from({**qp, "file": f".thumbs/{rel.replace('/', '_')}_{w}.jpg"})
     if not cache.exists() or cache.stat().st_mtime < src.stat().st_mtime:
         cache.parent.mkdir(exist_ok=True)
         im = Image.open(src).convert("RGB")
@@ -353,7 +420,7 @@ async def thumb(request):
 
 async def raw_file(request):
     """Serve a book file as-is (videos for the marketing panel)."""
-    src = safe_path(request.query_params["book"], request.query_params["file"])
+    src = target_from(request.query_params)
     if not src.exists() or src.suffix.lower() not in (".mp4", ".png", ".pdf"):
         return JSONResponse({"error": "missing"}, status_code=404)
     return FileResponse(str(src))
@@ -403,6 +470,7 @@ app = Starlette(routes=[
     Route("/api/stop", api_stop, methods=["POST"]),
     Route("/api/open", api_open, methods=["POST"]),
     Route("/api/ideas", api_ideas, methods=["GET", "POST"]),
+    Route("/api/goodies", api_goodies),
     Route("/thumb", thumb),
     Route("/file", raw_file),
 ])

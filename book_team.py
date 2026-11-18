@@ -134,6 +134,18 @@ D. MARKETING run (the brief starts with "MARKETING"): the book exists and is fin
       clips -> videographer), re-run the tool. Max 1 fix round.
    5. Recap: what's in BOOK/marketing/, and the owner's next steps (what to upload/post/send).
    Never post, upload, send emails or start ads: the owner does all of that.
+E. GOODIES run (the brief starts with "GOODIES"): one month of Pip's Mail Club (a free monthly email
+   for grown-ups: parents and teachers). MONTH folder is in the brief.
+   1. goodies_maker picks a fresh idea, draws the coloring page with Higgsfield and writes
+      MONTH/goodies.json (letter, activity, email draft).
+   2. In parallel: art_critic checks MONTH/coloring.png as a coloring page (pure line art, Pip
+      on-model, no text, colorable); line_editor does the voice pass on MONTH/goodies.json. On an art
+      FAIL, goodies_maker redraws once.
+   3. layout runs tools/make_goodies.py MONTH.
+   4. marketing_checker LOOKS at MONTH/preview/*.png and reads MONTH/email.md. Route fixes (words ->
+      goodies_maker or line_editor, then layout again). Max 1 fix round.
+   5. Recap: the month's idea, the files, and the owner's steps (paste MONTH/email.md into a Kit
+      broadcast, commit + push so the website serves the pack, then send). Never send email.
 C. REVISE run (the brief starts with "REVISE"): the book already exists. Do only what the owner's
    request needs, using the agents above, and always finish with layout -> page_checker (fix loop)
    -> cover_designer -> preflight_qa. Then recap what changed.
@@ -283,6 +295,9 @@ sentence that says the big idea, or the question to the reader: they are how the
 given a list of pages that are too long, trim exactly those. Plus
 grownups.idea/asks, dedication, back_heading and blurb if present, and the description in
 BOOK/kdp_packet.md if it exists. Same voice rules. Keep valid JSON; never touch file/job_id fields.
+For a MAIL CLUB month: edit MONTH/goodies.json in place: letter, theme, coloring.pip_line, every
+activity text field, and email subject/preview_text/body_md. Same voice rules; keep the letter
+60-90 words, keep {{PACK_URL}} exactly, keep valid JSON, never touch image/job_id/web_path/month.
 Return a short before/after list of your biggest changes.""",
         tools=["Read", "Edit", "Write"],
         model=WORKER_SMART, effort="medium",
@@ -511,6 +526,8 @@ Return one line per page: "NN PASS" or "NN FAIL - <problem> - <TRIM|FLIP|REPAINT
                     "and captions have passed review.",
         prompt=f"""MARKETING kit request: run  {PY} tools/make_marketing.py BOOK  and report its output
 (file count and any WARNING lines). Nothing else.
+GOODIES request (Pip's Mail Club): run  {PY} tools/make_goodies.py MONTH  and report its output
+(files, the web copy path, any WARNING lines). Nothing else.
 Otherwise, for a book layout:
 If BOOK/book.json has "spreads" (picture book) run:  {PY} tools/build_picture_interior.py BOOK
 Otherwise (coloring book) run:  {PY} tools/build_coloring_interior.py BOOK
@@ -629,9 +646,69 @@ overlapping, characters on-model (Pip's screen face is WARM CREAM with brown eye
 brand/refs/pip-pose.png; a dark screen is a FAIL), it looks like a real professional brand (not AI slop), copy sounds
 human (brand/voice.md), no false claims (awards, sales, reviews), no prices or promises Amazon would
 reject. Return PASS, or FAIL + numbered fixes, each tagged COPY (marketing_strategist), CLIP
-(videographer) or LAYOUT (owner). Never edit files.""",
+(videographer) or LAYOUT (owner).
+For a MAIL CLUB month (MONTH folder): LOOK at every MONTH/preview/pack_*.png and read MONTH/email.md
+and MONTH/goodies.json. Same checks, plus: the coloring page is pure line art and colorable, the
+activity is safe and doable with household things, the letter and email sound like a person (voice
+guide), the email links to the pack, nothing is written to children as subscribers. Tag fixes WORDS
+(goodies_maker), ART (goodies_maker redraws) or LAYOUT (owner). Never edit files.""",
         tools=["Read", "Glob"],
         model=WORKER_CHEAP, effort="medium",
+    ),
+
+    "goodies_maker": AgentDefinition(
+        description="Makes one month of Pip's Mail Club goodies: picks the idea, draws the coloring "
+                    "page with Higgsfield, writes MONTH/goodies.json (letter, activity, email draft). "
+                    "Use in GOODIES runs; also redoes its parts after checker notes.",
+        prompt=f"""You make one month of Pip's Mail Club: a free monthly email for grown-ups (parents and
+teachers) with a printable pack for their kids (ages 3-7). The MONTH folder is in your brief.
+Read brand/voice.md (follow it exactly) and every goodies/*/goodies.json that already exists, so
+the idea, theme and activity NEVER repeat an earlier month. Optional topic from the owner is in the brief.
+
+1. PICK ONE everyday-AI idea a child meets at home or school (photo apps sorting pictures, a voice
+   helper mishearing a word, a map app picking a route, a camera spotting a face, a recommendation
+   guessing a song...). Seasonal is nice, never forced. It follows the teaching rules below: one big
+   idea in 8 kid words or fewer, tied to something the child already does, shown with a few
+   countable examples, and the child gets to be the one who checks or teaches.
+2. DRAW the coloring page: one {HF}generate_image call, model "gpt_image_2_6", aspect_ratio "3:4",
+   quality "medium", resolution "2k", use_unlim false,
+   medias [{{"value": "{PIP_REF_SHEET}", "role": "image_references"}}, {{"value": "{PIP_REF_POSE}", "role": "image_references"}}],
+   prompt: "Black-and-white coloring book page for children. <the scene: Pip and/or Remi doing this
+   month's idea>. Pip is a chunky, rounded, toy-like robot with a wide screen face (two big eyes, a
+   smile), an antenna, short legs and mitten hands - match the reference character's shape, drawn ONLY
+   as outlines. Remi is a cheerful boy about 6 with curly hair. Thick, clean, closed black outlines on a
+   pure white background. NO color, NO gray, NO shading, NO solid black filled areas (Pip's screen
+   face is an outlined shape with outlined eyes, not filled black), NO text, letters or numbers
+   anywhere. Large open spaces to color. Medium detail for ages 4-7."
+   Do not create Higgsfield projects or folders. Wait with {HF}jobs_wait (timeout_seconds 15).
+   Download:  {PY} tools/fetch.py <result_url> MONTH/coloring.png   and open it with Read: redraw once
+   if it has gray, color, text, solid black areas or an off-model Pip.
+3. WRITE MONTH/goodies.json (UTF-8, valid JSON):
+ {{"month": "<YYYY-MM from the brief>", "theme": "<the pack's name, max 5 words, kid-catchy>",
+  "big_idea": "<8 kid words or fewer>",
+  "coloring": {{"image": "coloring.png", "title": "<max 5 words>",
+               "pip_line": "<1-2 short sentences from Pip about the picture and the idea, max 25 words>",
+               "job_id": "<the Higgsfield job id>"}},
+  "activity": {{"title": "<the game's name>",
+               "for_grownups": "<2-3 plain sentences: the real technology, then what the game shows>",
+               "you_need": "<household things only; safe; no apps or screens required>",
+               "steps": ["<3-6 short steps a child can do with a grown-up; the child teaches, guesses or checks>"],
+               "box_label": "<what to draw or write in the box, max 8 words>"}},
+  "letter": "<Pip's letter to families, 60-90 words, 'Dear friends,' first line, short paragraphs
+             separated by \\n, a small real moment with Remi, the idea in kid words, an invitation to
+             play; do NOT sign it (the page adds 'Your friend, Pip')>",
+  "email": {{"subject": "<max 55 characters, no clickbait, no emoji>",
+            "preview_text": "<max 80 characters>",
+            "body_md": "<the email to grown-ups as PLAIN text (no markdown, no bold), 90-160 words: a friendly hello, the pack link
+                        written exactly as {{{{PACK_URL}}}}, what's inside, the real technology in one
+                        or two plain sentences, 'print as many copies as you like, for home or for class',
+                        sign-off 'Pip and the Brightbyte team', and a P.S. that forwarding is welcome
+                        and sign-ups are for grown-ups only>"}}}}
+Never promise gifts, prices or discounts; never ask for reviews; never write to children directly in
+the email (they are not subscribers). On a fix request, change only what's named.
+""" + TEACHING_RULES,
+        tools=HIGGSFIELD_TOOLS + ["Read", "Write", "Edit", "Glob", "Bash"],
+        model=WORKER_SMART, effort="medium",
     ),
 
     # ---- Publishing pod ----
@@ -745,6 +822,23 @@ def log(book_dir, event):
     print(f"[{event['t']}] {who}: {event.get('msg', '')}")
 
 
+def goodies_brief(month_dir, month, topic):
+    past = sorted(p.parent.name for p in (ROOT / "goodies").glob("*/goodies.json") if p.parent.name != month)
+    return f"""GOODIES run: Pip's Mail Club for {month}. MONTH folder: {month_dir}
+Months already made (never repeat their idea): {", ".join(past) or "none yet"}.
+{"Owner's topic for this month: " + topic if topic else "Topic: goodies_maker picks a fresh everyday-AI idea."}
+Pip references (Higgsfield job ids): sheet {PIP_REF_SHEET}, pose {PIP_REF_POSE}.
+Run process E. Every brief to a subagent names the MONTH folder. Never send email."""
+
+
+def default_month():
+    """From the 10th on, make NEXT month's pack (it goes out at the start of the month)."""
+    t = datetime.date.today()
+    if t.day >= 10:
+        t = (t.replace(day=1) + datetime.timedelta(days=32)).replace(day=1)
+    return t.strftime("%Y-%m")
+
+
 def marketing_brief(book_dir):
     return f"""MARKETING run. BOOK folder: {book_dir}. The book is finished. Build its marketing kit in
 {book_dir}/marketing/ following process D. Never post, upload, email or start ads."""
@@ -819,10 +913,33 @@ async def main():
     ap.add_argument("--revise", default="", help="revise an existing --book: the owner's request")
     ap.add_argument("--revise-file", default="", help="read a long revise request from a text file")
     ap.add_argument("--market", action="store_true", help="build the marketing kit for an existing --book")
+    ap.add_argument("--goodies", action="store_true", help="make one month of Pip's Mail Club goodies")
+    ap.add_argument("--month", default="", help="--goodies: YYYY-MM (default: next month from the 10th on)")
     args = ap.parse_args()
     if args.revise_file:
         args.revise = pathlib.Path(args.revise_file).read_text(encoding="utf-8-sig").strip()
     lead = LEAD_MODEL
+
+    if args.goodies:
+        month = args.month or default_month()
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
+            raise SystemExit("--month must look like 2026-12")
+        month_dir = ROOT / "goodies" / month
+        month_dir.mkdir(parents=True, exist_ok=True)
+        budget, wallclock = 4.0, 1800
+        print(f"Brightbyte run: Pip's Mail Club goodies -> goodies/{month}  (budget cap ${budget}, "
+              f"hard stop {wallclock // 60} min)")
+        log(month_dir, {"agent": "showrunner", "kind": "start", "product": "goodies", "stage": "goodies",
+                        "pages": 0, "budget": budget, "title": f"Pip's Mail Club {month}",
+                        "msg": f"New Mail Club run for {month}, budget cap ${budget}"})
+        try:
+            await asyncio.wait_for(run_team(goodies_brief(f"goodies/{month}", month, args.topic),
+                                            month_dir, budget, MARKETING_LEAD_MODEL), timeout=wallclock)
+        except asyncio.TimeoutError:
+            print("Hard time limit reached. Check the month folder for partial output.")
+        except Exception as err:
+            print(f"Run ended with an error: {err}")
+        return
 
     stamp = datetime.datetime.now().strftime("%m%d-%H%M")
     base = args.title if args.product == "coloring" else (args.topic or "pip-story")
@@ -869,7 +986,7 @@ async def main():
                    "pages": pages, "budget": budget, "title": args.title,
                    "msg": f"New {label} run" + (f", {pages} pages" if pages else "") + f", budget cap ${budget}"})
     try:
-        await asyncio.wait_for(run_team(prompt, book_dir, budget), timeout=wallclock)
+        await asyncio.wait_for(run_team(prompt, book_dir, budget, lead), timeout=wallclock)
     except asyncio.TimeoutError:
         print("Hard time limit reached. Check the book folder for partial output.")
     except Exception as err:

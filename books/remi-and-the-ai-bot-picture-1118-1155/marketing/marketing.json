@@ -1,0 +1,60 @@
+{
+  "aplus": {
+    "header": {
+      "headline": "Pip guesses. Remi looks.",
+      "subhead": "A picture book about the AI helper at Grandma's, and the gray bird that fooled him. Ages 4 to 8."
+    },
+    "banner": "Pip is sure. Pip is sometimes wrong.",
+    "modules": [
+      {
+        "module": "Standard image header with text",
+        "image": "01_header_970x600.png",
+        "headline": "Pip is sure it's a robin.",
+        "body": "Pip is Grandma's AI helper. He names birds by their song with his eyes shut, and he gets so many right that Remi thinks he's magic. Then a gray bird whistles a cheery tune, and Remi has to look."
+      },
+      {
+        "module": "Standard image & light text overlay",
+        "image": "02_banner_970x300.png",
+        "headline": "Pip is sure. Pip is sometimes wrong.",
+        "body": "Pip learned from lots of bird songs, so his guesses are good. A good guess can still be wrong. That's why people check."
+      },
+      {
+        "module": "Standard four image & text",
+        "image": "03-06_sample_600x600.png",
+        "headline": "Four pages from the book",
+        "body": "Remi arrives at Grandma's, and Pip is waiting by the kitchen window.\nPip learned from lots of bird songs, so he guesses well. Remi whistles. Pip says, \"That is... a Remi.\"\nA sure guess can be wrong, so they check Grandma's bird book, page by page.\nPip guesses. Remi looks, with Grandma's binoculars."
+      },
+      {
+        "module": "Standard single image & highlights",
+        "image": "brand/marketing/logo_600x180.png",
+        "headline": "About Brightbyte Books",
+        "body": "Picture books about the AI in kids' lives, told as a story first.\nThe Pip and Remi series: a small robot, a boy, and one real idea per book.\nEvery book ends with a page for grown-ups, a game to play together and pages to color."
+      }
+    ]
+  },
+  "printable": {
+    "title": "Spot the Copycat Bird",
+    "footer": "From Remi and the AI Bot by Brightbyte Books. Find the whole story on Amazon."
+  },
+  "teacher": {
+    "title": "Pip Guesses, We Look",
+    "grade": "Pre-K to Grade 2",
+    "time": "20 minutes",
+    "objective": "Children see that an AI helper guesses from examples it learned from, that a guess can sound sure and still be wrong, and that a person can check.",
+    "background": "A bird-song app learns from labeled recordings, then guesses what a new song sounds like. A copycat like a mockingbird can fool it, so a person checks.",
+    "activity_title": "The copycat guessing game",
+    "materials": "A few toy animals or pictures, a bag or box, one sheet of paper per pair, crayons.",
+    "steps": [
+      "Read the book aloud, or spreads 9 to 14. Stop at \"That's not a robin\" and ask what happens next.",
+      "In pairs, one child is Pip (eyes closed) and one is Remi. Remi secretly picks an animal and makes its real sound or a sneaky copycat sound.",
+      "Pip guesses out loud, as sure as can be, then looks. Remi marks a check or an X.",
+      "Swap jobs for a few rounds. Count together how many guesses were right and how many a copycat fooled.",
+      "Say \"Pip guesses. Remi looks.\" together. Where else does a helper guess?"
+    ],
+    "questions": [
+      "What does Remi do when Pip guesses?",
+      "Why was Pip so sure?",
+      "How could you check a helper's answer?"
+    ]
+  }
+}

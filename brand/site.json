@@ -1,0 +1,7 @@
+{
+  "_about": "The brand website. Every tool that prints or emails a web address reads it from here. The Kit form number and Amazon links live in website/assets/js/config.js.",
+  "url": "https://brightbytestudio.com",
+  "display": "brightbytestudio.com",
+  "free_path": "/free",
+  "club_path": "/club"
+}

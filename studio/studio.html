@@ -112,6 +112,24 @@
   .mvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
   .mvids video{width:100%;aspect-ratio:9/16;border:2px solid var(--ink);border-radius:12px;background:#000;object-fit:cover}
 
+  /* Pip's Mail Club */
+  .clubgo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+  .clubgo select,.clubgo input{padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);width:100%}
+  .clubgo button{grid-column:1/-1;justify-self:start}
+  .months{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .month{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 12px;box-shadow:3px 3px 0 0 var(--ink)}
+  .month .mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .month .mh b{font-family:var(--d);font-size:.98rem}
+  .month .theme{font-size:.84rem;color:var(--soft);margin-top:2px}
+  .mthumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+  .mthumbs img{width:100%;aspect-ratio:8.5/11;object-fit:cover;border:2px solid var(--ink);border-radius:8px;cursor:zoom-in;background:#fff;display:block}
+  .month .actions{padding:6px 0 0}
+  .month .web{font-family:var(--m);font-size:.6rem;color:var(--soft);word-break:break-all;margin-top:6px}
+  .mfeed{font-size:.76rem;margin-top:8px;display:flex;flex-direction:column;gap:3px}
+  .mfeed div{background:var(--sun);border-radius:8px;padding:4px 8px}
+  .email-box .label{margin:10px 0 4px} .email-box pre{background:var(--sun);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+  .email-box .row2{display:flex;gap:8px;align-items:center}
+
   /* concept picker */
   .concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:16px}
   .concept{border:2px solid var(--ink);border-radius:16px;padding:14px;background:var(--sun);display:flex;flex-direction:column;gap:8px;box-shadow:3px 3px 0 0 var(--ink)}
@@ -283,6 +301,21 @@
       </div>
     </section>
 
+    <!-- PIP'S MAIL CLUB -->
+    <section class="card" id="clubCard">
+      <div class="chd"><span class="bead" style="background:var(--gold)"></span><h2>Pip's Mail Club</h2>
+        <span class="sp label">monthly goodies · you send</span></div>
+      <div class="pad">
+        <div class="clubgo">
+          <select id="clubMonth" aria-label="Month"></select>
+          <input id="clubTopic" type="text" placeholder="Topic (optional), e.g. a voice helper" aria-label="Topic">
+          <button class="btn go" id="clubBtn" type="button">✉ Make this month's goodies</button>
+        </div>
+        <div class="muted" style="font-size:.8rem;margin-top:8px">A letter from Pip, a coloring page, an activity sheet, and the email draft for Kit. For grown-ups to print. ~1–2 credits + up to $4 AI.</div>
+        <div class="months" id="clubList"></div>
+      </div>
+    </section>
+
     <!-- FEED -->
     <section class="card">
       <div class="chd"><span class="bead" style="background:var(--coral)"></span><h2>Live feed</h2><span class="sp label">newest first</span></div>
@@ -327,6 +360,7 @@
     learning_checker:["Learning Check","would a 5-year-old get it?"],
     marketing_strategist:["Strategist","writes the marketing plan"], videographer:["Videographer","makes short Pip clips"],
     marketing_checker:["Marketing Check","looks at the kit"],
+    goodies_maker:["Mail Club","makes the monthly goodies"],
   };
   const LINES = {
     coloring:["showrunner","coloring_designer","art_critic","values_critic","metadata_marketing","line_editor","layout","cover_designer","preflight_qa"],
@@ -334,6 +368,7 @@
     picture:["showrunner","story_architect","author","learning_checker","values_critic","line_editor","art_director","illustrator","art_critic","metadata_marketing","layout","page_checker","cover_designer","preflight_qa"],
     revise:["showrunner","line_editor","art_director","illustrator","layout","page_checker","cover_designer","preflight_qa"],
     market:["showrunner","marketing_strategist","videographer","line_editor","layout","marketing_checker"],
+    goodies:["showrunner","goodies_maker","art_critic","line_editor","layout","marketing_checker"],
   };
 
   const S = {sel:null, since:0, events:[], tiles:new Map(), product:"coloring", follow:true, ideas:null, books:[], book:null, running:null};
@@ -401,13 +436,14 @@
   function renderState(st, books) {
     S.running = st.running ? st : null;
     const chip = $("status");
-    if (st.running) { chip.className = "chip run"; $("statusTxt").textContent = "Making a book · " + fmt(st.elapsed); }
+    const club = st.running && st.product === "goodies";
+    if (st.running) { chip.className = "chip run"; $("statusTxt").textContent = (club ? "Making the Mail Club pack · " : "Making a book · ") + fmt(st.elapsed); }
     else { const ready = books.filter(b => b.status === "ready").length;
       chip.className = "chip " + (ready ? "ready" : "idle"); $("statusTxt").textContent = ready ? `Idle · ${ready} ready for Amazon` : "Idle"; }
     $("makeBody").hidden = !!st.running; $("runBody").hidden = !st.running;
     if (st.running) {
       const b = books.find(x => x.id === st.book);
-      $("runTitle").textContent = b ? b.title : st.book;
+      $("runTitle").textContent = club ? "Pip's Mail Club · " + monthName(st.book.split(":")[1]) : (b ? b.title : st.book);
       $("runMeta").textContent = `${st.product} · ${fmt(st.elapsed)} elapsed` + (b && b.budget ? ` · cap $${b.budget}` : "");
     }
   }
@@ -623,6 +659,76 @@
     renderMarketing(b);
   }
 
+  /* ------------------------------ Pip's Mail Club ------------------------------ */
+  function monthName(ym) {
+    const [y, m] = String(ym || "").split("-").map(Number);
+    return y && m ? new Date(y, m - 1, 1).toLocaleString("en-US", {month:"long", year:"numeric"}) : ym;
+  }
+  function gThumb(month, file, mtime, w) { return `/thumb?goodies=${enc(month)}&file=${enc(file)}&w=${w}&v=${mtime}`; }
+  function renderClub(data) {
+    const sel = $("clubMonth");
+    if (sel._k !== data.options.join()) {
+      sel._k = data.options.join();
+      sel.innerHTML = data.options.map((m, i) => `<option value="${m}"${i === 1 ? " selected" : ""}>${monthName(m)}</option>`).join("");
+    }
+    const key = JSON.stringify(data.months.map(m => [m.id, m.status, m.previews.map(p => p.mtime), m.feed.length && m.feed[m.feed.length - 1].t]));
+    if ($("clubList")._k === key) return; $("clubList")._k = key;
+    if (!data.months.length) { $("clubList").innerHTML = `<div class="empty" style="padding:12px">No goodies yet. Make the first month's pack.</div>`; return; }
+    const cls = {running:"run", ready:"ready", stopped:"fix"};
+    const pdfName = {"goodies_pack.pdf":"🖨 Whole pack", "coloring_page.pdf":"Coloring page", "activity_sheet.pdf":"Activity sheet"};
+    $("clubList").innerHTML = data.months.map(m => `
+      <div class="month" data-m="${esc(m.id)}">
+        <div class="mh"><b>${esc(monthName(m.id.slice(0, 7)))}${m.id.length > 7 ? " · " + esc(m.id.slice(8)) : ""}</b>
+          <span class="chip ${cls[m.status] || "idle"}"><span class="dot"></span>${esc(m.status)}</span>
+          ${m.cost != null ? `<span class="mono muted" style="font-size:.66rem">$${m.cost.toFixed(2)}</span>` : ""}</div>
+        ${m.theme ? `<div class="theme">“${esc(m.theme)}” · ${esc(m.big_idea)}</div>` : ""}
+        ${m.previews.length ? `<div class="mthumbs">${m.previews.map(p => `<img alt="" loading="lazy" src="${gThumb(m.id, p.file, p.mtime, 420)}" data-f="${esc(p.file)}" data-v="${p.mtime}">`).join("")}</div>` : ""}
+        ${m.status === "running" ? `<div class="mfeed">${m.feed.slice(-4).reverse().map(e => `<div><b>${esc((NAMES[e.agent] || [e.agent])[0])}</b> ${esc(plain(e.msg).slice(0, 140))}</div>`).join("")}</div>` : ""}
+        <div class="actions">
+          ${m.pdfs.map(p => `<button class="btn ${p === "goodies_pack.pdf" ? "gold" : ""}" type="button" data-act="open:${p}">${pdfName[p]}</button>`).join("")}
+          ${m.email ? `<button class="btn" type="button" data-act="email">✉ Email draft</button>` : ""}
+          <button class="btn" type="button" data-act="open:">📁 Folder</button>
+        </div>
+        ${m.web_path ? `<div class="web">Subscribers download it from /${esc(m.web_path)} once the website is pushed.</div>` : ""}
+      </div>`).join("");
+    $("clubList").onclick = async e => {
+      const box = e.target.closest(".month"); if (!box) return;
+      const m = data.months.find(x => x.id === box.dataset.m);
+      const img = e.target.closest("img");
+      if (img) { $("lightImg").src = gThumb(m.id, img.dataset.f, img.dataset.v, 1500); $("lightCap").hidden = true; $("light").classList.add("show"); return; }
+      const a = e.target.closest("button"); if (!a) return;
+      if (a.dataset.act === "email") return openEmail(m);
+      if (a.dataset.act.startsWith("open:")) {
+        try { await api("/api/open", {goodies:m.id, file:a.dataset.act.slice(5)}); toast("Opened on your computer."); } catch (err) { toast(err.message); }
+      }
+    };
+  }
+  function openEmail(m) {
+    const lines = m.email.split("\n");
+    const subject = (lines.find(l => l.startsWith("Subject:")) || "").slice(8).trim();
+    const preview = (lines.find(l => l.startsWith("Preview text:")) || "").slice(13).trim();
+    const body = m.email.split("\n").slice(3).join("\n").trim();
+    const box = document.createElement("div"); box.className = "email-box";
+    box.innerHTML = `
+      <div class="muted" style="font-size:.85rem">Paste into a Kit broadcast (Send → Broadcasts → New). Review it, then you press send. The pack link works once the website is pushed to Vercel.</div>
+      <div class="label">Subject</div><div class="row2"><pre style="flex:1;margin:0">${esc(subject)}</pre><button class="btn" type="button" data-c="s">Copy</button></div>
+      <div class="label">Preview text</div><div class="row2"><pre style="flex:1;margin:0">${esc(preview)}</pre><button class="btn" type="button" data-c="p">Copy</button></div>
+      <div class="label">Email</div><pre>${esc(body)}</pre><div style="margin-top:8px"><button class="btn gold" type="button" data-c="b">Copy email</button></div>`;
+    box.onclick = async e => { const b = e.target.closest("button[data-c]"); if (!b) return;
+      try { await navigator.clipboard.writeText({s:subject, p:preview, b:body}[b.dataset.c]); toast("Copied!"); } catch { toast("Select the text and copy it manually."); } };
+    openModal(`Email draft · ${monthName(m.id.slice(0, 7))}`, box, false);
+  }
+  $("clubBtn").addEventListener("click", async () => {
+    const b = $("clubBtn");
+    if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again: ~1–2 credits + up to $4 AI";
+      setTimeout(() => { delete b.dataset.armed; b.textContent = "✉ Make this month's goodies"; }, 4000); return; }
+    delete b.dataset.armed; b.textContent = "✉ Make this month's goodies"; b.disabled = true;
+    try { await api("/api/run", {goodies:true, month:$("clubMonth").value, topic:$("clubTopic").value.trim()});
+          $("clubTopic").value = ""; toast(`Making ${monthName($("clubMonth").value)}'s goodies. Watch this card.`); tick(); }
+    catch (err) { toast(err.message); }
+    finally { b.disabled = false; }
+  });
+
   /* ------------------------------ overlays ------------------------------ */
   function openLight(file, mtime, cap, idea) {
     $("lightImg").src = thumbUrl(file, mtime, 1500);
@@ -682,9 +788,10 @@
   async function tick() {
     if (busy) return; busy = true;
     try {
-      const [st, books] = await Promise.all([api("/api/state"), api("/api/books")]);
+      const [st, books, club] = await Promise.all([api("/api/state"), api("/api/books"), api("/api/goodies")]);
       renderState(st, books);
-      if (st.running && S.follow) select(st.book);
+      renderClub(club);
+      if (st.running && S.follow && st.product !== "goodies") select(st.book);
       if (!S.sel && books.length) select(books[0].id);
       renderLibrary(books);
       if (S.sel) await loadBook();

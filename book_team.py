@@ -784,7 +784,7 @@ async def main():
         budget, wallclock = 4.0, 1200
     else:
         stage = "make"
-        pages = max(4, min(args.pages, 16))
+        pages = max(4, min(args.pages, 24))         # 20 story pages = a classic 32-page book
         concept = load_concept(book_dir, args.concept)
         prompt = picture_make_brief(f"books/{name}", concept, pages)
         budget = round(6 + 0.7 * pages, 2)         # 14 pages = $15.80 cap

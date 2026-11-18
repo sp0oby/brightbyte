@@ -1,0 +1,113 @@
+{
+  "book": {
+    "working_title": "The Night the Wi-Fi Went Quiet",
+    "topic": "How devices talk to each other: Wi-Fi, the router, messages travelling in small pieces, and the internet as many connected networks",
+    "series": "Pip's Big Little World",
+    "gate": "Gate 1: owner picks one concept"
+  },
+  "concepts": [
+    {
+      "id": 1,
+      "title": "The Night the Wi-Fi Went Quiet",
+      "subtitle": "A Remi and Pip Mystery",
+      "hook": "Grandma's goodnight call won't go through, so Remi and Pip play detective with the blinking lights on the router and find out the robot vacuum did it.",
+      "ai_idea": "Your devices send messages in tiny pieces to the router, which passes them out through a cable to the internet. Wi-Fi is just the invisible part inside your house, so it can work even when the internet can't.",
+      "synopsis": "It's almost bedtime and Remi's goodnight video call to Grandma just spins and spins. Pip doesn't know why, so he and Remi go hunting for clues: the tablet says 'no internet', yet Pip can still send Remi's dinosaur drawing to the printer in the next room. At the router they find the next clue, one little light green (the Wi-Fi is fine) and one little light dark (the way out to the internet is not). Behind the bookshelf the cable to the wall is lying loose, and a wiggly trail in the carpet leads straight to the robot vacuum, snoozing on its dock. Mum plugs the cable back in, everyone waits one very long minute, the light goes green, and Grandma's face pops up just in time to say goodnight. Before bed, Remi helps draw a 'no-go' square around the router in the vacuum's app.",
+      "story": "It's almost bedtime and Remi's goodnight video call to Grandma just spins and spins. Pip doesn't know why, so he and Remi go hunting for clues: the tablet says 'no internet', yet Pip can still send Remi's dinosaur drawing to the printer in the next room. At the router they find the next clue, one little light green (the Wi-Fi is fine) and one little light dark (the way out to the internet is not). Behind the bookshelf the cable to the wall is lying loose, and a wiggly trail in the carpet leads straight to the robot vacuum, snoozing on its dock. Mum plugs the cable back in, everyone waits one very long minute, the light goes green, and Grandma's face pops up just in time to say goodnight. Before bed, Remi helps draw a 'no-go' square around the router in the vacuum's app.",
+      "central_metaphor": "Messages as little folded notes. Every message (Remi's 'goodnight', his drawing) is torn into small notes, each with an address on the front. The router is the house's sorting desk: notes for the printer stay inside the house, notes for Grandma go out through the cable in the wall. When the cable is loose, the notes for Grandma pile up at the desk with nowhere to go.",
+      "metaphor_accuracy": "True to how networks work: data really is split into small addressed packets; the router really does deliver local traffic inside the home network and forwards everything else out its internet connection. A working printer plus a failed video call is exactly how Wi-Fi and the internet differ in real life. Router status lights showing Wi-Fi on but internet off is real.",
+      "what_kids_learn": [
+        "When you send something, it travels in lots of tiny pieces, each with an address, like little notes.",
+        "The router is the house's sorting desk: it sends some notes to things in the house and some out to the rest of the world.",
+        "Wi-Fi and the internet are not the same: the Wi-Fi can still be working inside the house when the cable to the outside world isn't.",
+        "When something stops working, you can look for clues, and a grown-up does the fixing."
+      ],
+      "pip_role": "Detective partner who honestly doesn't know the answer. Pip runs the 'printer test', reads the router lights out loud, and keeps a clue list on his screen face.",
+      "remi_role": "Lead detective. Remi spots the dark light and the wiggly carpet trail and solves the case; he fetches Mum rather than touching the cable himself.",
+      "tone": "Cozy, funny whodunit. Gentle suspense, a harmless culprit, a satisfying reveal.",
+      "standout_spreads": [
+        "Cutaway of the house with Remi's 'goodnight' drawn as a little stream of folded paper notes floating to the router desk, some peeling off to the printer, a pile stuck at the wall.",
+        "Extreme close-up of the router, its lights huge like a city skyline at night, Remi and Pip tiny in the foreground pointing at the one dark light.",
+        "The reveal: the robot vacuum asleep on its dock with a guilty-looking curl of cable trail behind it, Pip's screen face showing a question mark turning into an exclamation point."
+      ],
+      "why_kids_love_it": "Kids get to solve a real mystery in their own house, and the culprit is the robot vacuum.",
+      "age_range": "4-7",
+      "suggested_pages": "32 total pages (13 illustrated spreads)",
+      "risks_caveats": [
+        "Child safety: Remi must never touch the cable or router himself; a grown-up plugs it back in. Keep that explicit in the art.",
+        "Real routers vary (some have a separate modem box). Keep the art to one generic box with 'Wi-Fi' and 'internet' lights so it stays true without brand-matching.",
+        "The vacuum must read as an accident, not a villain. No scolding, just a funny shrug and the no-go square.",
+        "Existing Wi-Fi-outage picture books (Bye-Bye, Wi-Fi; The Manic Panic) are about unplugged family time; this one is about how it works, so the angle is clear, but avoid any 'screens off is better' ending."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Pip and the Hide-and-Seek Wi-Fi",
+      "subtitle": "The Night the Wi-Fi Went Quiet",
+      "hook": "When Dad tidies the router into a metal cupboard behind the fish tank, the house goes quiet one room at a time, and Pip's signal bars turn into the best game of hotter-colder ever.",
+      "ai_idea": "Wi-Fi is invisible radio waves coming out of the router. They get weaker the farther they go and when they have to pass through walls, water, and metal.",
+      "synopsis": "Dad clears the living room for Remi's blanket-fort night and tucks the router into the metal cupboard behind the fish tank. Upstairs, Remi's bedtime story stops halfway through a word, and the speaker in the hall says it is having trouble connecting. Pip checks the little Wi-Fi bars on his screen face: one bar in Remi's room, two on the stairs, three in the kitchen. It turns into a game of hotter-colder through the house, with Pip's antenna glowing brighter as they get close, until the bars wobble down again right beside the fish tank. Remi works it out: the waves have to squeeze through water and a metal door to get anywhere. Dad moves the router up onto the open bookshelf, every bar fills, and the story finishes inside the fort with Pip's antenna as the night-light.",
+      "story": "Dad clears the living room for Remi's blanket-fort night and tucks the router into the metal cupboard behind the fish tank. Upstairs, Remi's bedtime story stops halfway through a word, and the speaker in the hall says it is having trouble connecting. Pip checks the little Wi-Fi bars on his screen face: one bar in Remi's room, two on the stairs, three in the kitchen. It turns into a game of hotter-colder through the house, with Pip's antenna glowing brighter as they get close, until the bars wobble down again right beside the fish tank. Remi works it out: the waves have to squeeze through water and a metal door to get anywhere. Dad moves the router up onto the open bookshelf, every bar fills, and the story finishes inside the fort with Pip's antenna as the night-light.",
+      "central_metaphor": "Wi-Fi as light from a lantern. The router glows with invisible waves the way a lantern glows with light: bright up close, dimmer far away, and dimmer still through walls. Put the lantern in a closed tin behind a fish tank and the far rooms go dark first. In the art the waves are drawn as soft gold rings that fade through each wall.",
+      "metaphor_accuracy": "Unusually accurate: radio waves and light are both electromagnetic waves, so 'invisible light' is a fair description, not just a picture. Distance, walls, water and metal really do weaken Wi-Fi, and routers really do work best up high and in the open. The signal bars on a device really measure how strong the waves are where you're standing. Framed so the far rooms lose it first, which is what would actually happen.",
+      "what_kids_learn": [
+        "Wi-Fi is invisible waves coming out of the router, a bit like light you can't see.",
+        "The waves get weaker the farther you go from the router.",
+        "Walls, water, and metal make the waves weaker, which is why a router likes to sit up high and out in the open.",
+        "The little bars on a screen show how strong the Wi-Fi is right where you are."
+      ],
+      "pip_role": "Living signal meter. Pip uses Wi-Fi too, so his bars and his antenna glow become the game; he guesses wrong once (blames the speaker) and cheerfully says so.",
+      "remi_role": "Game leader and the one who makes the connection between the fish tank, the metal door, and the weak bars.",
+      "tone": "Bouncy, playful, a house-wide game. The lightest and youngest of the three; lots of page-turn repetition ('One bar. Colder.').",
+      "standout_spreads": [
+        "A dollhouse cutaway of the whole home with gold Wi-Fi rings spreading from the router, fading wall by wall, the far bedroom left in plain colour.",
+        "Pip and Remi tiptoeing down the stairs, Pip's antenna glowing brighter on each step, with big signal-bar shapes built into the banister.",
+        "The fish-tank moment: the gold rings bending and fading through water, a puzzled fish watching, Remi's lightbulb face."
+      ],
+      "why_kids_love_it": "It's hotter-colder with a robot, and kids can play it themselves with a real phone or tablet afterward.",
+      "age_range": "3-6",
+      "suggested_pages": "24-28 total pages (12 illustrated spreads)",
+      "risks_caveats": [
+        "This is technically a Wi-Fi reach problem, not an internet outage: the internet never actually drops. It fits the title well and teaches 'Wi-Fi is not the internet' by implication, but it bends the backlog premise a little.",
+        "Teaches the least about the wider internet and messages in pieces; strongest on Wi-Fi as radio waves.",
+        "Dad, not Remi, moves the router. Keep cables plugged in and handled by a grown-up.",
+        "There is an existing rhyming book where the Wi-Fi itself walks out of the house; keep the Wi-Fi as waves, never as a character, to stay clear of it."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The Night the Wi-Fi Went Quiet",
+      "subtitle": "How a Hello Goes Around the World",
+      "hook": "Remi wants to send a goodnight to his cousin who is just waking up on the other side of the world, so while the street's internet is being fixed, Pip shows him the whole path a hello would travel.",
+      "ai_idea": "The internet is lots and lots of networks joined together by cables, even under the sea, and your message hops from one to the next to reach someone far away.",
+      "synopsis": "At bedtime Remi records a goodnight for his cousin Ada, who lives where it's already morning, but the message won't send, and when he looks out the window the houses across the street have quiet screens too. Down the road a work truck with orange lights is parked by an open box at the kerb, and Pip says the cable that joins their street to everything else is being fixed. While they wait, Pip plays a picture-show on his screen face of where Remi's hello would go: out of the router, along the street cable, into a big humming building full of computers, down to a cable lying on the floor of the ocean, and up into Ada's town, her street, her router, her tablet. Remi realises his home is one small network, and the internet is all the networks holding hands. The truck's lights blink off, the router light turns green, and the hello zips the whole way before Remi can finish saying 'ocean'. In the morning, there's a picture from Ada of her breakfast.",
+      "story": "At bedtime Remi records a goodnight for his cousin Ada, who lives where it's already morning, but the message won't send, and when he looks out the window the houses across the street have quiet screens too. Down the road a work truck with orange lights is parked by an open box at the kerb, and Pip says the cable that joins their street to everything else is being fixed. While they wait, Pip plays a picture-show on his screen face of where Remi's hello would go: out of the router, along the street cable, into a big humming building full of computers, down to a cable lying on the floor of the ocean, and up into Ada's town, her street, her router, her tablet. Remi realises his home is one small network, and the internet is all the networks holding hands. The truck's lights blink off, the router light turns green, and the hello zips the whole way before Remi can finish saying 'ocean'. In the morning, there's a picture from Ada of her breakfast.",
+      "central_metaphor": "A map of roads. Remi's house network is his own little driveway; the street cable is his road; the big buildings are towns; the ocean cable is the long bridge between countries. The internet is all the roads joined together, and a hello is a convoy of tiny cars that can each take their own way and still meet up at Ada's door. Pip's tour is clearly shown as pictures on his screen face, not a real trip.",
+      "metaphor_accuracy": "True to the real structure: home networks connect to a provider's network, which connects to data centres and other networks; undersea cables really carry most traffic between continents; packets can take different routes and are put back together at the other end. A local line repair taking out a whole street is a realistic, unscary cause. Framing the tour as Pip's picture-show keeps the signal from being 'alive'.",
+      "what_kids_learn": [
+        "Your home has its own small network, and the internet is lots of networks joined together.",
+        "Messages travel through real cables, along streets, between big buildings of computers, and even along the bottom of the ocean.",
+        "A message goes as many tiny pieces that can take different paths and get put back together at the end.",
+        "Real people look after the cables, and when one is being fixed, the whole street waits together."
+      ],
+      "pip_role": "Tour guide who admits where his knowledge stops ('I don't know which way every piece goes. Nobody watches them all. They just find a way.'), and shows the route as pictures on his screen.",
+      "remi_role": "The one with the reason to care (his cousin) and the one who makes the big leap: 'So the internet is everybody's networks holding hands.'",
+      "tone": "Quiet, wondering, bedtime. Wide, map-like spreads and a hush-then-hum rhythm. The most ambitious and the most 'big idea' of the three.",
+      "standout_spreads": [
+        "The window spread: Remi and Pip looking across a night street of warm-lit houses, the work truck's orange lights glowing like a campfire down the road, a worker waving up at them.",
+        "The ocean-floor cable: a long line across a deep blue sea bed, a curious turtle and a sleepy whale alongside, tiny lit-up cars of Remi's hello racing through it (inside Pip's screen frame).",
+        "Split-page ending: Remi asleep under the moon on the left, Ada at breakfast in sunshine on the right, one thin glowing line joining the two windows."
+      ],
+      "why_kids_love_it": "It makes the world feel small and close: your hello really does go under the sea to reach someone you love.",
+      "age_range": "5-8",
+      "suggested_pages": "32 total pages (14 illustrated spreads)",
+      "risks_caveats": [
+        "Most concept-dense of the three; the Story Architect will need to keep each stop to one picture and one plain sentence or it turns into a lecture.",
+        "The picture-show framing must be obvious in the art (always inside Pip's screen border) so kids don't think signals are little cars or creatures.",
+        "Night setting: keep it warm and lit (lamps, moon, truck lights), never a 'scared of the dark' beat.",
+        "Time zones are a bonus idea; keep it to 'it's morning where Ada lives' and nothing more."
+      ]
+    }
+  ],
+  "recommendation": "Concept 1: it's the strongest real story (a mystery with clues kids can actually see at home), it teaches the most important idea (Wi-Fi is not the internet) along with messages in pieces and the router's job, and it's easy to illustrate on-model."
+}

@@ -1,0 +1,25 @@
+# --- secrets: never commit ---
+.env
+
+# --- local environment / caches ---
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.bak
+.claude/settings.local.json
+
+# --- old tests and drafts (kept on disk, not in history) ---
+_archive/
+
+# --- generated book files: large, re-creatable, already synced by OneDrive ---
+# Each book's TEXT files stay versioned: book.json, kdp_packet.md, concepts.*, story/, run_log.jsonl,
+# preflight.md, build_report.json.
+books/**/*.png
+books/**/*.jpg
+books/**/*.jpeg
+books/**/*.webp
+books/**/*.pdf
+books/**/.thumbs/
+books/**/print/
+books/**/preview/

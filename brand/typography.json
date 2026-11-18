@@ -1,0 +1,27 @@
+{
+  "_about": "Brightbyte brand typography. Every book reads these settings; change a font here and every future book follows. All fonts are SIL Open Font License (free for commercial print), files in brand/fonts/.",
+
+  "story_font": "BBStory-Fraunces.ttf",
+  "story_size_pt": 21,
+  "story_leading": 1.42,
+  "story_color": [0.17, 0.13, 0.10],
+  "story_max_lines": 5,
+  "story_max_text_area": 0.38,
+  "_story_limits_note": "5 lines at 21pt ~= 35% of the page (solid band + half the fade). The two limits agree: a 6th line pushes past 38%.",
+
+  "display_font": "LilitaOne-Regular.ttf",
+  "body_font": "Andika-Regular.ttf",
+  "body_bold_font": "Andika-Bold.ttf",
+
+  "_story_font_options": {
+    "BBStory-Fraunces.ttf": "A - Fraunces Soft: warm storybook serif (chosen)",
+    "BBStory-Literata.ttf": "B - Literata: classic book serif",
+    "BBStory-Nunito.ttf": "C - Nunito: rounded friendly sans",
+    "Andika-Regular.ttf": "D - Andika: early-reader sans"
+  },
+  "_rules": [
+    "Story words are always the story font at the same size: no shrinking to fit. Too many words = trim the words.",
+    "Story text sits on a soft cream fade at the top or bottom of the painting, never a solid box, and never more than story_max_text_area of the page.",
+    "Titles and headings: display font. Notes, captions, grown-ups pages, back cover: body font."
+  ]
+}

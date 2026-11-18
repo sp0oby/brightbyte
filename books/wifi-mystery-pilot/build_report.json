@@ -1,0 +1,97 @@
+{
+  "art": [
+    {
+      "page": 4,
+      "story_page": 1,
+      "file": "art/01.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 32
+    },
+    {
+      "page": 5,
+      "story_page": 2,
+      "file": "art/02.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 34
+    },
+    {
+      "page": 6,
+      "story_page": 3,
+      "file": "art/03.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 26
+    },
+    {
+      "page": 7,
+      "story_page": 4,
+      "file": "art/04.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 37
+    },
+    {
+      "page": 8,
+      "story_page": 5,
+      "file": "art/05.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 33
+    },
+    {
+      "page": 9,
+      "story_page": 6,
+      "file": "art/06.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 38
+    }
+  ],
+  "backmatter": [
+    "the_end",
+    "grownups",
+    "words",
+    "try_it",
+    "color:art/color_01.png",
+    "color:art/color_02.png",
+    "color:art/color_03.png",
+    "color:art/color_04.png",
+    "color:art/color_05.png",
+    "color:art/color_06.png",
+    "draw:0",
+    "draw:1",
+    "meet",
+    "write_story",
+    "draw_cover"
+  ],
+  "blank_pages": 0,
+  "product": "picture",
+  "page_count": 24,
+  "trim": "8.5x8.5",
+  "bleed": true,
+  "interior": "Premium color interior, white paper",
+  "story_pages": 6,
+  "min_native_dpi": 234,
+  "text_overflow_pages": [],
+  "cover": {
+    "width_in": 17.3063,
+    "height_in": 8.75,
+    "spine_in": 0.0563,
+    "spine_text": false,
+    "front_art_native_dpi": 329
+  }
+}

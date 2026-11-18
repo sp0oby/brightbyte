@@ -1,0 +1,63 @@
+{
+  "title": "Pip's Big Little World",
+  "subtitle": "A Coloring Book",
+  "series": "Pip's Big Little World",
+  "author": "Brightbyte Books",
+  "back_heading": "How does it know?",
+  "blurb": "How does the robot vacuum remember where it’s already been? How does a phone know that’s a cat? And why did the photo app think the puppy was a muffin?\nRemi wants to know. So does Pip, and he’s a robot.\nColor six big, friendly pages of the machines that learn, from the speaker on the kitchen counter to the map in the car. A page at the back explains each one in plain words, for grown-ups who get asked.",
+  "cover_art": "cover/front_lettered_A.png",
+  "cover_job_id": "5b2b2ef8-5d01-4db3-a126-247d361906bd",
+  "remi_look": "a cheerful boy about 6 with short curly hair, a round face and a big smile, wearing a plain t-shirt with one big star on the front, shorts and sneakers",
+  "pages": [
+    {
+      "page": 1,
+      "file": "pages/01.png",
+      "caption": "The robot vacuum draws a map as it goes, so it knows where it has already cleaned.",
+      "idea": "Robot vacuums use sensors to build a map of the room and keep track of the spots they've covered.",
+      "job_id": "b6e01810-697b-4e9f-9c90-e7f23c72e115",
+      "ask": "If you were a robot vacuum, how would you remember where you'd been?"
+    },
+    {
+      "page": 2,
+      "file": "pages/02.png",
+      "caption": "The tablet knows it's a cat because it has seen thousands of cat pictures.",
+      "idea": "Photo apps learn to recognize cats by studying lots of example pictures and noticing patterns, not by knowing what a cat is.",
+      "job_id": "e05ba192-c827-400b-99ae-71402ee90ea0",
+      "ask": "What pictures would you show a computer to teach it what a dog looks like?"
+    },
+    {
+      "page": 3,
+      "file": "pages/03.png",
+      "caption": "Remi asks for a song. The speaker learned words by listening to lots of people talk.",
+      "idea": "Voice assistants turn speech into words using patterns learned from recordings of many different voices.",
+      "job_id": "968ff30a-a1e3-4fd5-848d-94b0900756ec",
+      "ask": "Why might a speaker understand some voices better than others?"
+    },
+    {
+      "page": 4,
+      "file": "pages/04.png",
+      "caption": "Remi always picks songs with drums, so the music app guesses he'll like more.",
+      "idea": "Recommendation apps notice what you chose before and suggest things that are similar.",
+      "job_id": "d244f3fc-2adc-43d4-84de-5320b44f5498",
+      "ask": "What would an app suggest if it only knew your favorite food?"
+    },
+    {
+      "page": 5,
+      "file": "pages/05.png",
+      "caption": "Pip's map checks lots of roads at once to find the fastest way to Grandma's.",
+      "idea": "Map apps compare many possible routes, using distance and traffic, and suggest the quickest one.",
+      "job_id": "f59ce669-b981-4766-8849-d4806bcf85f0",
+      "ask": "How do you figure out the fastest way to the park?"
+    },
+    {
+      "page": 6,
+      "file": "pages/06.png",
+      "caption": "The app thought the puppy was a muffin! People check what AI guesses and help it get better.",
+      "idea": "AI makes mistakes, so people test its answers and use the corrections to improve it.",
+      "job_id": "695beefb-3d1a-4311-b440-f23de8cd5b15",
+      "ask": "What's something that looks a little bit like something else?"
+    }
+  ],
+  "title_in_art": true,
+  "ages": "Ages 3 to 8"
+}

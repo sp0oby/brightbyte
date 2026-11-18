@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightbyte Studio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  /* Brightbyte Studio: Pip's real control room. Bright sticker-card brand (thick ink outlines,
+     offset solid shadows), candy accents used for STATE, real pages front and center. */
+  :root{
+    --paper:#FFF6E6; --ink:#201A14; --soft:#6A6052; --card:#fff; --sun:#FFF0D4; --line:#E9DCC4;
+    --coral:#FF6B5C; --mint:#15C19A; --gold:#FFBE2E; --grape:#8C5CF6; --sky:#2FBDF5; --amber:#FFA51F;
+    --d:"Bricolage Grotesque",system-ui,sans-serif; --b:"Nunito",system-ui,sans-serif; --m:"Space Mono",ui-monospace,monospace;
+    --bd:2.5px solid var(--ink); --pop:5px 6px 0 0 var(--ink);
+  }
+  *{box-sizing:border-box} html,body{margin:0} [hidden]{display:none!important}
+  body{background:var(--paper);color:var(--ink);font-family:var(--b);font-weight:600;line-height:1.45;
+    background-image:radial-gradient(600px 420px at 92% -8%,rgba(140,92,246,.18),transparent 60%),
+      radial-gradient(600px 420px at 0% 0%,rgba(21,193,154,.2),transparent 60%);background-attachment:fixed}
+  h1,h2,h3{font-family:var(--d);font-weight:800;margin:0;letter-spacing:-.01em}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 18px}
+  .mono{font-family:var(--m)} .muted{color:var(--soft)}
+  .label{font-family:var(--m);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--bd)}
+  header .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .brand .wm{font-family:var(--d);font-weight:800;font-size:1.25rem;line-height:.95}
+  .brand .tag{font-family:var(--m);font-size:.58rem;letter-spacing:.2em;color:var(--grape);text-transform:uppercase}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--m);font-size:.66rem;letter-spacing:.05em;
+    text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2px solid var(--ink);background:var(--card);white-space:nowrap}
+  .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:#ccc;flex:none}
+  .chip.run .dot{background:var(--amber);animation:blink 1s steps(2) infinite} @keyframes blink{50%{background:#ffe3a8}}
+  .chip.ready .dot{background:var(--mint)} .chip.fix .dot{background:var(--coral)} .chip.idle .dot{background:#cfc6b8}
+  .conn-bad{background:#FFE2D6}
+
+  button.btn{cursor:pointer;background:var(--card);border:var(--bd);border-radius:12px;padding:8px 14px;font-family:var(--d);
+    font-weight:700;font-size:.88rem;box-shadow:3px 3px 0 0 var(--ink);transition:transform .08s,box-shadow .08s;display:inline-flex;gap:7px;align-items:center}
+  button.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 0 var(--ink)}
+  button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 var(--ink)}
+  button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 0 var(--ink)}
+  button.go{background:var(--mint)} button.stop{background:var(--coral);color:#fff} button.gold{background:var(--gold)}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+
+  /* layout */
+  main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;padding-block:18px 30px}
+  @media (max-width:980px){main{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .card{background:var(--card);border:var(--bd);border-radius:20px;box-shadow:var(--pop);min-width:0}
+  .chd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:var(--bd)}
+  .chd h2{font-size:1.02rem} .chd .sp{margin-left:auto}
+  .bead{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);flex:none}
+  .pad{padding:16px}
+
+  /* make-a-book form */
+  .form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;align-items:end}
+  .form .full{grid-column:1/-1} .form .half{grid-column:span 2}
+  @media (max-width:700px){.form{grid-template-columns:1fr 1fr}.form .half{grid-column:1/-1}}
+  .field label{display:block;margin-bottom:5px}
+  .field input[type=text],.field select{width:100%;padding:9px 11px;border:2px solid var(--ink);border-radius:11px;background:var(--sun)}
+  .seg{display:inline-flex;border:var(--bd);border-radius:12px;overflow:hidden;background:var(--sun)}
+  .seg button{border:0;background:transparent;padding:8px 13px;cursor:pointer;font-family:var(--d);font-weight:700;color:var(--soft)}
+  .seg button.on{background:var(--gold);color:var(--ink)}
+  .range{display:flex;align-items:center;gap:10px} input[type=range]{accent-color:var(--grape);flex:1}
+  .estimate{font-size:.85rem}
+  .running-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .running-banner .big{font-family:var(--d);font-weight:800;font-size:1.15rem}
+
+  /* pipeline */
+  .pipe{display:flex;flex-wrap:wrap;gap:10px;padding:16px}
+  .node{flex:1 1 118px;min-width:108px;border:2px solid var(--ink);border-radius:14px;padding:10px 11px;background:var(--card);
+    box-shadow:3px 4px 0 0 #d9ccb4;opacity:.6;transition:all .2s}
+  .node .t{font-family:var(--d);font-weight:700;font-size:.86rem;line-height:1.1}
+  .node .s{font-family:var(--m);font-size:.58rem;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-top:5px;display:flex;gap:6px;align-items:center}
+  .node.active{opacity:1;box-shadow:4px 5px 0 0 var(--amber);transform:translateY(-3px) rotate(-1deg)}
+  .node.active .dot{background:var(--amber);animation:blink 1s steps(2) infinite}
+  .node.done{opacity:1;box-shadow:3px 4px 0 0 var(--mint)} .node.done .dot{background:var(--mint)}
+  .node.rework{opacity:1;box-shadow:4px 5px 0 0 var(--coral)} .node.rework .dot{background:var(--coral)}
+  .pip{display:flex;gap:12px;align-items:center;padding:0 16px 16px}
+  .bubble{position:relative;flex:1;min-width:0;background:var(--sun);border:var(--bd);border-radius:14px;padding:10px 13px;box-shadow:3px 3px 0 0 var(--ink)}
+  .bubble::before{content:"";position:absolute;left:-10px;top:20px;width:14px;height:14px;background:var(--sun);border-left:var(--bd);border-bottom:var(--bd);transform:rotate(45deg)}
+  .bubble .who{font-family:var(--d);font-weight:800;font-size:.7rem;color:var(--grape);text-transform:uppercase}
+  .bubble .say{font-size:.92rem;word-wrap:break-word}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:16px;padding:16px}
+  @media (max-width:640px){.gallery{grid-template-columns:1fr}}
+  .cover-box{border:var(--bd);border-radius:14px;overflow:hidden;background:var(--sun);aspect-ratio:3/4;display:grid;place-items:center;cursor:zoom-in;position:relative;max-width:100%}
+  .cover-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .ctag{position:absolute;left:8px;top:8px;font-family:var(--m);font-size:.58rem;text-transform:uppercase;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:2px 7px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;align-content:start}
+  .tile{border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 0 var(--ink);cursor:zoom-in;position:relative}
+  .tile img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:#fff;border-bottom:2px solid var(--ink)}
+  .tile .cap{font-size:.72rem;padding:6px 8px;line-height:1.3;max-height:4.2em;overflow:hidden}
+  .tile .n{position:absolute;left:6px;top:6px;font-family:var(--m);font-size:.6rem;background:var(--sun);border:1.5px solid var(--ink);border-radius:7px;padding:1px 6px}
+  .tile.redrawn{box-shadow:3px 3px 0 0 var(--coral)}
+  .ph{border:2px dashed #b9ab92;border-radius:12px;aspect-ratio:3/4.6;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:.75rem;padding:8px;background:repeating-linear-gradient(45deg,#fffaf0 0 10px,#fff3dd 10px 20px)}
+  .empty{padding:26px 16px;text-align:center;color:var(--soft)}
+
+  .revise{display:flex;flex-direction:column;gap:8px;padding:0 16px 16px}
+  .revise textarea{width:100%;border:2px solid var(--ink);border-radius:12px;padding:10px;background:var(--sun);resize:vertical}
+  .revise button{align-self:flex-start}
+
+  /* concept picker */
+  .concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:16px}
+  .concept{border:2px solid var(--ink);border-radius:16px;padding:14px;background:var(--sun);display:flex;flex-direction:column;gap:8px;box-shadow:3px 3px 0 0 var(--ink)}
+  .concept h3{font-size:1.05rem;line-height:1.15}
+  .concept .hook{font-weight:700}
+  .concept .story{font-size:.86rem;color:var(--soft);font-weight:600}
+  .concept .ai{font-family:var(--m);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--grape)}
+  .concept button{margin-top:auto;align-self:flex-start}
+
+  /* ready card */
+  .final{padding:14px 16px 0}
+  .final img{width:100%;display:block;border:var(--bd);border-radius:12px;box-shadow:3px 3px 0 0 var(--ink);cursor:zoom-in;background:var(--sun)}
+  .checks{list-style:none;margin:0;padding:0 16px 8px;display:flex;flex-direction:column;gap:6px}
+  .checks li{font-size:.84rem;padding:7px 10px;border-radius:10px;background:var(--sun);border:1.5px solid var(--line)}
+  .checks li.fail{background:#FFE4DC;border-color:var(--coral)} .checks li.warn{background:#FFF1CC;border-color:var(--gold)}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;padding:6px 16px 16px}
+  .result{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+  .result .big{font-family:var(--d);font-weight:800;font-size:1.3rem}
+
+  /* feed */
+  .feed{max-height:330px;overflow:auto;padding:8px 12px 12px}
+  .ev{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:6px 8px;border-radius:10px;align-items:baseline;font-size:.8rem}
+  .ev+.ev{margin-top:4px}
+  .ev .t{font-family:var(--m);font-size:.62rem;color:var(--soft)} .ev .w{font-family:var(--d);font-weight:800;font-size:.68rem;text-transform:uppercase}
+  .ev .m{word-wrap:break-word;min-width:0}
+  .ev.dispatch{background:#F3EEFF} .ev.dispatch .w{color:var(--grape)}
+  .ev.done{background:#DEF7EF} .ev.done .w{color:#0b8f6f}
+  .ev.fail{background:#FFE4DC} .ev.fail .w{color:#c7482f}
+  .ev.work,.ev.start{background:#FFF6DF} .ev.work .w,.ev.start .w{color:#9a6a06}
+  .ev.success{background:#DEF7EF} .ev.error{background:#FFE4DC}
+
+  /* library */
+  .lib{display:flex;flex-direction:column;gap:8px;padding:12px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;background:#fff}
+  .row:hover{background:var(--sun)} .row.sel{box-shadow:3px 3px 0 0 var(--grape);background:#F6F1FF}
+  .row .tt{font-family:var(--d);font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{grid-column:1/-1;font-family:var(--m);font-size:.6rem;color:var(--soft)}
+
+  /* modal + lightbox */
+  .overlay{position:fixed;inset:0;background:rgba(32,26,20,.55);display:none;place-items:center;z-index:50;padding:18px}
+  .overlay.show{display:grid}
+  .modal{background:var(--card);border:var(--bd);border-radius:20px;box-shadow:var(--pop);width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column}
+  .modal .body{overflow:auto;padding:16px}
+  .modal pre{white-space:pre-wrap;font-family:var(--b);font-size:.9rem;margin:0}
+  .modal textarea{width:100%;min-height:46vh;border:2px solid var(--ink);border-radius:12px;padding:12px;font-family:var(--m);font-size:.8rem;background:var(--sun)}
+  .light img{max-width:min(92vw,900px);max-height:78vh;border:var(--bd);border-radius:14px;background:#fff;display:block}
+  .light .lc{background:var(--card);border:var(--bd);border-radius:14px;padding:10px 14px;margin-top:10px;max-width:min(92vw,900px)}
+  .add{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;align-items:center;margin-bottom:14px}
+  @media (max-width:700px){.add{grid-template-columns:1fr}}
+  .add input,.add select{padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);width:100%}
+  .toast{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:420px}
+  .toast.show{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
+      <line x1="24" y1="3" x2="24" y2="10" stroke="#201A14" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="24" cy="3.5" r="3" fill="#FFBE2E" stroke="#201A14" stroke-width="2"/>
+      <rect x="8" y="10" width="32" height="26" rx="11" fill="#fff" stroke="#201A14" stroke-width="2.5"/>
+      <rect x="13" y="16" width="22" height="13" rx="6.5" fill="#8C5CF6" stroke="#201A14" stroke-width="2"/>
+      <circle cx="20" cy="22.5" r="2.6" fill="#fff"/><circle cx="28" cy="22.5" r="2.6" fill="#fff"/>
+      <path d="M20 26.5 Q24 29 28 26.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <rect x="14" y="36" width="8" height="7" rx="3.5" fill="#fff" stroke="#201A14" stroke-width="2.3"/>
+      <rect x="26" y="36" width="8" height="7" rx="3.5" fill="#fff" stroke="#201A14" stroke-width="2.3"/>
+    </svg>
+    <div><div class="wm">BRIGHTBYTE</div><div class="tag">Studio</div></div>
+  </div>
+  <span class="chip idle" id="status"><span class="dot"></span><span id="statusTxt">Connecting…</span></span>
+  <button class="btn" id="ideasBtn" type="button">💡 Idea inbox</button>
+</div></header>
+
+<main class="wrap">
+  <div class="col">
+    <!-- MAKE A BOOK -->
+    <section class="card" id="makeCard">
+      <div class="chd"><span class="bead" style="background:var(--gold)"></span><h2>Make a book</h2>
+        <span class="sp label" id="makeHint">pick, press go, watch</span></div>
+      <div class="pad" id="makeBody">
+        <div class="form" id="form">
+          <div class="field half"><label class="label">What are we making?</label>
+            <div class="seg" id="productSeg"><button type="button" data-p="coloring" class="on">Coloring book</button><button type="button" data-p="picture">Picture book</button></div></div>
+          <div class="field half" id="pagesField"><label class="label" for="pages" id="pagesLabel">Coloring pages</label>
+            <div class="range"><input type="range" id="pages" min="4" max="50" step="1" value="6"><b class="mono" id="pagesVal">6</b></div></div>
+          <div class="field half" id="titleField"><label class="label" for="title">Title</label><input type="text" id="title" value="Pip's Big Little World"></div>
+          <div class="field half" id="subField"><label class="label" for="subtitle">Subtitle</label><input type="text" id="subtitle" value="A Coloring Book"></div>
+          <div class="field half"><label class="label" for="topic">Topic (from your idea inbox)</label><select id="topic"></select></div>
+          <div class="field half" id="customField" hidden><label class="label" for="custom">Your topic</label><input type="text" id="custom" placeholder="e.g. robots that help at the beach"></div>
+          <div class="full" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <button class="btn go" id="goBtn" type="button">▶ Make this book</button>
+            <span class="estimate muted" id="estimate"></span>
+          </div>
+        </div>
+      </div>
+      <div class="pad running-banner" id="runBody" hidden>
+        <div><div class="label">Now making</div><div class="big" id="runTitle">—</div>
+          <div class="mono muted" style="font-size:.72rem" id="runMeta"></div></div>
+        <span style="margin-left:auto"></span>
+        <button class="btn stop" id="stopBtn" type="button">■ Stop</button>
+      </div>
+    </section>
+
+    <!-- PICK A STORY (picture books, Gate 1) -->
+    <section class="card" id="pickCard" hidden>
+      <div class="chd"><span class="bead" style="background:var(--coral)"></span><h2>Pick a story</h2>
+        <span class="sp label">your call · then the team makes it</span></div>
+      <div class="concepts" id="concepts"></div>
+    </section>
+
+    <!-- PRODUCTION LINE -->
+    <section class="card">
+      <div class="chd"><span class="bead" style="background:var(--grape)"></span><h2>Production line</h2><span class="sp label" id="lineFor"></span></div>
+      <div class="pipe" id="pipe"></div>
+      <div class="pip">
+        <svg width="58" height="58" viewBox="0 0 48 48" aria-hidden="true" id="pipFace">
+          <rect x="7" y="9" width="34" height="28" rx="12" fill="#fff" stroke="#201A14" stroke-width="2.5"/>
+          <rect x="12" y="15" width="24" height="15" rx="7" fill="#8C5CF6" stroke="#201A14" stroke-width="2"/>
+          <circle cx="19.5" cy="22.5" r="3" fill="#fff"/><circle cx="28.5" cy="22.5" r="3" fill="#fff"/>
+          <path d="M19 27 Q24 30 29 27" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <line x1="24" y1="3" x2="24" y2="9" stroke="#201A14" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="24" cy="3.5" r="2.8" fill="#FFBE2E" stroke="#201A14" stroke-width="1.8"/>
+        </svg>
+        <div class="bubble"><div class="who">Pip</div><div class="say" id="pipSay">Hi! Pick a book above and I'll get the team started.</div></div>
+      </div>
+    </section>
+
+    <!-- PAGES -->
+    <section class="card">
+      <div class="chd"><span class="bead" style="background:var(--mint)"></span><h2>Pages</h2><span class="sp label" id="pagesFor"></span></div>
+      <div class="gallery">
+        <div><div class="label" style="margin-bottom:6px">Cover illustration (before title)</div><div class="cover-box" id="coverBox"><span class="muted" style="font-size:.8rem">not drawn yet</span></div></div>
+        <div><div class="label" style="margin-bottom:6px" id="pageCount">Pages</div><div class="grid" id="grid"></div>
+          <div class="empty" id="gridEmpty">No pages yet. They'll pop in here the moment they're drawn.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <!-- READY -->
+    <section class="card" id="readyCard" hidden>
+      <div class="chd"><span class="bead" style="background:var(--mint)"></span><h2>Ready for Amazon</h2></div>
+      <div class="final" id="finalCover" hidden>
+        <div class="label" style="margin-bottom:6px">Finished cover · back · spine · front</div>
+        <img id="finalImg" alt="Finished full-wrap cover">
+      </div>
+      <div class="result"><span class="chip" id="preChip"><span class="dot"></span><span id="preTxt">—</span></span><span class="muted" id="preNote"></span></div>
+      <ul class="checks" id="checks"></ul>
+      <div class="actions" id="actions"></div>
+      <div class="revise" id="reviseBox">
+        <label class="label" for="reviseText">Request changes (the team revises this book)</label>
+        <textarea id="reviseText" rows="3" placeholder="e.g. The words cover too much of the pictures, trim them. Or: make Remi look happier on page 3."></textarea>
+        <button class="btn gold" id="reviseBtn" type="button">✎ Revise this book</button>
+      </div>
+    </section>
+
+    <!-- FEED -->
+    <section class="card">
+      <div class="chd"><span class="bead" style="background:var(--coral)"></span><h2>Live feed</h2><span class="sp label">newest first</span></div>
+      <div class="feed" id="feed"><div class="empty">Nothing yet.</div></div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="card">
+      <div class="chd"><span class="bead" style="background:var(--sky)"></span><h2>Your books</h2><span class="sp label" id="libCount"></span></div>
+      <div class="lib" id="lib"><div class="empty">No books yet.</div></div>
+    </section>
+  </div>
+</main>
+
+<!-- overlays -->
+<div class="overlay light" id="light"><div><img id="lightImg" alt=""><div class="lc" id="lightCap"></div></div></div>
+<div class="overlay" id="modal"><div class="modal">
+  <div class="chd"><h2 id="modalTitle">—</h2><span class="sp"></span><button class="btn" id="modalCopy" type="button" hidden>Copy</button><button class="btn" id="modalClose" type="button">Close</button></div>
+  <div class="body" id="modalBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const G = window.gsap;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const enc = encodeURIComponent;
+  // agents write markdown; show it as plain friendly text
+  const plain = s => String(s ?? "").replace(/^#+\s*/gm, "").replace(/\*\*|__|`/g, "").replace(/^\s*[-*]\s+/gm, "• ").replace(/\s+/g, " ").trim();
+
+  const NAMES = {
+    showrunner:["Showrunner","plans the book"], coloring_designer:["Page Artist","draws every page"],
+    art_critic:["Art Critic","checks the drawings"], values_critic:["Idea Checker","checks what kids learn"],
+    metadata_marketing:["Amazon Listing","writes the KDP packet"], layout:["Interior","builds the inside PDF"],
+    cover_designer:["Cover","builds the cover PDF"], preflight_qa:["Preflight","checks KDP rules"],
+    concept_editor:["Concepts","pitches 3 ideas"], story_architect:["Story Map","plans the spreads"],
+    author:["Author","writes the story"], line_editor:["Line Editor","makes it sound human"],
+    art_director:["Art Director","plans every picture"], illustrator:["Illustrator","paints every page"],
+    page_checker:["Page Check","looks at finished pages"],
+  };
+  const LINES = {
+    coloring:["showrunner","coloring_designer","art_critic","values_critic","metadata_marketing","line_editor","layout","cover_designer","preflight_qa"],
+    concepts:["showrunner","concept_editor"],
+    picture:["showrunner","story_architect","author","values_critic","line_editor","art_director","illustrator","art_critic","metadata_marketing","layout","page_checker","cover_designer","preflight_qa"],
+    revise:["showrunner","line_editor","art_director","illustrator","layout","page_checker","cover_designer","preflight_qa"],
+  };
+
+  const S = {sel:null, since:0, events:[], tiles:new Map(), product:"coloring", follow:true, ideas:null, books:[], book:null, running:null};
+
+  async function api(path, body) {
+    const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || r.statusText);
+    return data;
+  }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3600); }
+  function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+  /* ------------------------------ form ------------------------------ */
+  function updateEstimate() {
+    const n = +$("pages").value; $("pagesVal").textContent = n;
+    if (S.product === "coloring") {
+      const cap = (4 + 0.35 * n).toFixed(2);
+      $("estimate").textContent = `≈ ${n + 2}–${Math.ceil(n * 1.3) + 3} Higgsfield credits · AI spend capped at $${cap} · about ${Math.round(4 + n * 0.6)} min`;
+    } else {
+      const cap = (6 + 0.7 * n).toFixed(2);
+      let k = Math.max(2, 24 - (n + 10)); if ((n + 10 + k) % 2) k++; k = Math.min(k, n);
+      $("estimate").textContent = `Step 1: 3 story ideas to pick from (cap $4). Step 2, after you pick: ${n} painted pages + ${k} coloring scenes, ≈ ${n + k + 5}–${Math.ceil((n + k) * 1.3) + 6} Higgsfield credits, AI cap $${cap}`;
+    }
+  }
+  $("productSeg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.product = b.dataset.p;
+    [...$("productSeg").children].forEach(x => x.classList.toggle("on", x === b));
+    const pic = S.product === "picture";
+    $("pagesLabel").textContent = pic ? "Story pages (painted after you pick a story)" : "Coloring pages";
+    $("pages").min = pic ? 6 : 4; $("pages").max = pic ? 16 : 50; $("pages").value = pic ? 12 : 6;
+    $("subField").hidden = pic; $("titleField").hidden = pic;
+    fillTopics(); updateEstimate();
+  });
+  $("pages").addEventListener("input", updateEstimate);
+  $("topic").addEventListener("change", () => { $("customField").hidden = $("topic").value !== "__custom"; });
+  function fillTopics() {
+    const sel = $("topic"); const list = S.ideas ? (S.product === "coloring" ? S.ideas.coloring : S.ideas.stories) : [];
+    sel.innerHTML = `<option value="">Let Pip choose</option>` +
+      list.map(i => `<option value="${esc(i.title + (i.desc ? " — " + i.desc : ""))}">${esc(i.title)}</option>`).join("") +
+      `<option value="__custom">Write my own…</option>`;
+    $("customField").hidden = true;
+  }
+  $("goBtn").addEventListener("click", async () => {
+    const t = $("topic").value;
+    const topic = t === "__custom" ? $("custom").value.trim() : t;
+    $("goBtn").disabled = true;
+    try {
+      const r = await api("/api/run", {product:S.product, pages:+$("pages").value, title:$("title").value,
+        subtitle:$("subtitle").value, topic});
+      S.follow = true; select(r.book); toast("Started! Pip is briefing the team.");
+      tick();
+    } catch (e) { toast(e.message); }
+    finally { $("goBtn").disabled = false; }
+  });
+  let stopArmed = 0;
+  $("stopBtn").addEventListener("click", async () => {
+    if (Date.now() - stopArmed > 3000) { stopArmed = Date.now(); $("stopBtn").textContent = "Click again to stop"; setTimeout(() => $("stopBtn").textContent = "■ Stop", 3000); return; }
+    try { await api("/api/stop", {}); toast("Stopped. Pages made so far are kept."); } catch (e) { toast(e.message); }
+  });
+
+  /* ------------------------------ state ------------------------------ */
+  function renderState(st, books) {
+    S.running = st.running ? st : null;
+    const chip = $("status");
+    if (st.running) { chip.className = "chip run"; $("statusTxt").textContent = "Making a book · " + fmt(st.elapsed); }
+    else { const ready = books.filter(b => b.status === "ready").length;
+      chip.className = "chip " + (ready ? "ready" : "idle"); $("statusTxt").textContent = ready ? `Idle · ${ready} ready for Amazon` : "Idle"; }
+    $("makeBody").hidden = !!st.running; $("runBody").hidden = !st.running;
+    if (st.running) {
+      const b = books.find(x => x.id === st.book);
+      $("runTitle").textContent = b ? b.title : st.book;
+      $("runMeta").textContent = `${st.product} · ${fmt(st.elapsed)} elapsed` + (b && b.budget ? ` · cap $${b.budget}` : "");
+    }
+  }
+
+  function renderLibrary(books) {
+    S.books = books; $("libCount").textContent = books.length ? books.length + " total" : "";
+    if (!books.length) { $("lib").innerHTML = `<div class="empty">No books yet. Make your first one!</div>`; return; }
+    const cls = {running:"run", ready:"ready", "needs fixes":"fix", "pick a concept":"run"};
+    $("lib").innerHTML = books.map(b => `
+      <div class="row ${b.id === S.sel ? "sel" : ""}" data-id="${esc(b.id)}" role="button" tabindex="0">
+        <div class="tt">${esc(b.title)}</div>
+        <span class="chip ${cls[b.status] || "idle"}"><span class="dot"></span>${esc(b.status)}</span>
+        <div class="meta">${esc(b.product || "")} · ${b.pages} pages${b.cost != null ? " · $" + b.cost.toFixed(2) : ""} · ${esc(b.id)}</div>
+      </div>`).join("");
+  }
+  $("lib").addEventListener("click", e => { const r = e.target.closest(".row"); if (!r) return;
+    S.follow = S.running && S.running.book === r.dataset.id; select(r.dataset.id); tick(); });
+
+  function select(id) {
+    if (S.sel === id) return;
+    S.sel = id; S.since = 0; S.events = []; S.tiles.clear();
+    $("grid").innerHTML = ""; $("feed").innerHTML = ""; $("coverBox").innerHTML = `<span class="muted" style="font-size:.8rem">not drawn yet</span>`;
+    $("coverBox")._mtime = null;
+  }
+
+  /* ------------------------------ book ------------------------------ */
+  function lastRunEvents() { let i = S.events.map(e => e.kind).lastIndexOf("start"); return i < 0 ? S.events : S.events.slice(i); }
+
+  function renderPipeline(b) {
+    const run = lastRunEvents();
+    const start = run.find(e => e.kind === "start");
+    let product = (start && start.product) || b.summary.product || "coloring";
+    if (product === "picture" && start && start.stage === "concepts") product = "concepts";
+    if (start && start.stage === "revise") product = "revise";
+    const finished = run.some(e => ["success","error_max_budget_usd","error_during_execution","error_max_turns"].includes(e.kind));
+    const running = S.running && S.running.book === S.sel;
+    const st = {};
+    for (const e of run) {
+      if (!LINES[product].includes(e.agent)) continue;
+      if (e.kind === "dispatch") st[e.agent] = "active";
+      else if (e.kind === "done") st[e.agent] = "done";
+      else if (e.kind === "fail") st[e.agent] = "rework";
+    }
+    st.showrunner = running ? "active" : (finished || b.summary.status === "ready" ? "done" : (run.length ? "done" : ""));
+    if (b.summary.status === "ready") LINES[product].forEach(a => st[a] = "done");
+    const label = {active:"working", done:"done", rework:"sent back", "":"waiting"};
+    $("pipe").innerHTML = LINES[product].map(a => `
+      <div class="node ${st[a] || ""}"><div class="t">${NAMES[a][0]}</div>
+        <div class="s"><span class="dot"></span>${label[st[a] || ""]}</div>
+        <div class="muted" style="font-size:.7rem;margin-top:3px">${NAMES[a][1]}</div></div>`).join("");
+    $("lineFor").textContent = b.summary.title;
+    const say = [...run].reverse().find(e => e.agent === "showrunner" && (e.kind === "work" || e.kind === "start"));
+    const newSay = say ? plain(say.msg).slice(0, 260) : "Hi! Pick a book above and I'll get the team started.";
+    if ($("pipSay").textContent !== newSay) { $("pipSay").textContent = newSay;
+      if (G) G.fromTo("#pipFace", {y:0}, {y:-6, duration:.18, yoyo:true, repeat:1}); }
+    return {product, start, running};
+  }
+
+  function renderFeed(newEvents) {
+    if (!newEvents.length) { if (!S.events.length) $("feed").innerHTML = `<div class="empty">Nothing yet.</div>`; return; }
+    if ($("feed").querySelector(".empty")) $("feed").innerHTML = "";
+    for (const e of newEvents) {
+      const name = (NAMES[e.agent] || [e.agent || "studio"])[0];
+      const row = document.createElement("div");
+      row.className = "ev " + (e.kind || "work");
+      row.innerHTML = `<span class="t">${esc(e.t || "")}</span><span class="w">${esc(name)}</span><span class="m">${esc(plain(e.msg).slice(0, 240))}</span>`;
+      $("feed").prepend(row);
+      if (G && S.events.length > newEvents.length) G.from(row, {opacity:0, x:10, duration:.3});
+    }
+  }
+
+  function thumbUrl(file, mtime, w) { return `/thumb?book=${enc(S.sel)}&file=${enc(file)}&w=${w}&v=${mtime}`; }
+
+  function renderGallery(b, ctx) {
+    $("pagesFor").textContent = b.summary.title;
+    // cover
+    if (b.cover && $("coverBox")._mtime !== b.cover.mtime) {
+      $("coverBox")._mtime = b.cover.mtime;
+      $("coverBox").innerHTML = `<img alt="Cover art" src="${thumbUrl(b.cover.file, b.cover.mtime, 600)}"><span class="ctag">cover</span>`;
+      $("coverBox").onclick = () => openLight(b.cover.file, b.cover.mtime, b.summary.title + " — cover art", "");
+      if (G) G.from("#coverBox img", {scale:.92, opacity:0, duration:.5, ease:"back.out(1.6)"});
+    }
+    // pages
+    const grid = $("grid");
+    grid.querySelectorAll(".ph").forEach(p => p.remove());
+    b.images.forEach((im, i) => {
+      const known = S.tiles.get(im.file);
+      if (known && known.mtime === im.mtime) { known.el.querySelector(".cap").textContent = im.caption || ""; return; }
+      let el = known && known.el;
+      if (!el) { el = document.createElement("div"); el.className = "tile"; grid.appendChild(el); }
+      else el.classList.add("redrawn");
+      el.innerHTML = `<span class="n">${String(i + 1).padStart(2, "0")}</span><img alt="Page ${i + 1}" loading="lazy" src="${thumbUrl(im.file, im.mtime, 420)}"><div class="cap">${esc(im.caption || "")}</div>`;
+      el.onclick = () => openLight(im.file, im.mtime, im.caption, im.idea);
+      S.tiles.set(im.file, {el, mtime:im.mtime});
+      if (G) G.from(el, {scale:.8, opacity:0, duration:.45, ease:"back.out(1.8)"});
+    });
+    // placeholders while drawing
+    const planned = ctx.start && ctx.start.pages ? ctx.start.pages : 0;
+    if (ctx.running && (ctx.product === "coloring" || ctx.product === "picture")) {
+      for (let i = b.images.length + 1; i <= planned; i++) {
+        const ph = document.createElement("div"); ph.className = "ph";
+        ph.innerHTML = `<div>Page ${i}<br>${ctx.product === "picture" ? "waiting to be painted…" : "being drawn…"}</div>`; grid.appendChild(ph);
+      }
+    }
+    $("gridEmpty").hidden = b.images.length > 0 || (ctx.running && planned > 0);
+    $("pageCount").textContent = planned ? `Pages · ${b.images.length} of ${planned}` : `Pages · ${b.images.length}`;
+  }
+
+  function renderReady(b) {
+    const s = b.summary;
+    const show = s.has_interior || s.has_cover || s.has_packet || b.preflight || b.concepts;
+    $("readyCard").hidden = !show; if (!show) return;
+    const fc = b.cover_final;
+    $("finalCover").hidden = !fc;
+    if (fc && $("finalImg")._v !== fc.mtime) {
+      $("finalImg")._v = fc.mtime;
+      $("finalImg").src = thumbUrl(fc.file, fc.mtime, 900);
+      $("finalImg").onclick = () => openLight(fc.file, fc.mtime, "Finished cover — this is what gets printed", "");
+    }
+    const pass = s.preflight === "PASS";
+    $("preChip").className = "chip " + (pass ? "ready" : s.preflight ? "fix" : "idle");
+    $("preTxt").textContent = b.concepts && !s.preflight ? "concepts ready" : pass ? "preflight passed" : s.preflight ? "needs fixes" : "in progress";
+    $("preNote").textContent = pass ? "Review, then upload on KDP." : "";
+    const lines = (b.preflight || "").split("\n").filter(l => l.startsWith("- "));
+    $("checks").innerHTML = lines.map(l => {
+      const cls = l.includes("❌") ? "fail" : l.includes("⚠") ? "warn" : "";
+      return `<li class="${cls}">${esc(l.slice(2).replace(/\*\*/g, ""))}</li>`; }).join("");
+    const btn = (label, act, cls = "") => `<button class="btn ${cls}" type="button" data-act="${act}">${label}</button>`;
+    $("actions").innerHTML =
+      (s.has_interior ? btn("📖 Interior PDF", "open:interior.pdf", "gold") : "") +
+      (s.has_cover ? btn("🎨 Cover PDF", "open:cover.pdf", "gold") : "") +
+      (s.has_packet ? btn("🛒 KDP listing text", "packet") : "") +
+      (b.concepts ? btn("💡 See concepts", "concepts", "gold") : "") +
+      btn("📁 Open folder", "open:");
+    $("actions").onclick = async e => {
+      const a = e.target.closest("button"); if (!a) return;
+      const act = a.dataset.act;
+      if (act.startsWith("open:")) { try { await api("/api/open", {book:S.sel, file:act.slice(5)}); toast("Opened on your computer."); } catch (err) { toast(err.message); } }
+      if (act === "packet") openModal("KDP listing — copy into Amazon", b.packet, true);
+      if (act === "concepts") openModal("Story concepts — pick one", b.concepts, true);
+    };
+  }
+
+  function renderConcepts(b) {
+    const list = b.concept_list || [];
+    const show = list.length && !(b.book && b.book.spreads) && !(S.running && S.running.book === S.sel);
+    $("pickCard").hidden = !show; if (!show) return;
+    const key = S.sel + list.length;
+    if ($("concepts")._k === key) return; $("concepts")._k = key;
+    $("concepts").innerHTML = list.map((c, i) => `
+      <div class="concept">
+        ${c.recommended ? `<span class="ai" style="color:#0b8f6f">★ The team's pick</span>` : ""}
+        <h3>${esc(c.title || "Idea " + (i + 1))}</h3>
+        ${c.subtitle ? `<div class="ai" style="color:var(--soft)">${esc(c.subtitle)}</div>` : ""}
+        <div class="hook">${esc(c.hook || "")}</div>
+        <div class="story">${esc(c.story || "")}</div>
+        <div class="ai">AI idea: ${esc(c.ai_idea || "")}</div>
+        <button class="btn go" type="button" data-i="${i + 1}">▶ Make this one</button>
+      </div>`).join("");
+    $("concepts").onclick = async e => {
+      const btn = e.target.closest("button[data-i]"); if (!btn) return;
+      const pages = S.product === "picture" ? +$("pages").value : 12;
+      btn.disabled = true;
+      try {
+        await api("/api/run", {product:"picture", book:S.sel, concept:btn.dataset.i, pages});
+        S.follow = true; toast(`Making it! ${pages} pages. Watch the pages appear below.`); tick();
+      } catch (err) { toast(err.message); btn.disabled = false; }
+    };
+  }
+
+  async function loadBook() {
+    const b = await api(`/api/book?id=${enc(S.sel)}&since=${S.since}`);
+    S.events.push(...b.events); S.since = b.total_events; S.book = b;
+    const ctx = renderPipeline(b);
+    renderConcepts(b);
+    renderFeed(b.events);
+    renderGallery(b, ctx);
+    renderReady(b);
+  }
+
+  /* ------------------------------ overlays ------------------------------ */
+  function openLight(file, mtime, cap, idea) {
+    $("lightImg").src = thumbUrl(file, mtime, 1500);
+    $("lightCap").innerHTML = `<b>${esc(cap || "")}</b>${idea ? `<div class="muted" style="font-size:.85rem;margin-top:4px">For grown-ups: ${esc(idea)}</div>` : ""}`;
+    $("lightCap").hidden = !cap && !idea; $("light").classList.add("show");
+  }
+  $("light").addEventListener("click", () => $("light").classList.remove("show"));
+  function openModal(title, html, copyable) {
+    $("modalTitle").textContent = title; $("modalCopy").hidden = !copyable;
+    $("modalBody").innerHTML = typeof html === "string" ? `<pre>${esc(html)}</pre>` : "";
+    if (typeof html !== "string") $("modalBody").appendChild(html);
+    $("modal").classList.add("show");
+    $("modalCopy").onclick = async () => { try { await navigator.clipboard.writeText(html); toast("Copied!"); } catch { toast("Select the text and copy it manually."); } };
+  }
+  $("reviseBtn").addEventListener("click", async () => {
+    const text = $("reviseText").value.trim();
+    if (!text) return toast("Tell the team what to change first.");
+    const product = (S.book && S.book.summary.product) || "picture";
+    $("reviseBtn").disabled = true;
+    try {
+      await api("/api/run", {product, book:S.sel, revise:text, pages:6});
+      $("reviseText").value = ""; S.follow = true; toast("Revising! Watch the production line."); tick();
+    } catch (e) { toast(e.message); }
+    finally { $("reviseBtn").disabled = false; }
+  });
+
+  $("modalClose").addEventListener("click", () => $("modal").classList.remove("show"));
+  $("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").classList.remove("show"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("modal").classList.remove("show"); $("light").classList.remove("show"); } });
+
+  $("ideasBtn").addEventListener("click", async () => {
+    const data = await api("/api/ideas"); S.ideas = data; fillTopics();
+    const box = document.createElement("div");
+    box.innerHTML = `
+      <div class="label" style="margin-bottom:6px">Quick add</div>
+      <div class="add">
+        <select id="addKind"><option value="coloring">🎨 Coloring topic</option><option value="story">📖 Story idea</option></select>
+        <input id="addTitle" placeholder="Title (e.g. Robots at the Beach)">
+        <input id="addDesc" placeholder="What's it about? Which AI idea?">
+        <button class="btn go" id="addBtn" type="button">Add</button>
+      </div>
+      <div class="label" style="margin:12px 0 6px">Or edit the whole inbox</div>
+      <textarea id="ideasText" spellcheck="true"></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px"><button class="btn gold" id="saveIdeas" type="button">Save inbox</button></div>`;
+    openModal("Idea inbox", box, false);
+    $("ideasText").value = data.text;
+    $("addBtn").onclick = async () => {
+      const title = $("addTitle").value.trim(); if (!title) return toast("Give it a title first.");
+      const d = await api("/api/ideas", {add:title, desc:$("addDesc").value.trim(), kind:$("addKind").value});
+      S.ideas = d; fillTopics(); $("ideasText").value = d.text; $("addTitle").value = ""; $("addDesc").value = ""; toast("Added to your inbox.");
+    };
+    $("saveIdeas").onclick = async () => { const d = await api("/api/ideas", {text:$("ideasText").value}); S.ideas = d; fillTopics(); toast("Inbox saved."); };
+  });
+
+  /* ------------------------------ loop ------------------------------ */
+  let busy = false;
+  async function tick() {
+    if (busy) return; busy = true;
+    try {
+      const [st, books] = await Promise.all([api("/api/state"), api("/api/books")]);
+      renderState(st, books);
+      if (st.running && S.follow) select(st.book);
+      if (!S.sel && books.length) select(books[0].id);
+      renderLibrary(books);
+      if (S.sel) await loadBook();
+      $("status").classList.remove("conn-bad");
+    } catch (e) {
+      $("status").className = "chip fix conn-bad"; $("statusTxt").textContent = "Studio server not running";
+    } finally { busy = false; }
+  }
+  api("/api/ideas").then(d => { S.ideas = d; fillTopics(); }).catch(() => fillTopics());
+  updateEstimate(); tick(); setInterval(tick, 2000);
+})();
+</script>
+</body>
+</html>

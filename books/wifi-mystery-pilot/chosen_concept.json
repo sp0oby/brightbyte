@@ -1,0 +1,39 @@
+{
+  "id": 1,
+  "title": "The Night the Wi-Fi Went Quiet",
+  "subtitle": "A Remi and Pip Mystery",
+  "story_pages": 6,
+  "hook": "Grandma's goodnight call won't go through, so Remi and Pip play detective with the blinking lights on the router and find out the robot vacuum did it.",
+  "ai_idea": "Your devices send messages in tiny pieces to the router, which passes them out through a cable to the internet. Wi-Fi is just the invisible part inside your house, so it can work even when the internet can't.",
+  "synopsis": "It's almost bedtime and Remi's goodnight video call to Grandma just spins and spins. Pip doesn't know why, so he and Remi go hunting for clues: the tablet says 'no internet', yet Pip can still send Remi's dinosaur drawing to the printer in the next room. At the router they find the next clue, one little light green (the Wi-Fi is fine) and one little light dark (the way out to the internet is not). Behind the bookshelf the cable to the wall is lying loose, and a wiggly trail in the carpet leads straight to the robot vacuum, snoozing on its dock. Mum plugs the cable back in, everyone waits one very long minute, the light goes green, and Grandma's face pops up just in time to say goodnight. Before bed, Remi helps draw a 'no-go' square around the router in the vacuum's app.",
+  "central_metaphor": "Messages as little folded notes. Every message (Remi's 'goodnight', his drawing) is torn into small notes, each with an address on the front. The router is the house's sorting desk: notes for the printer stay inside the house, notes for Grandma go out through the cable in the wall. When the cable is loose, the notes for Grandma pile up at the desk with nowhere to go.",
+  "metaphor_accuracy": "True to how networks work: data really is split into small addressed packets; the router really does deliver local traffic inside the home network and forwards everything else out its internet connection. A working printer plus a failed video call is exactly how Wi-Fi and the internet differ in real life. Router status lights showing Wi-Fi on but internet off is real.",
+  "what_kids_learn": [
+    "When you send something, it travels in lots of tiny pieces, each with an address, like little notes.",
+    "The router is the house's sorting desk: it sends some notes to things in the house and some out to the rest of the world.",
+    "Wi-Fi and the internet are not the same: the Wi-Fi can still be working inside the house when the cable to the outside world isn't.",
+    "When something stops working, you can look for clues, and a grown-up does the fixing."
+  ],
+  "pip_role": "Detective partner who honestly doesn't know the answer. Pip runs the 'printer test', reads the router lights out loud, and keeps a clue list on his screen face.",
+  "remi_role": "Lead detective. Remi spots the dark light and the wiggly carpet trail and solves the case; he fetches Mum rather than touching the cable himself.",
+  "tone": "Cozy, funny whodunit. Gentle suspense, a harmless culprit, a satisfying reveal.",
+  "standout_spreads": [
+    "Cutaway of the house with Remi's 'goodnight' drawn as a little stream of folded paper notes floating to the router desk, some peeling off to the printer, a pile stuck at the wall.",
+    "Extreme close-up of the router, its lights huge like a city skyline at night, Remi and Pip tiny in the foreground pointing at the one dark light.",
+    "The reveal: the robot vacuum asleep on its dock with a guilty-looking curl of cable trail behind it, Pip's screen face showing a question mark turning into an exclamation point."
+  ],
+  "why_kids_love_it": "Kids get to solve a real mystery in their own house, and the culprit is the robot vacuum.",
+  "age_range": "4-7",
+  "risks_caveats": [
+    "Child safety: Remi must never touch the cable or router himself; a grown-up plugs it back in. Keep that explicit in the art.",
+    "Real routers vary (some have a separate modem box). Keep the art to one generic box with 'Wi-Fi' and 'internet' lights so it stays true without brand-matching.",
+    "The vacuum must read as an accident, not a villain. No scolding, just a funny shrug and the no-go square.",
+    "Existing Wi-Fi-outage picture books (Bye-Bye, Wi-Fi; The Manic Panic) are about unplugged family time; this one is about how it works, so the angle is clear, but avoid any 'screens off is better' ending."
+  ],
+  "reference_job_ids": {
+    "pip_sheet": "8e6fcc8c-6a65-4923-811d-018a29385337",
+    "pip_pose": "4b8a9010-f962-4fb4-8614-0e7d40972b7c",
+    "remi_sheet": "318992c7-1939-4d5b-a4b8-0d94ae3ebfed",
+    "house_style": "5b2b2ef8-5d01-4db3-a126-247d361906bd"
+  }
+}

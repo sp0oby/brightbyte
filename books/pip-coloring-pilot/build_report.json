@@ -1,0 +1,47 @@
+{
+  "art": [
+    {
+      "page": 5,
+      "file": "pages/01.png",
+      "native_dpi": 272
+    },
+    {
+      "page": 7,
+      "file": "pages/02.png",
+      "native_dpi": 272
+    },
+    {
+      "page": 9,
+      "file": "pages/03.png",
+      "native_dpi": 272
+    },
+    {
+      "page": 11,
+      "file": "pages/04.png",
+      "native_dpi": 272
+    },
+    {
+      "page": 13,
+      "file": "pages/05.png",
+      "native_dpi": 272
+    },
+    {
+      "page": 15,
+      "file": "pages/06.png",
+      "native_dpi": 272
+    }
+  ],
+  "page_count": 24,
+  "trim": "8.5x11",
+  "bleed": false,
+  "interior": "black-and-white",
+  "coloring_pages": 6,
+  "min_native_dpi": 272,
+  "cover": {
+    "width_in": 17.304,
+    "height_in": 11.25,
+    "spine_in": 0.054,
+    "spine_text": false,
+    "front_art_native_dpi": 288
+  }
+}

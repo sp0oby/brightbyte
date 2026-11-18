@@ -19,6 +19,7 @@ Keep the black window open while you use it; close it to stop.
 | Watch it work | Production line lights up, Pip narrates, every page appears as it's drawn |
 | Change something | Open the book → **Request changes** → type what you want → **Revise this book** |
 | Get the files | **Ready for Amazon** → Interior PDF · Cover PDF · KDP listing text · Open folder |
+| Market a finished book | **Ready for Amazon** → **📣 Make marketing kit** (click twice to confirm) |
 | Add story ideas | **💡 Idea inbox** (or edit `story-ideas.md`) |
 
 Nothing is ever uploaded or published by the agents. That's always you, on kdp.amazon.com.
@@ -33,20 +34,37 @@ Nothing is ever uploaded or published by the agents. That's always you, on kdp.a
 | Picture book concepts | 0 | up to $4 (usually ~$1) | ~3 min |
 | Picture book, 12 pages | ~20–25 | up to $14 | ~30 min |
 | Revise a book | 0 unless repainting | up to $8 (usually ~$3) | ~10 min |
+| Marketing kit | ~12 (2 clips on Grok Lite; ~17 if a clip falls back to Kling Turbo) | up to $5 | ~15 min |
 
 Art uses the Higgsfield account you're signed into in the Claude app (Plus plan credits).
 AI spend uses the Anthropic API key in `.env`.
 
 ---
 
-## The team (14 agents)
+## The marketing kit (per book, in `books/<book>/marketing/`)
+| Piece | Where it goes | Your step |
+|---|---|---|
+| **A+ Content images** + `aplus_copy.md` | KDP → Marketing → A+ Content Manager | Upload images, paste the text, submit |
+| **2 short vertical clips** (`videos/clip_NN.mp4`) | TikTok, Reels, Shorts | Add music in the app, post (following `content_plan.md`) |
+| **Content plan** (4 weeks) | Your calendar | Post 3x a week |
+| **Free printable coloring page** (PDF) | Pinterest, your site, parent groups | Share as a free download that points to the book |
+| **Teacher activity sheet** (PDF) | Homeschool groups, Teachers Pay Teachers, schools | Share free, mention the book |
+| **Reviewer copy** (watermarked PDF) + `review_outreach.md` | Teachers, librarians, advance-reader services | Send the emails. Ask for honest reviews only, never paid, swapped or from close family |
+| **Ads keywords** (`ads_keywords.md`) | KDP → Marketing → Amazon Ads | Start an automatic campaign at $5–10/day; after 14 days move winners to manual |
+| **Author Central bio** (`brand/marketing/author_central.md` + logo) | author.amazon.com | Claim your book, paste the bio (needs a live book) |
+
+The agents never post, upload, email or start ads. Those are always your steps.
+
+## The team (17 agents)
 
 **Showrunner** (lead, plans and delegates) ·
 Story: **Concept Editor**, **Story Architect**, **Author**, **Line Editor** (makes every word sound
 human), **Idea Checker** (accuracy + kindness) ·
 Art: **Art Director**, **Illustrator**, **Page Artist** (coloring), **Art Critic** ·
 Production: **Layout**, **Page Check** (looks at every finished page), **Cover**, **Preflight** ·
-Publishing: **Amazon Listing**.
+Publishing: **Amazon Listing** ·
+Marketing: **Strategist**, **Videographer**, **Marketing Check** (on cheaper models; video uses the
+cheapest Higgsfield model, Grok Lite, with Kling Turbo only as a fallback).
 Defined in `book_team.py`.
 
 ## Quality gates (automatic)
@@ -61,6 +79,11 @@ Defined in `book_team.py`.
 
 ## The brand
 - **Characters:** model sheets in `brand/refs/` (Pip, Remi). Reusable art in `brand/art/`.
+- **Pip's face (locked):** a **warm cream glowing screen** with big dark-brown eyes, a small smile and
+  rosy cheeks — `brand/refs/pip-reference-sheet.png` + `brand/refs/pip-pose.png`. A dark/black screen
+  is off-model; the Art Critic and Marketing Check fail it automatically.
+- **Logo:** hand-lettered master `brand/marketing/logo_master.png` (transparent). Every size is cut
+  from it (`logo_600x180.png`, `logo_transparent.png`); never retype the name in a font.
 - **Style:** soft painterly retro-futurism, mint · peach · warm gold.
 - **Voice:** `brand/voice.md` (banned AI phrases, before/after examples).
 - **Typography (decided):** `brand/typography.json`. Story text **Fraunces Soft 21 pt** (never
@@ -89,7 +112,8 @@ _archive/               <- old tests and drafts (safe to ignore)
 - ✅ Coloring pilot **"Pip's Big Little World"** (6 pages): ready, preflight passes.
 - ✅ Picture-book pilot **"The Night the Wi-Fi Went Quiet"** (6 pages): tested end to end.
 - ✅ 3 concepts for the real Wi-Fi book are waiting in the Studio ("… (3 ideas)").
-- Pilots are tests. Don't publish them; make full-length books.
+- Pilots are tests. Don't publish them; make full-length books. (The Wi-Fi pilot's story pages still
+  show the old dark-screen Pip; new books use the locked cream face.)
 
 ## Next steps
 1. ✅ **KDP account created.** Make sure the bank account and tax interview are finished in

@@ -106,6 +106,12 @@
   .revise textarea{width:100%;border:2px solid var(--ink);border-radius:12px;padding:10px;background:var(--sun);resize:vertical}
   .revise button{align-self:flex-start}
 
+  .mkt{display:flex;flex-direction:column;gap:10px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .mgrid img{width:100%;border:2px solid var(--ink);border-radius:10px;cursor:zoom-in;background:var(--sun);display:block}
+  .mvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .mvids video{width:100%;aspect-ratio:9/16;border:2px solid var(--ink);border-radius:12px;background:#000;object-fit:cover}
+
   /* concept picker */
   .concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:16px}
   .concept{border:2px solid var(--ink);border-radius:16px;padding:14px;background:var(--sun);display:flex;flex-direction:column;gap:8px;box-shadow:3px 3px 0 0 var(--ink)}
@@ -263,6 +269,20 @@
       </div>
     </section>
 
+    <!-- MARKETING KIT -->
+    <section class="card" id="mktCard" hidden>
+      <div class="chd"><span class="bead" style="background:var(--grape)"></span><h2>Marketing kit</h2>
+        <span class="sp label">you post · you send · you upload</span></div>
+      <div class="pad mkt">
+        <div class="label">A+ Content images (KDP → Marketing → A+ Content)</div>
+        <div class="mgrid" id="mktAplus"></div>
+        <div class="label">Short clips for TikTok · Reels · Shorts</div>
+        <div class="mvids" id="mktVids"></div>
+        <div class="label">Plans, emails and PDFs</div>
+        <div class="actions" id="mktDocs" style="padding:0"></div>
+      </div>
+    </section>
+
     <!-- FEED -->
     <section class="card">
       <div class="chd"><span class="bead" style="background:var(--coral)"></span><h2>Live feed</h2><span class="sp label">newest first</span></div>
@@ -304,12 +324,15 @@
     author:["Author","writes the story"], line_editor:["Line Editor","makes it sound human"],
     art_director:["Art Director","plans every picture"], illustrator:["Illustrator","paints every page"],
     page_checker:["Page Check","looks at finished pages"],
+    marketing_strategist:["Strategist","writes the marketing plan"], videographer:["Videographer","makes short Pip clips"],
+    marketing_checker:["Marketing Check","looks at the kit"],
   };
   const LINES = {
     coloring:["showrunner","coloring_designer","art_critic","values_critic","metadata_marketing","line_editor","layout","cover_designer","preflight_qa"],
     concepts:["showrunner","concept_editor"],
     picture:["showrunner","story_architect","author","values_critic","line_editor","art_director","illustrator","art_critic","metadata_marketing","layout","page_checker","cover_designer","preflight_qa"],
     revise:["showrunner","line_editor","art_director","illustrator","layout","page_checker","cover_designer","preflight_qa"],
+    market:["showrunner","marketing_strategist","videographer","line_editor","layout","marketing_checker"],
   };
 
   const S = {sel:null, since:0, events:[], tiles:new Map(), product:"coloring", follow:true, ideas:null, books:[], book:null, running:null};
@@ -417,6 +440,7 @@
     let product = (start && start.product) || b.summary.product || "coloring";
     if (product === "picture" && start && start.stage === "concepts") product = "concepts";
     if (start && start.stage === "revise") product = "revise";
+    if (start && start.stage === "market") product = "market";
     const finished = run.some(e => ["success","error_max_budget_usd","error_during_execution","error_max_turns"].includes(e.kind));
     const running = S.running && S.running.book === S.sel;
     const st = {};
@@ -516,13 +540,20 @@
       (s.has_cover ? btn("🎨 Cover PDF", "open:cover.pdf", "gold") : "") +
       (s.has_packet ? btn("🛒 KDP listing text", "packet") : "") +
       (b.concepts ? btn("💡 See concepts", "concepts", "gold") : "") +
-      btn("📁 Open folder", "open:");
+      btn("📁 Open folder", "open:") +
+      (pass ? btn(b.marketing ? "📣 Remake marketing kit" : "📣 Make marketing kit", "market", "go") : "");
     $("actions").onclick = async e => {
       const a = e.target.closest("button"); if (!a) return;
       const act = a.dataset.act;
       if (act.startsWith("open:")) { try { await api("/api/open", {book:S.sel, file:act.slice(5)}); toast("Opened on your computer."); } catch (err) { toast(err.message); } }
       if (act === "packet") openModal("KDP listing — copy into Amazon", b.packet, true);
       if (act === "concepts") openModal("Story concepts — pick one", b.concepts, true);
+      if (act === "market") {
+        if (!a.dataset.armed) { a.dataset.armed = "1"; a.textContent = "Click again: ~11–17 credits + up to $5 AI"; setTimeout(() => { delete a.dataset.armed; a.textContent = b.marketing ? "📣 Remake marketing kit" : "📣 Make marketing kit"; }, 4000); return; }
+        try { await api("/api/run", {product: b.summary.product || "picture", book: S.sel, market: true, pages: 6});
+              S.follow = true; toast("Making the marketing kit. Watch the production line."); tick(); }
+        catch (err) { toast(err.message); }
+      }
     };
   }
 
@@ -553,6 +584,28 @@
     };
   }
 
+  function renderMarketing(b) {
+    const m = b.marketing;
+    $("mktCard").hidden = !m; if (!m) return;
+    const key = JSON.stringify([m.aplus.map(x => x.mtime), m.videos.map(x => x.mtime), m.docs.length, m.pdfs.length]);
+    if ($("mktCard")._k === key) return; $("mktCard")._k = key;
+    $("mktAplus").innerHTML = m.aplus.map(x => `<img alt="" src="${thumbUrl(x.file, x.mtime, 600)}" data-f="${esc(x.file)}" data-m="${x.mtime}">`).join("")
+      || `<span class="muted">not made yet</span>`;
+    $("mktAplus").onclick = e => { const i = e.target.closest("img"); if (i) openLight(i.dataset.f, +i.dataset.m, i.dataset.f.split("/").pop(), ""); };
+    $("mktVids").innerHTML = m.videos.map(v => `<video src="/file?book=${enc(S.sel)}&file=${enc(v.file)}&v=${v.mtime}" controls muted loop playsinline preload="metadata"></video>`).join("")
+      || `<span class="muted">no clips yet</span>`;
+    const btn = (label, act) => `<button class="btn" type="button" data-act="${esc(act)}">${label}</button>`;
+    $("mktDocs").innerHTML = m.docs.map((d, i) => btn("📄 " + esc(d.name), "doc:" + i)).join("") +
+      m.pdfs.map(p => btn("🖨 " + esc(p.split("/").pop().replace(".pdf", "").replace(/_/g, " ")), "open:" + p)).join("") +
+      btn("📁 Marketing folder", "open:marketing");
+    $("mktDocs").onclick = async e => {
+      const a = e.target.closest("button"); if (!a) return;
+      const act = a.dataset.act;
+      if (act.startsWith("doc:")) { const d = m.docs[+act.slice(4)]; openModal(d.name, d.text, true); }
+      if (act.startsWith("open:")) { try { await api("/api/open", {book:S.sel, file:act.slice(5)}); toast("Opened on your computer."); } catch (err) { toast(err.message); } }
+    };
+  }
+
   async function loadBook() {
     const b = await api(`/api/book?id=${enc(S.sel)}&since=${S.since}`);
     S.events.push(...b.events); S.since = b.total_events; S.book = b;
@@ -561,6 +614,7 @@
     renderFeed(b.events);
     renderGallery(b, ctx);
     renderReady(b);
+    renderMarketing(b);
   }
 
   /* ------------------------------ overlays ------------------------------ */

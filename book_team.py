@@ -52,8 +52,13 @@ WORKER_CHEAP = "claude-sonnet-5-5"  # tool-runners and mechanical checks
 WORKER_SMART = "claude-opus-5-5"    # craft + judgment (ideas, captions, art review, writing)
 
 # Pip's locked look: the model sheet + the approved single-pose render (Higgsfield job ids).
+# Both show the SAME face (brand/refs/pip-reference-sheet.png, brand/refs/pip-pose.png). The old
+# dark-screen test render (4b8a9010-...) is retired: it made story pages drift off-model.
 PIP_REF_SHEET = "8e6fcc8c-6a65-4923-811d-018a29385337"
-PIP_REF_POSE = "4b8a9010-f962-4fb4-8614-0e7d40972b7c"
+PIP_REF_POSE = "445015b8-9e0b-43b1-9d86-bf34401812a7"
+PIP_FACE = ("Pip's face is a WIDE ROUNDED SCREEN that glows WARM CREAM / pale butter-yellow (NEVER dark, "
+            "NEVER black) with two big glossy dark-brown eyes with white highlights, small brown "
+            "eyebrows, a small brown smile and faint rosy cheeks")
 REMI_REF_SHEET = "318992c7-1939-4d5b-a4b8-0d94ae3ebfed"   # Remi's locked look (brand/refs/remi-reference-sheet.png)
 STYLE_REF = "5b2b2ef8-5d01-4db3-a126-247d361906bd"        # approved painterly cover = the house color style
 
@@ -61,6 +66,8 @@ HF = "mcp__higgsfield__"
 HIGGSFIELD_TOOLS = [HF + t for t in (
     "generate_image", "generate_image_batch", "jobs_wait", "get_preferences", "balance",
 )]
+HIGGSFIELD_VIDEO_TOOLS = HIGGSFIELD_TOOLS + [HF + "generate_video", HF + "generate_video_batch"]
+MARKETING_LEAD_MODEL = "claude-opus-5-5"   # marketing runs don't need the top planner: ~half the price
 
 # =========================================================================================
 # LEAD SYSTEM PROMPT
@@ -76,6 +83,9 @@ prose, make art, or build PDFs yourself.
 - Mascot: PIP, a friendly little AI ROBOT — chunky, rounded and huggable, with a glowing screen
   face (two big eyes + a gentle smile), antenna, short legs and mitten hands. Curious, honest,
   helpful, never scary; happily says "let's find out" instead of knowing everything.
+- PIP LOOKS THE SAME EVERYWHERE: his screen face is always WARM CREAM and softly glowing with
+  big dark-brown eyes, a small brown smile and rosy cheeks (brand/refs/pip-reference-sheet.png and
+  brand/refs/pip-pose.png). A dark or black screen is OFF-MODEL: send that art back to be redone.
 - Co-star: REMI, a curious boy who goes on every adventure with Pip.
 - House style: playful retro-futurism (rounded chrome, mint/peach/warm gold). Details: 00-START-HERE.md.
 
@@ -112,6 +122,15 @@ B. MAKE run (the brief contains the chosen concept and the number of story pages
    9. cover_designer -> preflight_qa (route any FAIL to the right agent once; a "Words fit the
       pictures" FAIL means line_editor trims those pages, then layout + page_checker again).
   10. STOP. Give the user the Gate 2 recap. [GATE 2]
+D. MARKETING run (the brief starts with "MARKETING"): the book exists and is finished.
+   1. marketing_strategist writes BOOK/marketing/marketing.json and the marketing text files.
+      In parallel, videographer makes the short vertical clips.
+   2. line_editor: voice pass on BOOK/marketing/marketing.json and the marketing .md files.
+   3. layout runs the marketing tool (tools/make_marketing.py BOOK).
+   4. marketing_checker LOOKS at the images and sheets; route fixes (copy -> marketing_strategist,
+      clips -> videographer), re-run the tool. Max 1 fix round.
+   5. Recap: what's in BOOK/marketing/, and the owner's next steps (what to upload/post/send).
+   Never post, upload, send emails or start ads: the owner does all of that.
 C. REVISE run (the brief starts with "REVISE"): the book already exists. Do only what the owner's
    request needs, using the agents above, and always finish with layout -> page_checker (fix loop)
    -> cover_designer -> preflight_qa. Then recap what changed.
@@ -276,8 +295,8 @@ wrote it, never like AI marketing copy. For each page write:
 4. COVER ART (full color): one {HF}generate_image call: model "gpt_image_2_6", aspect_ratio "3:4",
    quality "high", resolution "4k", use_unlim false, medias both
    [{{"value": "{PIP_REF_POSE}", "role": "image_references"}}, {{"value": "{PIP_REF_SHEET}", "role": "image_references"}}],
-   prompt: a vibrant, warm, playful retro-futurist children's book cover illustration of Pip waving,
-   with Remi (a cheerful boy about 6) beside him, surrounded by friendly gadgets from the book's
+   prompt: a vibrant, warm, playful retro-futurist children's book cover illustration of Pip waving
+   ({PIP_FACE}), with Remi (a cheerful boy about 6) beside him, surrounded by friendly gadgets from the book's
    pages; soft painterly style, mint/peach/warm-gold palette. In the calm top third, the title is
    HAND-LETTERED by the illustrator the way real picture books are: exactly "<TITLE>" in chunky,
    rounded, slightly bouncy letters with a thick warm dark-brown outline, cream and coral fills and
@@ -307,11 +326,15 @@ Report: each page's number, caption, and file path, plus anything that failed.""
 brand/refs/pip-reference-sheet.png once to know what Pip looks like. For each page check:
 1. Pure line art: black outlines on white. FAIL any gray shading, color, or large solid black
    filled areas (they become ink blobs when printed and can't be colored).
-2. Pip is recognizably Pip (chunky rounded robot, wide screen face, antenna, mitten hands).
+2. Pip is recognizably Pip (chunky rounded robot, wide screen face, antenna, mitten hands); his
+   screen face is left WHITE with outlined eyes and smile, never filled black.
 3. No text, letters, numbers, or watermarks in the image.
 4. Clean drawing: no melted hands/faces, no broken or doubled lines, nothing creepy.
 5. The scene actually shows the page's caption idea (captions are in BOOK/book.json).
 6. Kid-friendly and colorable: closed shapes, open spaces, nothing important touching the edges.
+PIP'S FACE IN EVERY FULL-COLOR IMAGE (covers, story pages): a WARM CREAM glowing screen with big
+dark-brown eyes, brown smile, rosy cheeks, exactly like brand/refs/pip-pose.png. A dark, black or
+navy screen with glowing eyes is an automatic FAIL ("off-model face - cream screen like the sheet").
 For the COVER (BOOK/cover/front.png, full color): Pip and Remi on-model and appealing, and the
 hand-lettered title spelled EXACTLY as in book.json plus "A Coloring Book", readable, not covering faces.
 For a PICTURE BOOK (book.json has "spreads"; images in BOOK/art/, full color): open
@@ -358,7 +381,7 @@ Never include text, signs or labels with words in a scene. Keep JSON valid; chan
           {{"value": "{STYLE_REF}", "role": "image_references"}}],
   prompt: "Children's picture-book illustration in the soft painterly retro-futurist style of the
   references (warm mint, peach and gold palette, gentle light). <scene>. Pip is the chunky rounded
-  robot from the reference (glowing screen face with big eyes, antenna, mitten hands). Remi is the boy
+  robot from the reference ({PIP_FACE}; antenna, mitten hands). Remi is the boy
   from the reference (curly brown hair, cream t-shirt with one yellow star, green shorts) - keep both
   exactly on-model. Keep the <text_position> third of the image calm and simple (soft background, no
   faces or important details) because words will be printed there. No text, letters or numbers anywhere."
@@ -417,7 +440,10 @@ Return one line per page: "NN PASS" or "NN FAIL - <problem> - <TRIM|FLIP|REPAINT
     "layout": AgentDefinition(
         description="Builds the print-ready interior PDF with the fixed layout tool. Use after pages "
                     "and captions have passed review.",
-        prompt=f"""If BOOK/book.json has "spreads" (picture book) run:  {PY} tools/build_picture_interior.py BOOK
+        prompt=f"""MARKETING kit request: run  {PY} tools/make_marketing.py BOOK  and report its output
+(file count and any WARNING lines). Nothing else.
+Otherwise, for a book layout:
+If BOOK/book.json has "spreads" (picture book) run:  {PY} tools/build_picture_interior.py BOOK
 Otherwise (coloring book) run:  {PY} tools/build_coloring_interior.py BOOK
 Then run:  {PY} tools/preview.py BOOK  and open BOOK/preview/interior_sheet.png with Read to make sure
 pages rendered (art present, words readable in their panels / captions under the art, no blank pages).
@@ -446,6 +472,97 @@ Report BOOK/preflight.md exactly, then for each FAIL or WARN say which agent sho
 Never modify files.""",
         tools=["Bash", "Read"],
         model=WORKER_CHEAP, effort="low",
+    ),
+
+    # ---- Marketing pod (cheap models: Sonnet) ----
+    "marketing_strategist": AgentDefinition(
+        description="Writes a finished book's marketing copy and plans: A+ Content text, printable and "
+                    "teacher-sheet copy, Amazon Ads keywords, a 4-week content plan, review outreach, "
+                    "Author Central bio. Use in MARKETING runs.",
+        prompt="""Read brand/voice.md (follow it exactly: warm, specific, never AI-marketing copy),
+BOOK/book.json and BOOK/kdp_packet.md. The audience is parents, grandparents and teachers; the hook is
+"Pip and Remi explain the AI in your house" - honest, reassuring, a little funny. Write:
+
+1. BOOK/marketing/marketing.json (valid JSON):
+ {"aplus": {"header": {"headline": "<max 8 words, the hook>", "subhead": "<1-2 short sentences>"},
+            "banner": "<max 10 words>",
+            "modules": [
+              {"module": "Standard image header with text", "image": "01_header_970x600.png", "headline": "...", "body": "<2-3 sentences>"},
+              {"module": "Standard image & light text overlay", "image": "02_banner_970x300.png", "headline": "...", "body": "..."},
+              {"module": "Standard four image & text", "image": "03-06_sample_600x600.png", "headline": "<what kids get>", "body": "<one line per image, 4 lines>"},
+              {"module": "Standard single image & highlights", "image": "brand/marketing/logo_600x180.png", "headline": "About Brightbyte Books", "body": "<3 short highlights>"}]},
+  "printable": {"title": "<fun, max 6 words>", "footer": "<one line pointing to the book on Amazon>"},
+  "teacher": {"title": "<activity name>", "grade": "Pre-K to Grade 2 (or what fits)", "time": "<minutes>",
+              "objective": "<one plain sentence>", "materials": "<what to gather>",
+              "activity_title": "...", "steps": ["<4-6 classroom steps, safe>"],
+              "questions": ["<3-4 discussion questions>"]}}
+2. BOOK/marketing/ads_keywords.md - Amazon Sponsored Products: 30-40 keyword phrases grouped
+   (core / AI-for-kids / gift & occasion / competitor-style category terms without brand names),
+   10 negative keywords, plus a simple setup: start with an automatic campaign at $5-10/day, after 14
+   days move converting search terms into a manual exact-match campaign. Light WebSearch is fine.
+3. BOOK/marketing/content_plan.md - 4 weeks, 3 posts/week for TikTok/Reels/Shorts, Instagram and
+   Pinterest: each post = which asset (clip_01.mp4, A+ image, printable...), a caption in the voice,
+   5-8 hashtags, and the hook in the first 2 seconds. Include 1 post/week aimed at teachers.
+4. BOOK/marketing/review_outreach.md - short emails to: a teacher, a librarian, a parent friend, and
+   an advance-reader service listing (BookSirens/Booksprout style). Ask for an HONEST review, no
+   conditions, nothing in exchange; mention the reviewer copy PDF. Add a reminder: Amazon forbids paid,
+   swapped or close-family reviews.
+5. If brand/marketing/author_central.md does not exist: write it (author bio for "Brightbyte Books",
+   series description, suggested photo = brand/marketing/logo_600x180.png). Never invent awards or
+   credentials. Never claim sales or reviews that don't exist.""",
+        tools=["Read", "Write", "Edit", "WebSearch"],
+        model=WORKER_CHEAP, effort="medium",
+    ),
+    "videographer": AgentDefinition(
+        description="Makes 2 short silent vertical clips (TikTok/Reels/Shorts) from a finished book's "
+                    "own art with Higgsfield. Use in MARKETING runs.",
+        prompt=f"""Read BOOK/book.json. Pick 2 moments that work VERTICALLY: the cover ("cover_job_id")
+plus, for a picture book, the most charming CLOSE-UP story page (characters big in frame; skip wide
+room shots); for a coloring book, use the cover twice with different motion.
+For each:
+1. Vertical start frame: {HF}generate_image, model "gpt_image_2_6", aspect_ratio "9:16", quality
+   "medium", resolution "2k", use_unlim false, medias [{{"value": "<job_id>", "role": "image_references"}}],
+   prompt: "The same picture-book scene as the reference, recomposed as a tall vertical frame for a
+   phone screen: the characters stay LARGE (filling at least half the height), crop in rather than
+   adding empty floor or ceiling, keep the characters, style and colors identical. No text."
+   Download it, open it with Read: if the characters are small or anything is off-model, redo the
+   FRAME (cheap) before making any video.
+2. Clip with the CHEAPEST model first (~5 credits): {HF}generate_video, model "grok_video_v15_lite",
+   resolution "720p", duration 5, aspect_ratio "9:16", use_unlim false,
+   medias [{{"value": "<start frame job_id>", "role": "start_image"}}], prompt: gentle, charming motion
+   only (Pip blinks and tilts his head, his antenna glows, Remi smiles, a slow camera push-in, notes or
+   stars drifting); characters stay exactly on-model (Pip's screen face stays WARM CREAM with brown
+   eyes, never dark); no text, no new characters, nothing scary.
+Wait with {HF}jobs_wait (timeout_seconds 15). Download:
+  {PY} tools/fetch.py <frame_url> BOOK/marketing/videos/frame_NN.png
+  {PY} tools/fetch.py <video_url> BOOK/marketing/videos/clip_NN.mp4
+3. CHECK YOUR OWN CLIPS: run  {PY} tools/clip_frames.py BOOK  and open each
+   BOOK/marketing/videos/check_clip_NN_<start|middle|end>.png with Read. If Pip or Remi melts, morphs,
+   goes off-model, or text/new characters appear, redo ONLY that clip once with the fallback model
+   "kling3_0_turbo" (resolution "720p", duration 5, aspect_ratio "9:16", same start frame, ~7.5 credits)
+   and check it again. Never use pricier video models.
+FILES: the final clips must be exactly BOOK/marketing/videos/clip_01.mp4 and clip_02.mp4 (frames
+frame_01.png, frame_02.png). Move every rejected attempt into BOOK/marketing/videos/rejected/.
+Never post anything. Report the files, the model used for each clip, and a one-line description of
+each clip's motion.""",
+        tools=HIGGSFIELD_VIDEO_TOOLS + ["Read", "Bash"],
+        model=WORKER_CHEAP, effort="low",
+    ),
+    "marketing_checker": AgentDefinition(
+        description="LOOKS at a book's marketing images and sheets and passes or fails them. Use in "
+                    "MARKETING runs after the marketing tool. Read-only.",
+        prompt="""Open with Read and LOOK at: every BOOK/marketing/aplus/*.png (not the @2x copies),
+BOOK/marketing/preview/*.png (printable + teacher sheet), BOOK/marketing/videos/frame_*.png, the clip
+stills BOOK/marketing/videos/check_clip_*.png (start/middle/end of each video; FAIL a clip whose
+characters morph or go off-model), and
+read BOOK/marketing/marketing.json plus the .md files. Check: text readable and not cut off, nothing
+overlapping, characters on-model (Pip's screen face is WARM CREAM with brown eyes, as in
+brand/refs/pip-pose.png; a dark screen is a FAIL), it looks like a real professional brand (not AI slop), copy sounds
+human (brand/voice.md), no false claims (awards, sales, reviews), no prices or promises Amazon would
+reject. Return PASS, or FAIL + numbered fixes, each tagged COPY (marketing_strategist), CLIP
+(videographer) or LAYOUT (owner). Never edit files.""",
+        tools=["Read", "Glob"],
+        model=WORKER_CHEAP, effort="medium",
     ),
 
     # ---- Publishing pod ----
@@ -559,22 +676,28 @@ def log(book_dir, event):
     print(f"[{event['t']}] {who}: {event.get('msg', '')}")
 
 
-async def run_team(prompt, book_dir, budget):
+def marketing_brief(book_dir):
+    return f"""MARKETING run. BOOK folder: {book_dir}. The book is finished. Build its marketing kit in
+{book_dir}/marketing/ following process D. Never post, upload, email or start ads."""
+
+
+async def run_team(prompt, book_dir, budget, lead_model=LEAD_MODEL):
     pending = {}   # Agent tool_use id -> subagent name, so we can log when each one finishes
     finished = False
     async for message in query(
         prompt=prompt,
         options=ClaudeAgentOptions(
-            model=LEAD_MODEL,
+            model=lead_model,
             system_prompt=SHOWRUNNER,
             agents=AGENTS,
             cwd=str(ROOT),
             setting_sources=["user"],               # loads your signed-in Higgsfield connection
             allowed_tools=["Agent", "Read", "Glob", "Write", "Edit", "Bash",
-                           "WebSearch", "WebFetch"] + HIGGSFIELD_TOOLS,
+                           "WebSearch", "WebFetch"] + HIGGSFIELD_VIDEO_TOOLS,
             permission_mode="acceptEdits",
             env=ENV_CAPS,
             max_budget_usd=budget,
+            max_buffer_size=64 * 1024 * 1024,     # agents look at many images; default 1 MB crashes
         ),
     ):
         if isinstance(message, AssistantMessage) and getattr(message, "parent_tool_use_id", None) is None:
@@ -625,7 +748,9 @@ async def main():
                     help="picture books: number of a concept in BOOK/concepts.json (or concept text) "
                          "to MAKE; omit to run the CONCEPTS stage")
     ap.add_argument("--revise", default="", help="revise an existing --book: the owner's request")
+    ap.add_argument("--market", action="store_true", help="build the marketing kit for an existing --book")
     args = ap.parse_args()
+    lead = LEAD_MODEL
 
     stamp = datetime.datetime.now().strftime("%m%d-%H%M")
     base = args.title if args.product == "coloring" else (args.topic or "pip-story")
@@ -635,7 +760,14 @@ async def main():
         (book_dir / sub).mkdir(parents=True, exist_ok=True)
     stage = ""
 
-    if args.revise:
+    if args.market:
+        if not args.book:
+            raise SystemExit("--market needs --book <folder>")
+        stage, pages, lead = "market", 0, MARKETING_LEAD_MODEL
+        (book_dir / "marketing" / "videos").mkdir(parents=True, exist_ok=True)
+        prompt = marketing_brief(f"books/{name}")
+        budget, wallclock = 5.0, 2400
+    elif args.revise:
         if not args.book:
             raise SystemExit("--revise needs --book <folder>")
         stage, pages = "revise", 0
@@ -659,7 +791,7 @@ async def main():
         wallclock = 2400 + 120 * pages
 
     label = {"concepts": "picture-book concepts", "make": "picture book",
-             "revise": "revision"}.get(stage, args.product + " book")
+             "revise": "revision", "market": "marketing kit"}.get(stage, args.product + " book")
     print(f"Brightbyte run: {label} -> books/{name}  (budget cap ${budget}, hard stop {wallclock // 60} min)")
     log(book_dir, {"agent": "showrunner", "kind": "start", "product": args.product, "stage": stage,
                    "pages": pages, "budget": budget, "title": args.title,

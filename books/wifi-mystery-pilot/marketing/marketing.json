@@ -1,0 +1,62 @@
+{
+  "aplus": {
+    "header": {
+      "headline": "Why won't Grandma's call ring?",
+      "subhead": "The Wi-Fi light is green. The printer works. Pip doesn't know why, and he's a robot."
+    },
+    "banner": "Pip doesn't know everything. He knows how to look.",
+    "modules": [
+      {
+        "module": "Standard image header with text",
+        "image": "01_header_970x600.png",
+        "headline": "Why won't Grandma's call ring?",
+        "body": "It's almost bedtime, and Remi's call to Grandma just goes round and round. The printer still works. The Wi-Fi light is green. A page at the back explains Wi-Fi and the internet in plain words, for grown-ups who get asked."
+      },
+      {
+        "module": "Standard image & light text overlay",
+        "image": "02_banner_970x300.png",
+        "headline": "Pip doesn't know everything",
+        "body": "When the call won't ring, Pip doesn't pretend to know. He prints a test dinosaur, Remi spots the dark light on the router, and the clues lead the rest of the way."
+      },
+      {
+        "module": "Standard four image & text",
+        "image": "03-06_sample_600x600.png",
+        "headline": "What kids get",
+        "body": "A bedtime call that won't ring, and a robot who says \"I don't know. Let's find out.\"\nA router drawn as the house's sorting desk, with one light for Wi-Fi and one for the internet.\nA wiggly trail across the carpet to a culprit as innocent as a sock.\nA calm ending, and a way to look for clues next time something stops working."
+      },
+      {
+        "module": "Standard single image & highlights",
+        "image": "brand/marketing/logo_600x180.png",
+        "headline": "About Brightbyte Books",
+        "body": "Picture books about the technology already in your house.\nEvery story is built around something kids really see, like a router or a robot vacuum.\nWritten and illustrated with AI tools, then read and checked by a person."
+      }
+    ]
+  },
+  "printable": {
+    "title": "Color Pip and Remi",
+    "footer": "From \"The Night the Wi-Fi Went Quiet\" by Brightbyte Books. Find the whole story on Amazon."
+  },
+  "teacher": {
+    "title": "Be the Router",
+    "grade": "Pre-K to Grade 2",
+    "time": "20 minutes",
+    "objective": "Children act out how messages travel in addressed pieces, and see why Wi-Fi can still work in the room when the way out to the internet is blocked.",
+    "background": "Everything you send is split into small pieces called packets, each labelled with where it is going. They go to the router first. The router keeps pieces meant for things inside the building, like a printer, and sends the rest out through its cable to the internet. Wi-Fi is only the wireless link between a device and the router, so it can work even when the connection to the outside is down.",
+    "materials": "Scrap paper, crayons, a cushion, a basket or box, and a doorway. No real cables, plugs or routers are needed.",
+    "activity_title": "Be the router",
+    "steps": [
+      "Read the book aloud first. Pause on the page with the two router lights and ask what the children notice.",
+      "Each child folds two small paper notes. They draw a square (the printer) on one and a heart (Grandma) on the other.",
+      "Choose one child to be the router. Their cushion in the middle of the room is the sorting desk. Put the basket beside it for the printer.",
+      "Everyone brings their notes to the router, who reads each address. Square notes go in the basket. Hearts go out through the doorway, which is the cable.",
+      "Now the teacher stands in the doorway. The cable is unplugged. Hearts stop. Square notes still arrive in the basket.",
+      "The teacher steps aside. Hearts whoosh out. Swap so a new child is the router and play again."
+    ],
+    "questions": [
+      "What was written on the little notes Remi sent to Grandma?",
+      "Why did the printer still work when Grandma's call did not?",
+      "If something at home stopped working, what clues would you look for first?",
+      "Why did Remi fetch Mum instead of fixing the cable himself?"
+    ]
+  }
+}

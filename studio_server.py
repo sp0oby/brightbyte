@@ -143,6 +143,26 @@ def summary(d):
     }
 
 
+def marketing_kit(d):
+    m = d / "marketing"
+    if not m.exists():
+        return None
+    rel = lambda p: p.relative_to(d).as_posix()
+    st = lambda p: int(p.stat().st_mtime)
+    docs = []
+    for p in sorted(m.glob("*.md")) + sorted((m / "aplus").glob("*.md")):
+        docs.append({"name": p.stem.replace("_", " "), "text": p.read_text(encoding="utf-8-sig")})
+    author = ROOT / "brand" / "marketing" / "author_central.md"
+    if author.exists():
+        docs.append({"name": "author central", "text": author.read_text(encoding="utf-8-sig")})
+    return {
+        "aplus": [{"file": rel(p), "mtime": st(p)} for p in sorted((m / "aplus").glob("*.png")) if "@2x" not in p.name],
+        "videos": [{"file": rel(p), "mtime": st(p)} for p in sorted((m / "videos").glob("clip_*.mp4"))],
+        "pdfs": [rel(p) for p in sorted(m.glob("*.pdf"))],
+        "docs": docs,
+    }
+
+
 def concept_list(d):
     data = read_json(d / "concepts.json") or []
     if isinstance(data, dict):                    # tolerate {"concepts": [...], "recommendation": ...}
@@ -238,6 +258,7 @@ async def api_book(request):
         "events": events[since:], "total_events": len(events),
         "preflight": text("preflight.md"), "packet": text("kdp_packet.md"), "concepts": text("concepts.md"),
         "concept_list": concept_list(d),
+        "marketing": marketing_kit(d),
         "planned": len(book.get("spreads", [])) or None,
         "cover_final": cover_preview(d),
     })
@@ -273,6 +294,10 @@ async def api_run(request):
             cmd += ["--concept", concept]
         if revise:
             cmd += ["--revise", revise]
+        if body.get("market"):
+            if not existing:
+                return JSONResponse({"error": "Pick a finished book first."}, status_code=400)
+            cmd += ["--market"]
         proc = subprocess.Popen(
             cmd, cwd=str(ROOT), env=env_with_keys(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace",
@@ -326,6 +351,14 @@ async def thumb(request):
     return FileResponse(str(cache), headers={"Cache-Control": "max-age=3600"})
 
 
+async def raw_file(request):
+    """Serve a book file as-is (videos for the marketing panel)."""
+    src = safe_path(request.query_params["book"], request.query_params["file"])
+    if not src.exists() or src.suffix.lower() not in (".mp4", ".png", ".pdf"):
+        return JSONResponse({"error": "missing"}, status_code=404)
+    return FileResponse(str(src))
+
+
 async def api_ideas(request):
     if request.method == "POST":
         body = await request.json()
@@ -371,6 +404,7 @@ app = Starlette(routes=[
     Route("/api/open", api_open, methods=["POST"]),
     Route("/api/ideas", api_ideas, methods=["GET", "POST"]),
     Route("/thumb", thumb),
+    Route("/file", raw_file),
 ])
 
 if __name__ == "__main__":

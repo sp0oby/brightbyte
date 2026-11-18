@@ -1,0 +1,211 @@
+{
+  "art": [
+    {
+      "page": 4,
+      "story_page": 1,
+      "file": "art/01.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 29
+    },
+    {
+      "page": 5,
+      "story_page": 2,
+      "file": "art/02.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 24
+    },
+    {
+      "page": 6,
+      "story_page": 3,
+      "file": "art/03.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 7,
+      "story_page": 4,
+      "file": "art/04.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 28
+    },
+    {
+      "page": 8,
+      "story_page": 5,
+      "file": "art/05.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 24
+    },
+    {
+      "page": 9,
+      "story_page": 6,
+      "file": "art/06.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 10,
+      "story_page": 7,
+      "file": "art/07.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 11,
+      "story_page": 8,
+      "file": "art/08.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 12,
+      "story_page": 9,
+      "file": "art/09.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 27
+    },
+    {
+      "page": 13,
+      "story_page": 10,
+      "file": "art/10.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 28
+    },
+    {
+      "page": 14,
+      "story_page": 11,
+      "file": "art/11.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 29
+    },
+    {
+      "page": 15,
+      "story_page": 12,
+      "file": "art/12.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 25
+    },
+    {
+      "page": 16,
+      "story_page": 13,
+      "file": "art/13.png",
+      "native_dpi": 234,
+      "text_area": 0.306,
+      "text_lines": 4,
+      "text_overflow": false,
+      "words": 23
+    },
+    {
+      "page": 17,
+      "story_page": 14,
+      "file": "art/14.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 26
+    },
+    {
+      "page": 18,
+      "story_page": 15,
+      "file": "art/15.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 19,
+      "story_page": 16,
+      "file": "art/16.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 24
+    },
+    {
+      "page": 20,
+      "story_page": 17,
+      "file": "art/17.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 30
+    },
+    {
+      "page": 21,
+      "story_page": 18,
+      "file": "art/18.png",
+      "native_dpi": 234,
+      "text_area": 0.353,
+      "text_lines": 5,
+      "text_overflow": false,
+      "words": 30
+    }
+  ],
+  "backmatter": [
+    "the_end",
+    "grownups",
+    "words",
+    "try_it",
+    "color:art/color_10.png",
+    "color:art/color_15.png",
+    "draw:0",
+    "draw:1",
+    "meet"
+  ],
+  "blank_pages": 0,
+  "product": "picture",
+  "page_count": 30,
+  "trim": "8.5x8.5",
+  "bleed": true,
+  "interior": "Premium color interior, white paper",
+  "story_pages": 18,
+  "min_native_dpi": 234,
+  "text_overflow_pages": [],
+  "cover": {
+    "width_in": 17.3204,
+    "height_in": 8.75,
+    "spine_in": 0.0704,
+    "spine_text": false,
+    "front_art_native_dpi": 329
+  }
+}

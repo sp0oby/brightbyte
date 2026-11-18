@@ -1,0 +1,10 @@
+RESUME an interrupted revision (the owner's internet dropped mid-run). The full original request is in BOOK/requests/learning-fix.txt: read it first, it is still the goal.
+
+ALREADY DONE (do not redo): the author applied fixes 1-9 to BOOK/book.json. "big_idea" and "refrain" are set; every page is 30 words or fewer. Only send the author back if a checker below fails something.
+
+NOT DONE YET, continue from here:
+1. In parallel: learning_checker on the current text (must PASS; max 2 fix rounds with the author), values_critic (accurate, kind), and art_director updates ONLY page 6's "scene" (it still has the old "dreamy imagination" brief): Pip with three little robins in a row he is listening to, countable, warm and calm, music notes fine, no text.
+2. line_editor polish (keep the refrain lines, the big-idea sentence and the reader question untouched).
+3. illustrator repaints ONLY page 6; art_critic checks it. Check whether page 9's art contradicts the new words; leave it unless it does.
+4. layout -> page_checker (fix loop) -> cover_designer -> preflight_qa. Update the KDP description only if it no longer matches the book.
+Recap with: the Learning Check's final child answer, every page whose words changed, and the preflight result.

@@ -1,0 +1,65 @@
+{
+  "concepts": [
+    {
+      "id": 1,
+      "title": "Remi and the AI Bot",
+      "subtitle": "A Pip and Remi Story",
+      "hook": "Remi is sure his new robot friend is magic, until a mockingbird fools Pip and Remi works out what really happened by looking out the window.",
+      "logline": "On the day Remi meets Pip in Grandma's garden, he finds out Pip isn't magic. He's something better, and he still needs Remi's eyes.",
+      "ai_idea": "Pip isn't magic. He learned by listening to thousands of examples, so he makes very good guesses. A guess can sound sure and still be wrong, so people check.",
+      "power_reading": "Both. Pip's power is real, but it comes from lots of examples, not magic. Remi's power is looking for himself and checking.",
+      "kid_scene": "A bird feeder outside Grandma's kitchen window and a bird book on the windowsill.",
+      "story": "Remi is staying at Grandma's, and Grandma's new helper is a small round robot called Pip. Pip names every bird at the feeder just from its song, and Remi decides Pip must be magic. Pip says he's not magic: he has listened to thousands and thousands of bird songs, so he's good at guessing. Then Pip hears a robin, very sure of himself, but Remi looks out the window and sees a gray bird with white patches on its wings, which isn't a robin at all. Remi and Pip look it up in Grandma's bird book and find a mockingbird, a bird that copies other birds' songs, so it fooled Pip fair and square. From then on they work as a team: Pip listens, Remi looks, and the mockingbird keeps singing everybody's songs.",
+      "story_arc": [
+        "Remi arrives at Grandma's and meets Pip, who is watching the bird feeder.",
+        "Pip names birds by their songs. Remi thinks it's magic. Pip says it's practice: thousands of songs.",
+        "Pip says 'robin' and he sounds completely sure. Remi looks, and it's a gray bird.",
+        "The bird book shows it's a mockingbird, a copycat. Pip laughs: being sure isn't the same as being right.",
+        "Pip listens and Remi looks, and they fill Grandma's bird list together."
+      ],
+      "why_kids_love_it": "A copycat bird outsmarts the robot, and the kid is the one who catches it.",
+      "age_range": "4-8"
+    },
+    {
+      "id": 2,
+      "title": "Remi and the AI Bot",
+      "subtitle": "The Word Pip Didn't Know",
+      "hook": "Pip has learned thousands and thousands of words, but nobody ever taught him 'snorgle', so Remi does.",
+      "logline": "Pip arrives at Remi's house knowing lots of words, except the one Remi's family uses most.",
+      "ai_idea": "AI learns from lots of examples. Pip can't learn a new word from one try, but he can work out what it means once Remi shows him enough examples.",
+      "power_reading": "Remi's. He's the teacher. Pip knows lots of words, but only Remi knows the ones that belong to his family.",
+      "kid_scene": "The first evening at home with a new robot: dinner, a dog, bath time, bedtime.",
+      "story": "Pip comes home in a big box, and on his very first evening he knows the word for everything: colander, spatula, even the word for the fuzz in your belly button. Then Remi's mom says it's time for a snorgle, and Pip has no idea what that is, because he has never seen the word anywhere. His first guess is that it's a noise, so he does a loud snore-gurgle, and the dog leaves the room. So Remi teaches him the only way that works: lots of examples. Dad snorgles the dog, Remi snorgles his pillow, Grandma snorgles everybody on the video call, and after enough of them Pip works it out. At bedtime Pip wraps his mitten hands around Remi and asks, very carefully, if that was a snorgle, and it was.",
+      "story_arc": [
+        "Pip arrives and amazes Remi by knowing the names of things all over the house.",
+        "Mom says 'snorgle'. Pip has never come across the word.",
+        "Pip guesses from the sound of it (snore + gurgle). It's very loud and very wrong.",
+        "Remi shows him example after example of snorgling, one isn't enough, then five, then it clicks.",
+        "Bedtime: Pip gives his first snorgle. Now he knows a word only this family uses."
+      ],
+      "why_kids_love_it": "A made-up family word, a silly wrong guess, and the kid gets to be the teacher.",
+      "age_range": "3-7"
+    },
+    {
+      "id": 3,
+      "title": "Remi and the AI Bot Build Something New",
+      "subtitle": "A Pip and Remi Story",
+      "hook": "Remi asks the new robot for the best idea ever, and Pip's ideas turn out to be the ones everybody has already had.",
+      "logline": "At the library's cardboard morning Remi meets Pip, who knows how to build almost anything, but the brand-new idea has to come from Remi.",
+      "ai_idea": "AI's ideas come from things lots of people have already made, so it often suggests the usual thing. It's great at helping, and the new ideas come from you.",
+      "power_reading": "Remi's. His power is imagining and choosing. Pip's power is knowing lots of what's been done and helping it stand up.",
+      "kid_scene": "A rainy Saturday at the library's cardboard-building table: boxes, tubes and too much tape.",
+      "story": "On a rainy Saturday the library has a cardboard-building morning, and its new helper is a little robot named Pip. Remi asks Pip for the best idea in the whole world, and Pip suggests a house, a car and a rocket, because those are what most kids build. Every table in the room is building a house, a car or a rocket, and Remi's face goes flat. Pip explains that his ideas come from what lots of people have already made, so if Remi wants something nobody has made yet, it has to come out of Remi's head. So Remi invents a rocket bakery for the library goldfish, and Pip helps the way he's good at: he finds the tubes, counts the tape, and knows that triangles keep tall things from falling over. The librarian puts it on the display shelf with a card that says Idea: Remi, Tape: both of us.",
+      "story_arc": [
+        "Rainy Saturday. Remi meets Pip at the library's cardboard table.",
+        "Remi asks for the best idea ever. Pip suggests a house, a car, a rocket.",
+        "Everyone is building those. Pip explains his ideas come from what lots of people already made.",
+        "Remi imagines something nobody has made, and Pip helps with tubes, tape and triangles.",
+        "The goldfish rocket bakery goes on display. Idea: Remi. Tape: both of us."
+      ],
+      "why_kids_love_it": "Cardboard, a ridiculous invention, and proof that the weird idea in your head is the good one.",
+      "age_range": "4-8"
+    }
+  ],
+  "recommendation": "Concept 1: it's the clearest first answer to 'what is AI' (not magic, learned from lots of examples, can be wrong), it gives Remi a real power without making Pip look silly, and a mockingbird fooling a robot is a twist kids will want to hear again."
+}

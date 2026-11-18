@@ -1,0 +1,23 @@
+Make this book TEACH clearly. It was written before the studio's teaching rules (TEACHING_RULES in the author / learning_checker instructions). A Learning Check failed it: a 5-year-old would remember the copycat-bird joke but not the AI idea. Keep everything that's warm and funny (the mockingbird twist, "That is... a Remi", "Let's find out", the list on the fridge).
+
+BIG IDEA (set book.json "big_idea"): "Pip guesses. People check."  REFRAIN (set book.json "refrain"): "Pip guesses. Remi looks."
+Use ONE idea only: AI makes good guesses, and people check them. Page 6 must explain what AI is, using small countable examples (not "thousands").
+
+The author applies these fixes (wording may be polished, the intent may not change):
+1. p6: "I'm an AI. I learn by listening," said Pip. "One robin song. Two robin songs. Three. Even grumpy ones at five in the morning." / "So I make really good guesses."
+2. p9: cut "His antenna glowed."; "Definitely a robin." becomes "I'm sure!"; the last line becomes: "Remi wrote ROBIN. But was it a robin? What do you think?" (the reader question; p10 answers it).
+3. p15: "My guesses are good," said Pip, "but better when somebody looks." / "Like guessing what's in a present," said Remi. "You have to peek!" / They shook on it, hand and mitten.
+4. p16: That afternoon, in the garden, Pip heard a cheery whistle. "Robin?" / Remi looked through Grandma's old binoculars. Orange-red front. "Robin!" / Pip guesses. Remi looks.
+5. p17: The mockingbird landed on the fence. JAY. JAY. / "Blue jay?" said Pip. Remi looked. "Copycat!" Pip guesses. Remi looks. / Grandma read the whole list out loud. It took a while.
+6. p18: "That night, a cheery robin song came in through the kitchen window." ... ending with "Let's find out." Pip guesses. Remi looks.
+7. Hard words: p14 "fair and square" becomes "Fooled me good!"; "patches" becomes "spots" (p10, p13).
+8. Trims (every page at most 30 words, 3 paragraphs): p1 "Remi saw a small round robot by the kitchen window."; p3 cut "Outside," and "tight"; p7 "Grandma laughed. She stuck an empty list on the fridge."; p8 cut "out the window."; p10 cut "and a long tail" (also remove "long tail" from p13 so the clue list matches); p11 cut "He tilted his head."
+9. Back pages: grownups.idea's first sentence states the big idea for grown-ups; grownups.asks[0] lets the child say the big idea back; "words" is 3 words with "AI" first, "guess" kept.
+
+Then:
+- learning_checker re-checks the revised text and must PASS (max 2 fix rounds with the author). values_critic quickly confirms it's still accurate and kind.
+- line_editor polishes, keeping the refrain lines, the big-idea sentence and the reader question untouched.
+- art_director updates ONLY page 6's scene: Pip with three little robins in a row he is listening to, countable, warm and calm (music notes are fine, no text). Illustrator repaints ONLY page 6 (same settings and references; Pip's face is the locked cream screen). art_critic checks page 6. Do not repaint any other page.
+- Check whether p9's art still fits ("I'm sure!", no glowing antenna needed): leave it unless it now contradicts the words.
+- Then the normal finish: layout -> page_checker (fix loop) -> cover_designer -> preflight_qa. Update the KDP description only if it no longer matches the book.
+Recap with: the Learning Check's final child answer, every page whose words changed, and the preflight result.

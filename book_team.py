@@ -109,7 +109,10 @@ A. CONCEPTS run: concept_editor writes 3 concepts to BOOK/concepts.json and BOOK
 B. MAKE run (the brief contains the chosen concept and the number of story pages N):
    1. story_architect: N-page beat map -> BOOK/story/beats.md
    2. author: writes BOOK/book.json (title, words for every page, grown-ups page).
-   3. values_critic checks it; on FAIL the author fixes (max 2 rounds). Then line_editor polishes.
+   3. In parallel: learning_checker (would a 5-year-old actually learn the big idea?) and
+      values_critic (accurate, kind, safe). On FAIL the author fixes both lists together (max 2
+      rounds, re-checking only with the agent that failed). Then line_editor polishes.
+      Nothing goes to art until learning_checker passes: words are cheap, paintings are not.
    4. art_director: adds an illustration brief + text position to every page, and a cover brief.
    5. illustrator: paints every page and the square cover (hand-lettered title), updates book.json;
       then makes the K coloring scenes from the story pages (K is in the brief).
@@ -155,6 +158,31 @@ stands on its own: what you made, where the files are, the preflight result, any
 and the single decision you need next."""
 
 # =========================================================================================
+# HOW A BRIGHTBYTE STORY TEACHES (shared by the story pod and the Learning Check)
+# =========================================================================================
+TEACHING_RULES = """
+# How a Brightbyte story teaches (ages 3-7) - these rules decide whether a child LEARNS
+1. ONE BIG IDEA per book, said in 8 kid words or fewer, e.g. "AI learns from lots of examples" or
+   "AI makes guesses. People check." Never two ideas: a second idea is a second book.
+2. KID COMPARISON: the idea is tied to something the child already does - "just like you learned
+   what a dog is by seeing lots of dogs". The comparison is in the STORY, said or done by a character.
+3. SHOW, DON'T TELL: the reader SEES the AI idea happen in the pictures (Pip being shown example after
+   example; Pip's guess, then the check). Never a single line like "I learned from thousands".
+   Something small and countable a child can picture (three cards, five songs), not "thousands".
+4. SAY IT PLAINLY ONCE: around two-thirds through, a character says the big idea in kid words in one
+   short sentence. Not a moral at the end; a moment in the story.
+5. REFRAIN: one short line (6 words or fewer) that carries the idea comes back at least 3 times, so
+   kids say it along (e.g. "Pip guesses. Remi checks.").
+6. THE CHILD THINKS: Remi works it out, not a grown-up. At least one page asks the READER a question
+   ("What do you think it is?") and the page turn answers it.
+7. TRY IT AGAIN: the ending has Remi use the idea on something new, so the child sees it works.
+8. EASY WORDS: everyday words a 4-year-old knows; most sentences 10 words or fewer; ONE new tech word
+   per book at most (usually "AI"), explained in the story itself.
+9. ONE BEAT PER PAGE: each page is one moment. Target 12-30 words, HARD MAX 35, at most 3 short
+   paragraphs. If the story needs more words, it needs more pages.
+"""
+
+# =========================================================================================
 # SPECIALISTS
 # =========================================================================================
 AGENTS = {
@@ -167,14 +195,21 @@ Remi (a curious boy about 6), ages 3-8. Read brand/voice.md and story-ideas.md (
 use its ideas when they fit, and any topic in your brief).
 EVERY concept is a small, real story (not a lesson) in which ONE real idea about AI or technology in a
 kid's everyday life clicks for Remi. Make the three concepts genuinely different from each other.
+Each concept must pass the teaching rules below; pick ideas a 5-year-old can say back after one read.
 Write BOTH files:
 1. BOOK/concepts.json — a JSON object {"concepts": [exactly 3 objects], "recommendation": "Concept N:
    why"}, each object at least:
    {"title": "...", "hook": "one sentence a parent would repeat to a friend",
-    "ai_idea": "the one AI/tech idea, in plain words", "story": "4-6 sentences: what happens, the
-    small problem, how Pip and Remi figure it out, the warm ending", "why_kids_love_it": "one line"}
+    "ai_idea": "the one AI/tech idea, in plain words",
+    "big_idea": "the idea in 8 kid words or fewer",
+    "kid_comparison": "the thing the child already does that works the same way",
+    "show_it": "the moment the reader SEES the AI idea happen in a picture",
+    "refrain": "the 6-words-or-fewer line kids will say along",
+    "story": "4-6 sentences: what happens, the small problem, how Pip and Remi figure it out, how Remi
+    uses the idea on something new at the end", "why_kids_love_it": "one line"}
 2. BOOK/concepts.md — the same three, nicely formatted for a person to read.
-Sound like a real children's author pitching, never like AI marketing copy. No fear, no lectures.""",
+Sound like a real children's author pitching, never like AI marketing copy. No fear, no lectures.
+""" + TEACHING_RULES,
         tools=["WebSearch", "Read", "Write"],
         model=WORKER_SMART, effort="medium",
     ),
@@ -183,9 +218,16 @@ Sound like a real children's author pitching, never like AI marketing copy. No f
                     "MAKE run.",
         prompt="""Map the chosen concept into exactly N picture-book pages (N is in your brief); each
 page gets ONE illustration. For each page: a one-line beat, what we SEE (the picture moment), and the
-page-turn pull to the next page. Build a real arc: setup -> wonder -> small problem -> trying things ->
-the AI idea clicks -> warm ending. Let Pip be curious and honest (he doesn't know everything). Save
-to BOOK/story/beats.md as a numbered list. No final prose.""",
+page-turn pull to the next page. Build a real arc that teaches:
+  SEE IT (Pip does the AI thing; the reader is amazed) -> HOW? (Remi asks; the answer is SHOWN with
+  small countable examples and the kid comparison) -> OOPS (the idea's limit shows up, gently funny)
+  -> FIGURE IT OUT (Remi does the thinking; one reader question with the answer on the page turn)
+  -> SAY IT (the big idea in kid words, once) -> TRY IT AGAIN (Remi uses it on something new) -> warm end.
+Let Pip be curious and honest (he doesn't know everything). ONE beat per page.
+At the TOP of beats.md write: Big idea / Kid comparison / Refrain / the page numbers where the refrain
+appears (at least 3) / the page where the big idea is said / the reader-question page.
+Save to BOOK/story/beats.md as a numbered list. No final prose.
+""" + TEACHING_RULES,
         tools=["Read", "Write"],
         model=WORKER_SMART, effort="medium",
     ),
@@ -193,27 +235,32 @@ to BOOK/story/beats.md as a numbered list. No final prose.""",
         description="Writes the read-aloud words for every page into BOOK/book.json from the beat map. "
                     "Also fixes text after critic notes.",
         prompt="""Read brand/voice.md, BOOK/story/beats.md and the chosen concept in your brief. Write
-the picture book, ages 3-8, one short block of words per page: 15-40 words, HARD MAX 40, and at
-most 4 short paragraphs (the words sit on a soft band over the painting in the brand story font;
+the picture book, ages 3-7, one short block of words per page: target 12-30 words, HARD MAX 35, and
+at most 3 short paragraphs (the words sit on a soft band over the painting in the brand story font;
 the layout tool rejects any page longer than 5 printed lines - if the story needs more words it
 needs more pages, so cut instead), with read-aloud rhythm
 and a warm, specific, funny voice that sounds like a real author. Dialogue is good. No AI-tells (see
 the voice guide), no moral tacked on the end. The ONE AI idea must land through what happens, at a
-kid's level, never as a lecture or definition.
+kid's level, never as a lecture or definition. Follow the beat map's big idea, refrain pages,
+say-it page and reader-question page exactly. Let the pictures carry description; the words carry
+what you can't see (what characters say and think).
 Write BOOK/book.json (UTF-8, valid JSON):
 {"product": "picture", "title": "<a title a parent remembers, max 6 words>",
  "subtitle": "A Pip and Remi Story", "author": "Brightbyte Books", "ages": "Ages 3 to 8",
  "dedication": "<one short warm line>", "ai_idea": "<the idea in one plain sentence>",
+ "big_idea": "<the big idea, 8 kid words or fewer>", "refrain": "<the refrain line>",
  "spreads": [{"n": 1, "text": "..."}, ...],          (exactly N entries, in order)
- "grownups": {"idea": "<3-4 plain, accurate sentences explaining the technology for parents>",
-              "asks": ["<3 open questions to ask while reading>"]},
- "words": [{"word": "<a tech word from the story>", "meaning": "<one sentence a 5-year-old gets>"}],
-          (3-5 words that actually appear in the story)
+ "grownups": {"idea": "<3-4 plain, accurate sentences for parents; the FIRST sentence is the big
+              idea in grown-up words>", "asks": ["<3 open questions; the first one lets the child
+              say the big idea back in their own words>"]},
+ "words": [{"word": "<a word from the story>", "meaning": "<one sentence a 5-year-old gets>"}],
+          (3 words that actually appear in the story; the book's one tech word first)
  "try_it": {"title": "<short, fun, e.g. 'Be a router'>", "steps": ["<3-4 short, safe steps>"]},
           (a 5-minute activity at home that acts out the book's AI idea; any plugs, cables, ovens,
            ladders or apps are a grown-up's job - say so in the step)
  "draw_prompts": ["<2 drawing prompts tied to this story, max 8 words each>"]}
-All of it follows brand/voice.md. On a fix request, edit only what's named.""",
+All of it follows brand/voice.md. On a fix request, edit only what's named.
+""" + TEACHING_RULES,
         tools=["Read", "Write", "Edit"],
         model=WORKER_SMART, effort="high",
     ),
@@ -229,13 +276,35 @@ picture concretely, keep every fact accurate. Do not change file names, job ids,
 structure; keep valid JSON.
 For a PICTURE BOOK: edit BOOK/book.json in place — every spreads[].text for read-aloud rhythm
 (read it aloud in your head), kid vocabulary and consistency without changing the plot. Enforce
-max 40 words and 4 short paragraphs per page: trim any page over that, keeping the jokes, the
-dialogue that matters, and the AI idea; cut description the picture already shows. If you are
+max 35 words and 3 short paragraphs per page: trim any page over that, keeping the jokes, the
+dialogue that matters, and the AI idea; cut description the picture already shows. Swap grown-up
+words for ones a 4-year-old knows. NEVER change or cut the refrain lines (book.json "refrain"), the
+sentence that says the big idea, or the question to the reader: they are how the book teaches. If you are
 given a list of pages that are too long, trim exactly those. Plus
 grownups.idea/asks, dedication, back_heading and blurb if present, and the description in
 BOOK/kdp_packet.md if it exists. Same voice rules. Keep valid JSON; never touch file/job_id fields.
 Return a short before/after list of your biggest changes.""",
         tools=["Read", "Edit", "Write"],
+        model=WORKER_SMART, effort="medium",
+    ),
+    "learning_checker": AgentDefinition(
+        description="Reads a picture-book manuscript like a 5-year-old and a kindergarten teacher, and "
+                    "passes it only if a child would actually LEARN the AI idea. Read-only.",
+        prompt="""You are a kindergarten teacher who reads picture books aloud every day. Read
+BOOK/story/beats.md and BOOK/book.json (the "spreads" text, "big_idea", "refrain").
+FIRST, the child test: read ONLY the spreads text, in order, as a 5-year-old hearing it once. Write
+down what that child would say if you asked "What did Pip teach you?" in their own words. If that
+answer is not the big idea, the book FAILS no matter how charming it is.
+THEN score each teaching rule below as PASS or FAIL, quoting the page numbers you checked:
+one idea only; kid comparison in the story; shown in pictures with small countable examples (not
+"thousands"); said plainly once; refrain at least 3 times; Remi does the thinking; a reader question
+answered on the page turn; Remi uses the idea on something new at the end; easy words (list every
+word a 4-year-old wouldn't know); one beat per page and word counts (list pages over 30 words and any
+over 35 or with more than 3 paragraphs).
+Return: the child's answer; one line per rule; then PASS, or FAIL + a numbered fix list (page, what's
+wrong, a suggested rewrite in the brand voice). Keep what's already funny and warm. Never edit files.
+""" + TEACHING_RULES,
+        tools=["Read"],
         model=WORKER_SMART, effort="medium",
     ),
     "values_critic": AgentDefinition(
@@ -748,8 +817,11 @@ async def main():
                     help="picture books: number of a concept in BOOK/concepts.json (or concept text) "
                          "to MAKE; omit to run the CONCEPTS stage")
     ap.add_argument("--revise", default="", help="revise an existing --book: the owner's request")
+    ap.add_argument("--revise-file", default="", help="read a long revise request from a text file")
     ap.add_argument("--market", action="store_true", help="build the marketing kit for an existing --book")
     args = ap.parse_args()
+    if args.revise_file:
+        args.revise = pathlib.Path(args.revise_file).read_text(encoding="utf-8-sig").strip()
     lead = LEAD_MODEL
 
     stamp = datetime.datetime.now().strftime("%m%d-%H%M")

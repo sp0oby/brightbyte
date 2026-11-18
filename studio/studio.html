@@ -324,13 +324,14 @@
     author:["Author","writes the story"], line_editor:["Line Editor","makes it sound human"],
     art_director:["Art Director","plans every picture"], illustrator:["Illustrator","paints every page"],
     page_checker:["Page Check","looks at finished pages"],
+    learning_checker:["Learning Check","would a 5-year-old get it?"],
     marketing_strategist:["Strategist","writes the marketing plan"], videographer:["Videographer","makes short Pip clips"],
     marketing_checker:["Marketing Check","looks at the kit"],
   };
   const LINES = {
     coloring:["showrunner","coloring_designer","art_critic","values_critic","metadata_marketing","line_editor","layout","cover_designer","preflight_qa"],
     concepts:["showrunner","concept_editor"],
-    picture:["showrunner","story_architect","author","values_critic","line_editor","art_director","illustrator","art_critic","metadata_marketing","layout","page_checker","cover_designer","preflight_qa"],
+    picture:["showrunner","story_architect","author","learning_checker","values_critic","line_editor","art_director","illustrator","art_critic","metadata_marketing","layout","page_checker","cover_designer","preflight_qa"],
     revise:["showrunner","line_editor","art_director","illustrator","layout","page_checker","cover_designer","preflight_qa"],
     market:["showrunner","marketing_strategist","videographer","line_editor","layout","marketing_checker"],
   };
@@ -571,7 +572,11 @@
         ${c.subtitle ? `<div class="ai" style="color:var(--soft)">${esc(c.subtitle)}</div>` : ""}
         <div class="hook">${esc(c.hook || "")}</div>
         <div class="story">${esc(c.story || "")}</div>
-        <div class="ai">AI idea: ${esc(c.ai_idea || "")}</div>
+        ${c.big_idea
+          ? `<div class="ai">Kids learn: “${esc(c.big_idea)}”</div>
+             ${c.kid_comparison ? `<div class="ai" style="color:var(--soft)">Just like: ${esc(c.kid_comparison)}</div>` : ""}
+             ${c.refrain ? `<div class="ai" style="color:var(--soft)">Say-along line: “${esc(c.refrain)}”</div>` : ""}`
+          : `<div class="ai">AI idea: ${esc(c.ai_idea || "")}</div>`}
         <button class="btn go" type="button" data-i="${i + 1}">▶ Make this one</button>
       </div>`).join("");
     $("concepts").onclick = async e => {

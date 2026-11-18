@@ -55,11 +55,12 @@ AI spend uses the Anthropic API key in `.env`.
 
 The agents never post, upload, email or start ads. Those are always your steps.
 
-## The team (17 agents)
+## The team (18 agents)
 
 **Showrunner** (lead, plans and delegates) ·
 Story: **Concept Editor**, **Story Architect**, **Author**, **Line Editor** (makes every word sound
-human), **Idea Checker** (accuracy + kindness) ·
+human), **Learning Check** (would a 5-year-old actually learn it?), **Idea Checker** (accuracy +
+kindness) ·
 Art: **Art Director**, **Illustrator**, **Page Artist** (coloring), **Art Critic** ·
 Production: **Layout**, **Page Check** (looks at every finished page), **Cover**, **Preflight** ·
 Publishing: **Amazon Listing** ·
@@ -67,7 +68,16 @@ Marketing: **Strategist**, **Videographer**, **Marketing Check** (on cheaper mod
 cheapest Higgsfield model, Grok Lite, with Kling Turbo only as a fallback).
 Defined in `book_team.py`.
 
+## How every story teaches (the rules are in `book_team.py`, TEACHING_RULES)
+One **big idea** in 8 kid words · tied to something the child already does ("just like you learned
+dogs by seeing lots of dogs") · **shown** in the pictures with a few countable examples · said
+plainly **once** · a **say-along line** repeated 3+ times · Remi does the thinking, and one page asks
+the reader · Remi uses the idea on something new at the end · easy words, one beat per page
+(12–30 words, max 35). Concept cards in the Studio show the big idea and say-along line up front.
+
 ## Quality gates (automatic)
+- **Learning Check** reads the story as a 5-year-old would. If that child couldn't say the big idea
+  back, the story is rewritten **before** any art is paid for.
 - **Art Critic** fails off-model or messy art; pages get repainted.
 - **Idea Checker** fails inaccurate, preachy or scary content.
 - **Line Editor** rewrites anything that sounds AI-written (rules: `brand/voice.md`).

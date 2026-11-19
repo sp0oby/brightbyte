@@ -1,0 +1,29 @@
+{
+   "book_state" : {
+      "book_fl_type" : 2,
+      "book_input_type" : 1,
+      "book_reading_direction" : 1,
+      "book_reading_option" : 1,
+      "book_target_type" : 3,
+      "book_virtual_panelmovement" : 0
+   },
+   "content_hash" : null,
+   "metadata" : {
+      "book_path" : "resources",
+      "edited_tool_versions" : [ "1.117.0.0" ],
+      "format" : "yj",
+      "global_styling" : true,
+      "id" : "b785bdb9-89b3-4d0d-bc04-783cc1ffe799",
+      "platform" : "win",
+      "tool_name" : "KC",
+      "tool_version" : "1.117.0.0"
+   },
+   "tool_data" : {
+      "cache_path" : "resources/.cache",
+      "created_on" : "2026-Nov-19 16:10:07",
+      "last_modified_time" : "2026-Nov-19 16:20:15",
+      "link_extract_choice" : false,
+      "link_notification_preference" : true
+   }
+}
+

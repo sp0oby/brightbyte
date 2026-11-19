@@ -316,6 +316,7 @@
         </div>
         <div class="muted" style="font-size:.8rem;margin-top:8px">A letter from Pip, a coloring page, an activity sheet, and the email, ready to become a Resend draft. For grown-ups to print. ~1–2 credits + up to $4 AI.</div>
         <div class="autopilot" id="clubAuto"><b>Autopilot:</b> on the 20th of each month the team makes next month's pack, publishes it, and puts the letter in Resend as a draft. You read it and press Send.</div>
+        <div class="autopilot" id="socialAuto"><b>Social autopilot:</b> every Saturday the team plans and renders next week's Instagram, TikTok and Pinterest posts and schedules them in Buffer. Edit or delete anything there before it goes out.</div>
         <div class="months" id="clubList"></div>
       </div>
     </section>
@@ -362,6 +363,7 @@
     art_director:["Art Director","plans every picture"], illustrator:["Illustrator","paints every page"],
     page_checker:["Page Check","looks at finished pages"],
     learning_checker:["Learning Check","would a 5-year-old get it?"],
+    social_director:["Social Director","plans next week's posts"],
     marketing_strategist:["Strategist","writes the marketing plan"], videographer:["Videographer","makes short Pip clips"],
     marketing_checker:["Marketing Check","looks at the kit"],
     goodies_maker:["Mail Club","makes the monthly goodies"],
@@ -677,6 +679,15 @@
       $("clubAuto").innerHTML = `<b>Autopilot</b> ${icon} ${esc(monthName(a.month || ""))} · ${esc(when)}<br>${esc(a.message || "")}`
         + (a.draft_url ? ` <a href="${esc(a.draft_url)}" target="_blank" rel="noopener">Open the draft in Resend</a>` : "");
       $("clubAuto").dataset.state = a.state;
+    }
+    const so = data.social;
+    if (so && so.state) {
+      const when = so.time ? new Date(so.time).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "";
+      const icon = {running:"⏳", ready:"✅", stopped:"⚠️"}[so.state] || "•";
+      $("socialAuto").innerHTML = `<b>Social autopilot</b> ${icon} ${esc(so.week || "")} · ${esc(when)}<br>${esc(so.message || "")}`
+        + (so.hooks && so.hooks.length ? `<br><span class="muted">${so.hooks.map(esc).join(" · ")}</span>` : "")
+        + ` <a href="https://publish.buffer.com" target="_blank" rel="noopener">Open Buffer</a>`;
+      $("socialAuto").dataset.state = so.state;
     }
     const sel = $("clubMonth");
     if (sel._k !== data.options.join()) {

@@ -7,5 +7,28 @@
   "club_from": "Pip at Brightbyte Books <pip@brightbytestudio.com>",
   "club_reply_to": "",
   "mailing_address": "Brightbyte Books, 2210 Riverside Ave, Jacksonville, FL 32204",
-  "_mailing_address_note": "Required before the first letter: US law (CAN-SPAM) says every marketing email shows a postal address. A PO box or virtual mailbox is fine. One line, e.g. 'Brightbyte Studio, PO Box 123, Springfield, IL 62701'."
+  "_mailing_address_note": "Required before the first letter: US law (CAN-SPAM) says every marketing email shows a postal address. A PO box or virtual mailbox is fine. One line, e.g. 'Brightbyte Books, PO Box 123, Springfield, IL 62701'.",
+  "social": {
+    "_about": "Weekly social autopilot (tools/weekly_social.py): Mon/Wed/Fri from the agent team, Sat = the next approved video from social/library/. The Buffer key lives in .env as BUFFER_API_KEY.",
+    "timezone": "America/New_York",
+    "post_time": "19:30",
+    "days": {
+      "mon": 0,
+      "wed": 2,
+      "fri": 4,
+      "sat": 5
+    },
+    "pinterest_boards": {
+      "machine": "AI for kids, explained simply",
+      "printable": "Free AI printables for kids",
+      "book_page": "Pip and Remi books",
+      "episode": "AI for kids, explained simply"
+    },
+    "links": {
+      "machine": "/",
+      "printable": "/free/",
+      "book_page": "/#shelf",
+      "episode": "/free/"
+    }
+  }
 }

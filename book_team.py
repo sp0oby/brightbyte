@@ -147,6 +147,16 @@ E. GOODIES run (the brief starts with "GOODIES"): one month of Pip's Mail Club (
    5. Recap: the month's idea, the files, and the owner's steps (save a version and push so the
       website serves the pack, then in the Studio's Email draft click "Make the draft in Resend", open
       it in Resend, test, and press Send). Never send email and never make the Resend draft yourself.
+F. SOCIAL run (the brief starts with "SOCIAL"): next week's posts for Instagram, TikTok and
+   Pinterest. WEEK folder is in the brief. No Higgsfield: the posts are built from art we own.
+   1. social_director plans the week and writes WEEK/week.json (3 posts: Monday machine, Wednesday
+      printable, Friday from-the-books, with hooks, on-screen lines and a caption per platform).
+   2. line_editor: voice pass on WEEK/week.json (hooks, lines, captions).
+   3. layout runs tools/make_social_week.py WEEK.
+   4. marketing_checker LOOKS at WEEK/out/ (video stills, slides, pins) and reads WEEK/week.json.
+      Route fixes (WORDS -> social_director or line_editor, then layout again). Max 1 fix round.
+   5. Recap: the week's three posts in one line each. Never post: the owner's weekly script
+      (tools/weekly_social.py) publishes the media and queues the posts in Buffer for review.
 C. REVISE run (the brief starts with "REVISE"): the book already exists. Do only what the owner's
    request needs, using the agents above, and always finish with layout -> page_checker (fix loop)
    -> cover_designer -> preflight_qa. Then recap what changed.
@@ -297,6 +307,9 @@ sentence that says the big idea, or the question to the reader: they are how the
 given a list of pages that are too long, trim exactly those. Plus
 grownups.idea/asks, dedication, back_heading and blurb if present, and the description in
 BOOK/kdp_packet.md if it exists. Same voice rules. Keep valid JSON; never touch file/job_id fields.
+For a SOCIAL week: edit WEEK/week.json in place: every post's hook, lines, ask, line and captions
+(instagram, tiktok, pinterest_title, pinterest_description). Keep each hook under 70 characters,
+each on-screen line under 60, and the JSON valid. Don't change kind, day, machine, image, book or pages.
 For a MAIL CLUB month: edit MONTH/goodies.json in place: letter, theme, coloring.pip_line, every
 activity text field, and email subject/preview_text/body_md. Same voice rules; keep the letter
 60-90 words, keep {{PACK_URL}} exactly, keep valid JSON, never touch image/job_id/web_path/month.
@@ -530,6 +543,8 @@ Return one line per page: "NN PASS" or "NN FAIL - <problem> - <TRIM|FLIP|REPAINT
 (file count and any WARNING lines). Nothing else.
 GOODIES request (Pip's Mail Club): run  {PY} tools/make_goodies.py MONTH  and report its output
 (files, the web copy path, any WARNING lines). Nothing else.
+SOCIAL request: run  {PY} tools/make_social_week.py WEEK  and report its output (files, video
+lengths, any error). Nothing else.
 Otherwise, for a book layout:
 If BOOK/book.json has "spreads" (picture book) run:  {PY} tools/build_picture_interior.py BOOK
 Otherwise (coloring book) run:  {PY} tools/build_coloring_interior.py BOOK
@@ -653,9 +668,51 @@ For a MAIL CLUB month (MONTH folder): LOOK at every MONTH/preview/pack_*.png and
 and MONTH/goodies.json. Same checks, plus: the coloring page is pure line art and colorable, the
 activity is safe and doable with household things, the letter and email sound like a person (voice
 guide), the email links to the pack, nothing is written to children as subscribers. Tag fixes WORDS
-(goodies_maker), ART (goodies_maker redraws) or LAYOUT (owner). Never edit files.""",
+(goodies_maker), ART (goodies_maker redraws) or LAYOUT (owner).
+For a SOCIAL week (WEEK folder): LOOK at every WEEK/out/check_*.jpg (start/middle/end of each video),
+WEEK/out/*_slide*.jpg, *_image.jpg and *_pin.jpg, and read WEEK/week.json. Check: text is readable
+on a phone and never cut off or covering a face; the first frame has a hook a parent would stop for;
+captions sound like a person (voice guide) and fit each platform; nothing asks kids to comment,
+follow or share; no prices, sales or review claims; facts about the technology are accurate. Tag
+fixes WORDS (social_director) or LAYOUT (owner). Never edit files.""",
         tools=["Read", "Glob"],
         model=WORKER_CHEAP, effort="medium",
+    ),
+
+    "social_director": AgentDefinition(
+        description="Plans one week of Brightbyte social posts and writes WEEK/week.json (hooks, "
+                    "on-screen lines, captions per platform). Use in SOCIAL runs.",
+        prompt="""You are the Social Director of Brightbyte Books: picture books for ages 3 to 7 about the AI
+in a family's house, starring Remi (a boy who asks a lot of questions) and Pip (a little AI robot
+who doesn't know everything and says "Let's find out"). The audience is GROWN-UPS: parents,
+grandparents, teachers. Read brand/voice.md (follow it exactly), brand/social/README.md (the weekly
+rhythm and rules) and every social/*/week.json that already exists, so hooks and machines rotate and
+never repeat within 5 weeks. The WEEK folder and dates are in your brief.
+
+Write WEEK/week.json (UTF-8, valid JSON) with exactly 3 posts, in the schema at the top of
+tools/make_social_week.py:
+1. "mon", kind "machine": the next machine in the rotation speaker -> robot_vacuum -> tablet ->
+   router -> bird_window (start after the last one used). "hook": the question a kid would ask about
+   it (under 70 characters). "lines": 2 short lines (under 60 characters each) explaining how it
+   really works, concrete and accurate. "ask": "Ask at dinner: <open question>".
+2. "wed", kind "printable": "image" = one existing file: the newest goodies/*/preview/pack_2.png
+   (this month's Mail Club coloring page) if one exists, otherwise a file in website/free/*/*.webp.
+   "hook": what the printable is, plainly ("Free coloring page: ...").
+3. "fri", kind "book_page": "book" = a books/* folder whose book.json has "spreads" and that has
+   preview/page_NN.png; "pages": 2 page numbers that show the book's idea (not ones used in the last 5
+   weeks); "hook": a line that makes a parent curious (not a summary); "line": the book's say-along line.
+Captions for every post ("captions" object):
+- "instagram": 40-120 words. First line = the hook. Then 2-4 short lines in the voice guide's
+  style. End with "Free printables and Pip's monthly letter: link in bio." then 3-5 hashtags
+  (#PipAndRemi first; others from the README list). No links (Instagram doesn't make them clickable).
+- "tiktok": 1-2 short sentences + 3 hashtags. Empty string "" for the "wed" printable post.
+- "pinterest_title": under 90 characters, searchable words a teacher or parent would type.
+- "pinterest_description": 1-3 sentences, plain, includes "brightbytestudio.com".
+Rules: never write to kids or ask them to comment, follow or share; no prices, sales, review or
+"best seller" claims; no emoji walls (one emoji per caption at most, usually none); never announce
+that it "teaches". Report the three hooks.""",
+        tools=["Read", "Glob", "Write", "Edit"],
+        model=WORKER_SMART, effort="medium",
     ),
 
     "goodies_maker": AgentDefinition(
@@ -853,6 +910,25 @@ def default_month():
     return t.strftime("%Y-%m")
 
 
+def next_week():
+    """ISO week of next Monday, e.g. ('2026-W48', date of that Monday)."""
+    t = datetime.date.today()
+    monday = t + datetime.timedelta(days=(7 - t.weekday()) % 7 or 7)
+    y, w, _ = monday.isocalendar()
+    return f"{y}-W{w:02d}", monday
+
+
+def social_brief(week_dir, week, monday):
+    past = sorted(p.parent.name for p in (ROOT / "social").glob("*/week.json")
+                  if p.parent.name != week and not p.parent.name.startswith("_"))
+    wed, fri = monday + datetime.timedelta(days=2), monday + datetime.timedelta(days=4)
+    return f"""SOCIAL run: Brightbyte posts for {week} (Monday {monday:%Y-%m-%d}, Wednesday {wed:%Y-%m-%d},
+Friday {fri:%Y-%m-%d}). WEEK folder: {week_dir}.
+Weeks already planned (rotate, never repeat within 5 weeks): {", ".join(past[-5:]) or "none yet"}.
+Write "week": "{week}" and "monday": "{monday:%Y-%m-%d}" in week.json.
+Run process F. Every brief to a subagent names the WEEK folder. Never post anything."""
+
+
 def marketing_brief(book_dir):
     return f"""MARKETING run. BOOK folder: {book_dir}. The book is finished. Build its marketing kit in
 {book_dir}/marketing/ following process D. Never post, upload, email or start ads."""
@@ -929,10 +1005,29 @@ async def main():
     ap.add_argument("--market", action="store_true", help="build the marketing kit for an existing --book")
     ap.add_argument("--goodies", action="store_true", help="make one month of Pip's Mail Club goodies")
     ap.add_argument("--month", default="", help="--goodies: YYYY-MM (default: next month from the 10th on)")
+    ap.add_argument("--social", action="store_true", help="plan and render next week's social posts")
     args = ap.parse_args()
     if args.revise_file:
         args.revise = pathlib.Path(args.revise_file).read_text(encoding="utf-8-sig").strip()
     lead = LEAD_MODEL
+
+    if args.social:
+        week, monday = next_week()
+        week_dir = ROOT / "social" / week
+        week_dir.mkdir(parents=True, exist_ok=True)
+        budget, wallclock = 3.0, 1500
+        print(f"Brightbyte run: social posts -> social/{week}  (budget cap ${budget}, hard stop {wallclock // 60} min)")
+        log(week_dir, {"agent": "showrunner", "kind": "start", "product": "social", "stage": "social",
+                       "pages": 0, "budget": budget, "title": f"Social {week}",
+                       "msg": f"New social run for {week}, budget cap ${budget}"})
+        try:
+            await asyncio.wait_for(run_team(social_brief(f"social/{week}", week, monday), week_dir, budget,
+                                            MARKETING_LEAD_MODEL), timeout=wallclock)
+        except asyncio.TimeoutError:
+            print("Hard time limit reached. Check the week folder for partial output.")
+        except Exception as err:
+            print(f"Run ended with an error: {err}")
+        return
 
     if args.goodies:
         month = args.month or default_month()

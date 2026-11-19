@@ -46,6 +46,8 @@ Image: `banner_x_1500x500.png` cropped square, or the book cover.
 > Free coloring pages and a monthly letter from Pip for grown-ups: link in bio.
 
 ## 4. The standing weekly rhythm (studio-level, not one book)
+**This now runs itself** every Saturday (tools/weekly_social.py → Buffer). The table below is what it makes.
+
 Three posts a week. Every post points to the website, not to one product.
 
 | Day | Series | What | Assets |

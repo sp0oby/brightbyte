@@ -317,7 +317,8 @@ async def api_goodies(request):
     months = [goodies_summary(d) for d in GOODIES.iterdir() if d.is_dir() and not d.name.startswith("_")]
     months.sort(key=lambda m: m["id"], reverse=True)
     auto = read_json(GOODIES / "_automation.json")       # written by tools/monthly_club.py
-    return JSONResponse({"months": months, "options": month_options(), "auto": auto})
+    social = read_json(ROOT / "social" / "_automation.json")   # written by tools/weekly_social.py
+    return JSONResponse({"months": months, "options": month_options(), "auto": auto, "social": social})
 
 
 async def api_club_draft(request):

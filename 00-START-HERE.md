@@ -84,6 +84,14 @@ turn motion off, and works on phones.
 - Book back pages now end with "Free coloring pages and activities: brightbytestudio.com/free"
   (from `brand/site.json`).
 
+## Social autopilot (weekly, Instagram + TikTok + Pinterest via Buffer)
+Every Saturday the **Social Director** plans next week: Monday "Which machine is it?" (an animated
+zoom into Remi's house + a carousel), Wednesday "Printable" (image + pin), Friday "From the books"
+(an animated book-page video). The line editor and Marketing Check review it; `tools/make_social_week.py`
+renders it (no credits; music from `brand/music/`); `tools/weekly_social.py` publishes the media on
+the website and schedules everything in Buffer. You review in Buffer. Setup: SETUP.md.
+- Make next week now: `.venv\Scripts\python.exe book_team.py --social` (plan + render only)
+
 ## Pip's Mail Club (monthly goodies)
 A free monthly email for **grown-ups** (parents and teachers; never children). Each month's pack is a
 letter from Pip, a coloring page and an activity sheet, all built around one big idea.
@@ -104,7 +112,7 @@ The club runs on **Resend**: the website's sign-up box (`website/api/`) adds peo
 emails a "tap to say yes" link; only people who tap it get letters. Every letter has an unsubscribe link.
 The site address comes from `brand/site.json` (`url`). Months never repeat an idea.
 
-## The team (19 agents)
+## The team (20 agents)
 
 **Showrunner** (lead, plans and delegates) ·
 Story: **Concept Editor**, **Story Architect**, **Author**, **Line Editor** (makes every word sound
@@ -115,7 +123,7 @@ Production: **Layout**, **Page Check** (looks at every finished page), **Cover**
 Publishing: **Amazon Listing** ·
 Marketing: **Strategist**, **Videographer**, **Marketing Check** (on cheaper models; video uses the
 cheapest Higgsfield model, Grok Lite, with Kling Turbo only as a fallback) ·
-Mail Club: **Goodies Maker** (the monthly pack and email draft).
+Mail Club: **Goodies Maker** (the monthly pack and email draft) · Social: **Social Director** (next week's posts and captions).
 Defined in `book_team.py`.
 
 ## How every story teaches (the rules are in `book_team.py`, TEACHING_RULES)

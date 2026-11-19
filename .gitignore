@@ -31,3 +31,14 @@ goodies/**/*.pdf
 goodies/**/.thumbs/
 goodies/**/preview/
 # website/club/<month>-<id>/goodies_pack.pdf IS committed: Vercel serves it to subscribers.
+
+# --- Social autopilot: plans (week.json, buffer.json, run_log) stay versioned; renders don't ---
+social/**/out/
+social/_test*/
+social/_automation.*
+goodies/_automation.*
+# website/social/<week>-<id>/ IS committed: Buffer fetches the post media from the live site.
+social/library/clips/
+social/library/frames/
+social/library/_check.png
+social/library/extras/

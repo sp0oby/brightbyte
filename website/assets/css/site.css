@@ -39,8 +39,18 @@ body {
   font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
   line-height: 1.55;
   overflow-x: hidden;
+  overflow-x: clip;
 }
+/* phones (iOS) ignore body overflow for sideways panning; clip on html stops it without breaking the pinned pages */
+html { overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
+
+/* the gentle bob: CSS translate/rotate stack on top of the GSAP entrance transforms instead of fighting them */
+@keyframes bob { from { translate: 0 0; rotate: 0deg; } to { translate: 0 -10px; rotate: var(--bob-tilt, .8deg); } }
+.js .bob { animation: bob 2.1s ease-in-out infinite alternate; }
+.js .refrain__pip.bob { --bob-tilt: -.8deg; animation-duration: 2.4s; }
+.js .refrain__remi.bob { animation-duration: 2.7s; animation-delay: .9s; }
+.js .club__pip.bob { --bob-tilt: -.8deg; }
 a { color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
@@ -137,7 +147,7 @@ h1, h2, h3 { font-family: var(--story); font-weight: 400; line-height: 1.12; mar
 .note path { fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .note--pip { left: -12%; top: 0; transform: rotate(-4deg); }
 .note--pip svg { margin: 4px 0 0 46px; }
-.note--remi { right: -10%; bottom: 10%; transform: rotate(3deg); }
+.note--remi { right: -13%; bottom: 10%; max-width: 7.6em; transform: rotate(3deg); }
 .note--remi svg { margin: 0 0 4px -10px; }
 .cover__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .cover__art { margin: 0; }
@@ -346,13 +356,14 @@ h1, h2, h3 { font-family: var(--story); font-weight: 400; line-height: 1.12; mar
   .top__logo img { height: 40px; }
   .cover { grid-template-columns: 1fr; text-align: left; padding-bottom: 120px; }
   .cover__art { order: -1; }
-  .cover__art .char { width: min(380px, 86%); margin: 0 auto; }
+  .cover__art { width: min(470px, 100%); justify-self: center; }  /* notes stay next to the characters on tablets too */
+  .cover__art .char { width: 80%; margin: 38px 0 0; }  /* room above for Pip's note, right edge free for Remi's */
   .note { font-size: .82rem; max-width: 8.5em; }
   .note b { font-size: 1rem; }
   .note svg { width: 40px; height: 36px; }
   .note--pip { left: -2%; top: -6%; }
   .note--pip svg { margin-left: 30px; }
-  .note--remi { right: -2%; bottom: 4%; }
+  .note--remi { right: -1%; bottom: 5%; max-width: 6.6em; }
   .stage { aspect-ratio: 4 / 5; width: min(520px, 100%); max-height: calc(100svh - var(--top-h) - 12rem); }
   .meet-remi { left: 4%; height: 70%; }
   .meet-pip { left: 52%; height: 66%; }
@@ -381,4 +392,5 @@ h1, h2, h3 { font-family: var(--story); font-weight: 400; line-height: 1.12; mar
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .book3d img, .freebie img { transition: none; }
+  .bob { animation: none !important; }
 }

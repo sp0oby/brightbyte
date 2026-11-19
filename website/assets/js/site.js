@@ -79,9 +79,7 @@
     })();
   });
   gsap.to(".glow", { opacity: 0.95, scale: 1.3, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: 0.4, from: "random" } });
-  $$(".bob").forEach(function (el, i) {
-    gsap.to(el, { y: -10, rotation: i % 2 ? -0.8 : 0.8, duration: 2.1 + (i % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: el.classList.contains("bob--late") ? 0.9 : 0 });
-  });
+  // the gentle bob lives in CSS (translate/rotate), so it never fights the GSAP entrances that slide these in on transform
 
   /* ---------- the cover ---------- */
   gsap.set(".cover .ink path, .cover .note path", { strokeDashoffset: 1 });

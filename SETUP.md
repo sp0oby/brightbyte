@@ -110,6 +110,34 @@ slightly as Resend updates its site. Never paste keys into chat; they go only wh
    - The Studio button **Make this month's goodies** still works for an extra or redo month; then use
      **✉ Email draft → Make the draft in Resend** yourself.
 
+## Social autopilot on Buffer (you do this part, once, about 30 minutes)
+Every Saturday at 10:00 Windows runs **Brightbyte Social Posts**: the team plans next week's three
+posts, renders two animated videos plus a carousel and pins from art we own (no Higgsfield credits,
+about $2 to $3 of AI time), publishes the media on the website, and schedules 8 posts in Buffer at
+7:30 pm Eastern (Mon, Wed, Fri). Nothing goes out before its time, and you can edit or delete any
+post in Buffer first.
+
+1. **Make the accounts, all named @brightbytebooks** (pictures and bios: `brand/social/README.md`):
+   - **Instagram** → Settings → Account type → switch to **Professional** (Creator or Business).
+     Then turn on **Share to Threads** so posts also appear on Threads.
+   - **TikTok**: a normal account is fine.
+   - **Pinterest**: a free **Business** account, with the four boards named exactly:
+     *AI for kids, explained simply* · *Free AI printables for kids* · *Pip and Remi books* ·
+     *Classroom activities about AI* (covers in `brand/social/`).
+2. **Buffer** (free plan, 3 channels): sign up at buffer.com, connect Instagram (Professional,
+   sign in with Instagram; no Facebook needed), TikTok (choose **automatic publishing**) and
+   Pinterest.
+3. **The key**: Buffer → **Settings → API** → create a personal key. Open `.env` in Notepad and
+   paste it after `BUFFER_API_KEY=`. Don't paste it in chat.
+4. **Test**: Task Scheduler → **Brightbyte Social Posts** → **Run**, or
+   `.venv\Scripts\python.exe tools\weekly_social.py`. When the Windows notice appears, open Buffer:
+   next week's posts are in the queue.
+
+- Status shows on the Studio's Mail Club card; log: `social\_automation.log`.
+- Change the time or boards in `brand/site.json` → `"social"`.
+- Turn it off: Task Scheduler → **Brightbyte Social Posts** → Disable.
+- A sound from TikTok's library can't be added by Buffer; our videos already have music.
+
 ## Google: get found (you do this part, once, 10 minutes)
 1. Go to search.google.com/search-console, **Add property → Domain** → `brightbytestudio.com`.
 2. Google shows a TXT record. Add it where you bought the domain (like the Vercel/Resend ones), then

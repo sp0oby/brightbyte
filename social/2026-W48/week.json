@@ -1,0 +1,64 @@
+{
+  "week": "2026-W48",
+  "monday": "2026-11-23",
+  "posts": [
+    {
+      "day": "mon",
+      "kind": "machine",
+      "machine": "speaker",
+      "hook": "How does the kitchen speaker know what I said?",
+      "lines": [
+        "It learned by listening to thousands of people talk.",
+        "Now it hears your sounds and guesses the words."
+      ],
+      "ask": "Ask at dinner: what word would trip it up?",
+      "captions": {
+        "instagram": "How does the kitchen speaker know what I said?\nIt learned by listening to thousands of people talk. Fast talkers, mumblers, grandpas with their mouths full.\nNow it hears your sounds and guesses which words they are.\nUsually it guesses right. Sometimes \"play the duck song\" turns into something else entirely.\nAsk at dinner: what word would trip it up? A good one for a long table on Thursday.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #PictureBooks #Kindergarten",
+        "tiktok": "The kitchen speaker learned words by listening to lots of people talk, and now it guesses what you said. Ask at dinner: what word would trip it up? #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does a smart speaker know what you said? A plain answer for kids",
+        "pinterest_description": "The kitchen speaker learned by listening to thousands of people talk. Now it hears your sounds and guesses the words. One plain explanation and one dinner-table question for ages 3 to 7, from the Pip and Remi books at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "wed",
+      "kind": "printable",
+      "image": "website/free/remi-and-the-ai-bot/printable-coloring-page.webp",
+      "hook": "Free coloring page: spot the copycat bird",
+      "captions": {
+        "instagram": "Free coloring page: spot the copycat bird\nRemi is at Grandma's window. Pip is sure that bird is a robin.\nLook again: a gray front, and white patches on its wings.\nPrint one for the kids' table on Thursday, or a stack for class.\nWhile they color, ask: how could you check what bird it really is?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #KidLit #HomeschoolIdeas #TeachersOfInstagram",
+        "tiktok": "",
+        "pinterest_title": "Free printable bird coloring page for kids: spot the copycat bird",
+        "pinterest_description": "A free printable coloring page from the picture book Remi and the AI Bot. Pip is sure the bird at Grandma's window is a robin. Remi checks. Print it free at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "fri",
+      "kind": "book_page",
+      "book": "books/remi-and-the-ai-bot-picture-1118-1155",
+      "pages": [
+        9,
+        10
+      ],
+      "hook": "He was sure. He was also wrong.",
+      "line": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "He was sure. He was also wrong.\nPip names every bird by its song, with his eyes shut. Then a cheery whistle, and Pip says \"Robin! I'm sure.\"\nRemi looks out the window. The bird is gray.\nAI helpers can sound completely sure and still be wrong. So somebody looks.\nPip guesses. Remi looks.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Pip was sure it was a robin. Remi went to the window to check. #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "Picture book about AI for kids ages 3 to 7: Remi and the AI Bot",
+        "pinterest_description": "Pip the robot is sure the bird at Grandma's window is a robin. Remi goes to look. It's gray. Two pages from Remi and the AI Bot, a Pip and Remi picture book for ages 3 to 7. More at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "sat",
+      "kind": "episode",
+      "episode": "13-meet-pip",
+      "hook": "This is Pip.",
+      "captions": {
+        "instagram": "This is Pip.\nPip is a little AI robot. He doesn't know everything. When he isn't sure, he says, \"Let's find out.\"\nA good thing to hear from a robot.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Meet Pip, a robot who doesn't know everything. #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "This is Pip. A Pip and Remi video for kids 3 to 7",
+        "pinterest_description": "Pip is a little AI robot. He doesn't know everything. When he isn't sure, he says: let's find out. The big idea: Let's find out. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    }
+  ]
+}

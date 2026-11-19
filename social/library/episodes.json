@@ -1,0 +1,501 @@
+{
+  "_about": "Pip finds the AI in your house: a library of ready-to-post animated episodes (about 20 s, 9:16). Each shot = a painted start frame (gpt_image_2_6) animated with grok_video_v15_lite, assembled by tools/make_episode.py with captions, music and the end card.",
+  "episodes": [
+    {
+      "id": "01-robot-vacuum",
+      "hook": "How does the robot vacuum know where the couch is?",
+      "shots": [
+        {
+          "scene": "Remi sits cross-legged on a round peach rug in a cozy living room with a mint sofa, watching a round mint-and-cream robot vacuum bump gently into the sofa leg; Pip kneels beside him, curious.",
+          "motion": "the robot vacuum bumps the sofa leg, turns and rolls on; Remi tilts his head; slow push-in",
+          "line": "It bumps. It turns. It remembers."
+        },
+        {
+          "scene": "Top-down cozy view of the living room floor: the robot vacuum rolls along, leaving a glowing dotted golden trail that traces the edges of the rug and furniture like a map; Pip and Remi peek in from the corner of the frame, delighted.",
+          "motion": "the golden dotted trail draws itself behind the vacuum as it moves; gentle drift of the camera",
+          "line": "Bump by bump, it draws a map of the room."
+        },
+        {
+          "scene": "Remi and Pip high-five beside the sofa while the robot vacuum glides neatly around a sofa leg without bumping; warm afternoon light.",
+          "motion": "the vacuum glides smoothly around the leg; Remi and Pip high-five and smile; slow push-in",
+          "line": "Now it knows the room."
+        }
+      ],
+      "big_idea": "It learns the room one bump at a time.",
+      "captions": {
+        "instagram": "How does the robot vacuum know where the couch is?\nIt bumps. It turns. It remembers. Bump by bump, it draws a map of the room.\nAsk at dinner: what could trick a robot vacuum?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #KidLit",
+        "tiktok": "The robot vacuum learns the room one bump at a time. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    },
+    {
+      "id": "02-kitchen-speaker",
+      "hook": "How does the speaker know what you said?",
+      "shots": [
+        {
+          "scene": "In a sunny kitchen, Remi leans toward a small round fabric smart speaker with a soft glowing light ring on the counter, cupping his hands around his mouth as if speaking to it; Pip watches from a stool.",
+          "motion": "Remi speaks into his cupped hands; the speaker's light ring pulses softly; slow push-in",
+          "line": "It listened to lots and lots of people talk."
+        },
+        {
+          "scene": "Dreamy view: many soft colorful speech-bubble shapes (empty, no writing) float from a crowd of tiny friendly silhouettes toward the glowing smart speaker, which glows warmly; Pip points at it, Remi watches amazed.",
+          "motion": "the empty speech bubbles float gently into the speaker; light ring glows brighter; gentle camera drift",
+          "line": "Now it hears your sounds and guesses the words."
+        },
+        {
+          "scene": "Remi laughs as the smart speaker's light ring glows and Pip does a happy little dance in the kitchen; a bowl of fruit on the counter.",
+          "motion": "Pip dances, Remi laughs, the light ring pulses to a beat; slow push-in",
+          "line": "Most of the time, it guesses right."
+        }
+      ],
+      "big_idea": "It learned words from lots of voices.",
+      "captions": {
+        "instagram": "How does the kitchen speaker know what you said?\nIt listened to lots and lots of people talk. Now it hears your sounds and guesses the words.\nAsk at dinner: what word would trip it up?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #PictureBooks #KidLit",
+        "tiktok": "The speaker learned words from lots of voices, and now it guesses. #PipAndRemi #AIForKids #KidLit"
+      }
+    },
+    {
+      "id": "03-tablet-cat",
+      "hook": "How does the tablet know that's a cat?",
+      "shots": [
+        {
+          "scene": "Remi lies on his bed holding a tablet whose screen shows a simple picture of a ginger cat (no text); a real ginger cat curls at the foot of the bed; Pip leans in to look.",
+          "motion": "the real cat flicks its tail; Remi looks from the tablet to the cat; slow push-in",
+          "line": "It looked at lots and lots of cat pictures."
+        },
+        {
+          "scene": "A dreamy wall of many small framed cat pictures floats around Pip and Remi: big cats, small cats, fluffy cats, stripy cats, all different; Pip points at the pointy ears and whiskers.",
+          "motion": "the floating cat pictures drift slowly past; Pip points; gentle camera drift",
+          "line": "Pointy ears. Whiskers. A tail."
+        },
+        {
+          "scene": "Remi holds up the tablet toward the real ginger cat, which sits proudly; Pip claps his mitten hands; cozy bedroom light.",
+          "motion": "the cat blinks and sits up; Pip claps; Remi grins; slow push-in",
+          "line": "Now it can spot a cat it's never seen."
+        }
+      ],
+      "big_idea": "AI learns from lots of examples.",
+      "captions": {
+        "instagram": "How does the tablet know that's a cat?\nIt has looked at lots and lots of cat pictures. Pointy ears, whiskers, a tail: it learned the pattern.\nAsk at dinner: how would you teach it 'dog'?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "AI learns from lots of examples. Even cats. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    },
+    {
+      "id": "04-router",
+      "hook": "Where does a message go when you press send?",
+      "shots": [
+        {
+          "scene": "Remi sits at a cozy study desk pressing a button on a tablet, sending a little glowing paper-envelope shape that flies out of the screen; Pip watches.",
+          "motion": "a small glowing envelope shape lifts out of the tablet and floats away; slow push-in",
+          "line": "First it flies to the router."
+        },
+        {
+          "scene": "A small white Wi-Fi router with two little antennas and two glowing green lights sits on a bookshelf, sorting several floating glowing envelope shapes like a tiny mail sorter, sending them in different directions; Pip and Remi watch amazed.",
+          "motion": "the glowing envelopes swirl around the router and zip off in different directions; gentle drift",
+          "line": "The router is the house's mail sorter."
+        },
+        {
+          "scene": "A glowing envelope shape arrives back through a window to Remi and Pip, who catch it happily together; warm evening light in the study.",
+          "motion": "the envelope floats in through the window into Remi's hands; both smile; slow push-in",
+          "line": "Out to the world, and back again."
+        }
+      ],
+      "big_idea": "The router sends your messages out and back.",
+      "captions": {
+        "instagram": "Where does a message go when you press send?\nFirst to the router, the house's mail sorter. It sends messages out to the whole wide world, and brings the answers back.\nAsk at dinner: who would you send a message to?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #PictureBooks #KidLit",
+        "tiktok": "The router is the house's mail sorter. #PipAndRemi #STEMForKids #KidLit"
+      }
+    },
+    {
+      "id": "05-map-app",
+      "hook": "How does the map know the fastest way to Grandma's?",
+      "shots": [
+        {
+          "scene": "In the back seat of a family car, Remi in a booster seat holds a tablet showing a simple colorful map picture with a winding road and a little house (no text); Pip sits beside him buckled in, curious.",
+          "motion": "the car gently rocks; trees pass outside the window; Remi and Pip look at the map; slow push-in",
+          "line": "It looks at lots of cars on the roads right now."
+        },
+        {
+          "scene": "Dreamy bird's-eye view of a toy-like town: little cars crawl on one road like a traffic jam while another road is clear; a glowing golden path lights up along the clear road toward a cozy grandma's house; Pip and Remi peek from the corner.",
+          "motion": "the golden path lights up along the clear road; tiny cars move slowly on the busy road; gentle drift",
+          "line": "Then it guesses the quickest way."
+        },
+        {
+          "scene": "Grandma opens her front door with open arms as Remi runs toward her and Pip waves; warm garden, late afternoon light.",
+          "motion": "Remi runs into Grandma's hug; Pip waves; slow push-in",
+          "line": "We still watch the road too."
+        }
+      ],
+      "big_idea": "It guesses the best way. People still watch the road.",
+      "captions": {
+        "instagram": "How does the map know the fastest way to Grandma's?\nIt looks at lots of cars on the roads right now, then guesses the quickest way. If there's a jam, it finds a new one.\nAsk at dinner: what would you do if the map was wrong?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #PictureBooks #HomeschoolIdeas",
+        "tiktok": "The map guesses the quickest way to Grandma's. #PipAndRemi #AIForKids #PictureBooks"
+      }
+    },
+    {
+      "id": "06-music-app",
+      "hook": "How does the music app know what songs I like?",
+      "shots": [
+        {
+          "scene": "Remi dances in the living room with headphones on, holding a tablet; Pip dances beside him; colorful soft music-note shapes float around them.",
+          "motion": "Remi and Pip dance; music notes bounce; slow push-in",
+          "line": "It notices the songs you play again and again."
+        },
+        {
+          "scene": "Dreamy view: the songs Remi likes float as glowing colorful bubbles (no writing) into a friendly glowing tablet, which glows and sends out new matching bubbles; Pip points at a new bubble.",
+          "motion": "bubbles float into the tablet and new ones float out; gentle drift",
+          "line": "Then it guesses what else you might like."
+        },
+        {
+          "scene": "Remi and Pip hold a single shared pair of headphones between them and nod along happily on the sofa.",
+          "motion": "they nod to the beat and smile; slow push-in",
+          "line": "You can always pick something new."
+        }
+      ],
+      "big_idea": "It learns from what you choose.",
+      "captions": {
+        "instagram": "How does the music app know what songs you like?\nIt notices the songs you play again and again. Then it guesses what else you might like. Guesses, not mind-reading.\nAsk at dinner: what song would surprise it?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #KidLit #ParentingTips",
+        "tiktok": "It learns from what you choose. #PipAndRemi #AIForKids #KidLit"
+      }
+    },
+    {
+      "id": "07-next-word",
+      "hook": "How does the phone guess your next word?",
+      "shots": [
+        {
+          "scene": "Remi sits at the kitchen table helping Grandma type on a phone (screen shows only soft colored shapes, no text), with a birthday cake with candles nearby; Pip peers over his shoulder.",
+          "motion": "Grandma taps the phone; Remi points; candles flicker; slow push-in",
+          "line": "It has seen lots and lots of sentences."
+        },
+        {
+          "scene": "Dreamy view: three glowing soft bubbles (no writing) pop up above the phone like word choices, one glowing brighter than the others; Pip reaches toward the brightest one; Remi watches.",
+          "motion": "the bubbles pop up one after another, the brightest one glows; gentle drift",
+          "line": "So after 'Happy', it guesses 'birthday'."
+        },
+        {
+          "scene": "Grandma, Remi and Pip smile around the birthday cake as the candles glow; cozy kitchen.",
+          "motion": "candles flicker; everyone smiles; slow push-in",
+          "line": "You pick the word. You're the boss."
+        }
+      ],
+      "big_idea": "It guesses the next word. You choose.",
+      "captions": {
+        "instagram": "How does the phone guess your next word?\nIt has seen lots and lots of sentences. So after \"Happy\", it guesses \"birthday\". You still pick the word.\nAsk at dinner: what word would it never guess?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "After \"Happy\", it guesses \"birthday\". You still choose. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    },
+    {
+      "id": "08-weather",
+      "hook": "How does the weather app know it might rain?",
+      "shots": [
+        {
+          "scene": "Remi and Pip stand at a big window looking at grey clouds gathering over the garden; Remi holds a tablet showing a simple cloud-and-raindrop picture (no text).",
+          "motion": "clouds drift across the sky; Remi looks up; slow push-in",
+          "line": "Computers study what clouds and wind did before."
+        },
+        {
+          "scene": "Dreamy view: many small floating weather pictures (sunny, cloudy, rainy, windy, no writing) drift around Pip, who sorts them with his mitten hands; Remi watches.",
+          "motion": "the weather pictures drift and Pip gently sorts them; gentle drift",
+          "line": "Then they make a good guess about tomorrow."
+        },
+        {
+          "scene": "Remi in yellow rain boots and Pip holding a small umbrella splash happily in a puddle in the garden as light rain falls.",
+          "motion": "raindrops fall; Remi splashes; Pip twirls the umbrella; slow push-in",
+          "line": "A guess, so pack the umbrella just in case."
+        }
+      ],
+      "big_idea": "A forecast is a very good guess.",
+      "captions": {
+        "instagram": "How does the weather app know it might rain?\nComputers study what clouds and wind did lots of times before, then make a good guess about tomorrow. A guess, so the umbrella comes too.\nAsk at dinner: what would you pack for a 'maybe rain' day?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #KidLit #HomeschoolIdeas",
+        "tiktok": "A forecast is a very good guess. Bring the umbrella. #PipAndRemi #STEMForKids #KidLit"
+      }
+    },
+    {
+      "id": "09-translator",
+      "hook": "How can a phone help two friends talk?",
+      "shots": [
+        {
+          "scene": "In a sunny park, Remi meets a new friend, a smiling girl about six with long dark braids and a red jacket, holding a kite; they look at each other unsure; Pip stands between them holding a phone.",
+          "motion": "the kite flutters; the children smile shyly; slow push-in",
+          "line": "It learned lots of words in two languages."
+        },
+        {
+          "scene": "Dreamy view: two streams of colorful empty speech-bubble shapes float into Pip's phone and come out changed in color on the other side; the two children watch, amazed.",
+          "motion": "the bubbles flow into the phone and out the other side in new colors; gentle drift",
+          "line": "It listens, then says it the other way."
+        },
+        {
+          "scene": "Remi and the girl fly the kite together, laughing, while Pip cheers; bright blue sky.",
+          "motion": "the kite soars; the children run and laugh; slow push-in",
+          "line": "Now two friends can play."
+        }
+      ],
+      "big_idea": "It helps people understand each other.",
+      "captions": {
+        "instagram": "How can a phone help two friends talk?\nA translator app learned lots of words in two languages. It listens, then says it the other way. The kite part they figured out themselves.\nAsk at dinner: what's a word you'd love to know in another language?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #KidLit #PictureBooks",
+        "tiktok": "A translator helps two new friends play. #PipAndRemi #AIForKids #KidLit"
+      }
+    },
+    {
+      "id": "10-puppy-or-muffin",
+      "hook": "Puppy or muffin?",
+      "shots": [
+        {
+          "scene": "On the kitchen table, a plate of round blueberry muffins sits next to a small curled-up tan puppy with dark eyes and nose that looks a lot like a muffin; Remi and Pip lean in, puzzled.",
+          "motion": "the puppy lifts its head and blinks; Remi gasps; slow push-in",
+          "line": "Computers can mix these up."
+        },
+        {
+          "scene": "Pip holds up two picture cards (no writing): one a muffin, one a puppy, looking from one to the other with a puzzled tilt of his head; Remi giggles.",
+          "motion": "Pip tilts his head left and right comparing the cards; Remi giggles; gentle drift",
+          "line": "That's why AI needs lots of good examples."
+        },
+        {
+          "scene": "Remi cuddles the little puppy while Pip holds the plate of muffins; both laugh.",
+          "motion": "the puppy licks Remi's cheek; Pip laughs; slow push-in",
+          "line": "And why people check."
+        }
+      ],
+      "big_idea": "AI can mix things up. People check.",
+      "captions": {
+        "instagram": "Puppy or muffin?\nComputers can mix these up, which is why AI needs lots of good examples, and why people check.\nAsk at dinner: what two things could fool a computer?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #KidLit",
+        "tiktok": "Puppy or muffin? Even AI needs a second look. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    },
+    {
+      "id": "11-learning-from-examples",
+      "hook": "How does an AI learn?",
+      "shots": [
+        {
+          "scene": "Remi sits on the living-room rug showing Pip a big stack of picture cards of dogs (no writing): a big fluffy dog, a tiny dog, a spotty dog; Pip looks carefully at each.",
+          "motion": "Remi flips through the dog cards one by one; Pip watches closely; slow push-in",
+          "line": "Remi shows Pip lots of dogs."
+        },
+        {
+          "scene": "Dreamy view: many dog pictures swirl gently around Pip's head and glow as they flow into his antenna; Pip's eyes are wide and sparkly.",
+          "motion": "the dog pictures swirl and flow into Pip's antenna, which glows; gentle drift",
+          "line": "Big dogs. Small dogs. Fluffy dogs."
+        },
+        {
+          "scene": "A friendly dog Pip has never seen trots into the garden; Pip points at it excitedly and Remi claps.",
+          "motion": "the dog trots in wagging its tail; Pip points; Remi claps; slow push-in",
+          "line": "Now Pip can spot a dog he's never seen."
+        }
+      ],
+      "big_idea": "AI learns from lots of examples.",
+      "captions": {
+        "instagram": "How does an AI learn?\nWith lots of examples. Remi shows Pip big dogs, small dogs, fluffy dogs. Now Pip can spot a dog he's never seen.\nAsk at dinner: how would you teach Pip what a cat is?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "AI learns from lots of examples. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    },
+    {
+      "id": "12-guess-and-check",
+      "hook": "Is Pip always right?",
+      "shots": [
+        {
+          "scene": "Pip sits on a stool by Grandma's sunny kitchen window with his eyes closed, listening to a bird singing outside on a feeder; Remi sits beside him with a notebook.",
+          "motion": "the bird sings on the feeder; Pip sways gently with closed eyes; slow push-in",
+          "line": "Pip makes really good guesses."
+        },
+        {
+          "scene": "Pip points out the window with total confidence, chest puffed, while a grey mockingbird with white wing spots sits on the feeder outside; Remi looks closer.",
+          "motion": "Pip points proudly; the grey bird tilts its head; gentle drift",
+          "line": "But good guesses can still be wrong."
+        },
+        {
+          "scene": "Remi looks through old green binoculars at the grey bird while Pip laughs at himself, mitten on his head; warm kitchen.",
+          "motion": "Remi lifts the binoculars; Pip laughs and wobbles; slow push-in",
+          "line": "So Remi looks."
+        }
+      ],
+      "big_idea": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "Is Pip always right?\nPip makes really good guesses. But good guesses can still be wrong, so Remi looks. From our first book, Remi and the AI Bot.\nAsk at dinner: when did you guess wrong and check?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Pip guesses. Remi looks. #PipAndRemi #PictureBooks #KidLit"
+      }
+    },
+    {
+      "id": "13-meet-pip",
+      "hook": "This is Pip.",
+      "shots": [
+        {
+          "scene": "Pip stands on the living-room rug waving hello right at the viewer, big and close, warm light behind him.",
+          "motion": "Pip waves; his antenna glows; slow push-in",
+          "line": "Pip is a little AI robot."
+        },
+        {
+          "scene": "Pip scratches his chrome head with one mitten, looking puzzled at a big question-mark-shaped cloud of soft bubbles (no writing) floating above him.",
+          "motion": "Pip scratches his head; the bubbles float; gentle drift",
+          "line": "He doesn't know everything."
+        },
+        {
+          "scene": "Pip lifts one mitten in the air happily beside Remi, both ready for an adventure in the garden.",
+          "motion": "Pip raises his mitten; Remi grins; slow push-in",
+          "line": "When he isn't sure, he says: let's find out."
+        }
+      ],
+      "big_idea": "Let's find out.",
+      "captions": {
+        "instagram": "This is Pip.\nPip is a little AI robot. He doesn't know everything. When he isn't sure, he says, \"Let's find out.\"\nA good thing to hear from a robot.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Meet Pip, a robot who doesn't know everything. #PipAndRemi #PictureBooks #KidLit"
+      }
+    },
+    {
+      "id": "14-meet-remi",
+      "hook": "This is Remi.",
+      "shots": [
+        {
+          "scene": "Remi stands in the garden holding a magnifying glass up to one eye, looking right at the viewer with a big curious grin.",
+          "motion": "Remi peers through the magnifying glass and grins; slow push-in",
+          "line": "Remi asks a lot of questions."
+        },
+        {
+          "scene": "Remi lies on his tummy in the grass studying a ladybug on a leaf, chin in his hands; Pip lies beside him copying his pose.",
+          "motion": "the ladybug crawls; Remi and Pip lean closer; gentle drift",
+          "line": "Why? How? What's inside?",
+          "max_s": 3.5
+        },
+        {
+          "scene": "Remi and Pip walk side by side down the garden path into warm sunset light, Remi pointing ahead.",
+          "motion": "they walk forward together; Remi points; slow push-in",
+          "line": "With Pip, he finds out."
+        }
+      ],
+      "big_idea": "Ask a question. Find out.",
+      "captions": {
+        "instagram": "This is Remi.\nRemi asks a lot of questions. Why? How? What's inside? With Pip, he finds out.\nAsk at dinner: what's the best question you asked today?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #Kindergarten",
+        "tiktok": "Meet Remi: a lot of questions, one robot friend. #PipAndRemi #PictureBooks #KidLit"
+      }
+    },
+    {
+      "id": "15-thermostat",
+      "hook": "How does the house know when to get warm?",
+      "shots": [
+        {
+          "scene": "Early morning: Remi in pajamas yawns and stretches in bed as soft sunrise light comes in; Pip stands by a small round wall thermostat with a warm glowing ring (no numbers).",
+          "motion": "Remi yawns and stretches; the thermostat ring glows softly; slow push-in",
+          "line": "The thermostat notices when you wake up."
+        },
+        {
+          "scene": "Dreamy view: several little sunrise pictures float in a row past the glowing thermostat (no writing), like days of the week; Pip points at them.",
+          "motion": "the sunrise pictures drift by one after another; gentle drift",
+          "line": "Day after day, it learns your family's routine."
+        },
+        {
+          "scene": "Remi in pajamas sits cozily with a warm drink at the kitchen table, Pip beside him, warm golden morning light.",
+          "motion": "steam rises from the cup; Remi smiles; slow push-in",
+          "line": "So the house is warm before you're up."
+        }
+      ],
+      "big_idea": "It learns your family's routine.",
+      "captions": {
+        "instagram": "How does the house know when to get warm?\nSome thermostats notice when your family wakes up, day after day. Then they warm the house before you're out of bed.\nAsk at dinner: what does our house do every morning?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #AIForKids #KidLit",
+        "tiktok": "Some thermostats learn your family's routine. #PipAndRemi #STEMForKids #AIForKids"
+      }
+    },
+    {
+      "id": "16-video-suggestions",
+      "hook": "Why does the app show more dinosaur videos?",
+      "shots": [
+        {
+          "scene": "Remi sits on the sofa wearing a green toy dinosaur hood, watching a tablet showing a friendly cartoon dinosaur (no text); Pip sits next to him.",
+          "motion": "Remi roars playfully; Pip jumps a little; slow push-in",
+          "line": "It noticed you watched dinosaurs."
+        },
+        {
+          "scene": "Dreamy view: many little dinosaur pictures float out of the tablet toward Remi like a parade (no writing); Pip watches with wide eyes.",
+          "motion": "the dinosaur pictures parade out of the tablet; gentle drift",
+          "line": "So it guesses you want more."
+        },
+        {
+          "scene": "Remi puts the tablet down and builds a block tower with Pip on the rug, both laughing.",
+          "motion": "the block tower wobbles; they laugh; slow push-in",
+          "line": "You can always choose something new."
+        }
+      ],
+      "big_idea": "It learns from what you watch.",
+      "captions": {
+        "instagram": "Why does the app show more dinosaur videos?\nIt noticed you watched dinosaurs, so it guesses you want more. You can always choose something new, like blocks.\nAsk at dinner: what would you teach the app you like?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #ParentingTips #KidLit",
+        "tiktok": "The app guesses from what you watch. You still choose. #PipAndRemi #AIForKids #ParentingTips"
+      }
+    },
+    {
+      "id": "17-misheard",
+      "hook": "What happens when the speaker hears wrong?",
+      "shots": [
+        {
+          "scene": "Remi stands in the kitchen holding a yellow rubber duck, asking the round smart speaker on the counter for a song; Pip waits hopefully.",
+          "motion": "Remi holds up the duck and speaks; the speaker's light ring pulses; slow push-in",
+          "line": "Remi asked for the duck song."
+        },
+        {
+          "scene": "A toy fire truck zooms across the kitchen floor while Remi and Pip look at each other surprised, the rubber duck in Remi's hand; music notes float from the speaker.",
+          "motion": "the toy truck zooms by; Remi and Pip exchange a surprised look; gentle drift",
+          "line": "It played the truck song."
+        },
+        {
+          "scene": "Remi and Pip giggle together while Remi asks again, slowly and clearly, holding the duck up to the speaker.",
+          "motion": "they giggle; Remi speaks slowly; the light ring glows; slow push-in",
+          "line": "AI can mishear. So we try again."
+        }
+      ],
+      "big_idea": "AI can make mistakes. We check.",
+      "captions": {
+        "instagram": "What happens when the speaker hears wrong?\nRemi asked for the duck song. It played the truck song. AI can mishear, so Remi tried again, slowly.\nAsk at dinner: what's the funniest thing a speaker got wrong in our house?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #KidLit #ParentingTips",
+        "tiktok": "Duck song? Truck song. AI can mishear. #PipAndRemi #AIForKids #KidLit"
+      }
+    },
+    {
+      "id": "18-stop-sign",
+      "hook": "How can a car spot a stop sign?",
+      "shots": [
+        {
+          "scene": "Remi and Pip sit on the floor playing with a toy town mat and a small friendly toy car with little sensor bumps on top, rolling it toward a red eight-sided toy stop sign (plain red, no letters).",
+          "motion": "the toy car rolls toward the red sign; slow push-in",
+          "line": "Some cars have seen lots of stop signs."
+        },
+        {
+          "scene": "Dreamy view: many red eight-sided sign shapes (plain, no letters) float around the toy car, glowing; Pip traces the eight sides in the air with his mitten.",
+          "motion": "the red sign shapes float and glow; Pip traces the shape; gentle drift",
+          "line": "Red. Eight sides. Always at the corner."
+        },
+        {
+          "scene": "The toy car stops right at the red sign; Remi holds Pip's mitten as they look both ways together across the toy street.",
+          "motion": "the toy car stops; Remi and Pip look left and right; slow push-in",
+          "line": "And people still look both ways.",
+          "max_s": 3.0
+        }
+      ],
+      "big_idea": "Machines learn signs. People stay careful.",
+      "captions": {
+        "instagram": "How can a car spot a stop sign?\nSome cars have seen lots and lots of stop signs: red, eight sides, at the corner. And people still look both ways.\nAsk at dinner: what other signs could a car learn?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #AIForKids #Kindergarten",
+        "tiktok": "Cars can learn stop signs. We still look both ways. #PipAndRemi #STEMForKids #AIForKids"
+      }
+    },
+    {
+      "id": "19-people-in-charge",
+      "hook": "Who teaches the AI?",
+      "shots": [
+        {
+          "scene": "A cozy, sunny workshop full of gentle gadgets: a kind grown-up inventor (a woman with short grey-streaked hair, round glasses and blue overalls) adjusts a tiny toy robot on her workbench with a small screwdriver while Remi and Pip watch, fascinated.",
+          "motion": "the inventor turns the tiny screwdriver; the toy robot's light blinks on; Remi and Pip lean in; slow push-in",
+          "line": "People build it."
+        },
+        {
+          "scene": "In the same workshop, Remi and the inventor sort a big basket of picture cards (apples, balls, cats; no writing) into neat piles on the table, while Pip watches and his antenna glows softly as he learns.",
+          "motion": "Remi places a card on a pile; Pip's antenna glows; gentle drift",
+          "line": "People choose what it learns from."
+        },
+        {
+          "scene": "Remi stands proudly with his hands on his hips next to Pip in the workshop doorway, both beaming; the inventor smiles behind them giving a thumbs up; warm golden light.",
+          "motion": "Remi puffs up proudly; Pip copies him; the inventor gives a thumbs up; slow push-in",
+          "line": "And people decide how to use it."
+        }
+      ],
+      "big_idea": "People make AI. People are in charge.",
+      "captions": {
+        "instagram": "Who teaches the AI?\nPeople do. People build it, people choose what it learns from, and people decide how to use it.\nAsk at dinner: if you built a robot, what would you teach it first?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "People make AI. People are in charge. #PipAndRemi #AIForKids #STEMForKids"
+      }
+    }
+  ]
+}

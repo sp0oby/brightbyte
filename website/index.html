@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brightbyte Books · Picture books about the AI in your house</title>
-  <meta name="description" content="Pip and Remi picture books, for ages 3 to 7, about the AI and clever machines already in your house. Every book teaches one real idea, small enough for a five-year-old to say back to you.">
+  <title>Brightbyte Books · Picture books about AI for kids 3 to 7</title>
+  <meta name="description" content="Brightbyte Books makes the Pip and Remi picture books: stories for ages 3 to 7 about the AI and clever machines in every home. One big idea per book, plus free printables and a monthly club for parents and teachers.">
   <link rel="canonical" href="https://brightbytestudio.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Brightbyte Books · Pip and Remi">
-  <meta property="og:description" content="Picture books about the AI in your house, for ages 3 to 7.">
+  <meta property="og:title" content="Brightbyte Books · Picture books about AI for kids">
+  <meta property="og:description" content="The Pip and Remi picture books, free printables and a monthly club for parents and teachers. Ages 3 to 7.">
   <meta property="og:url" content="https://brightbytestudio.com/">
   <meta property="og:image" content="https://brightbytestudio.com/assets/img/share-card.jpg">
   <meta property="og:image:width" content="1200">
@@ -17,56 +17,110 @@
   <meta property="og:site_name" content="Brightbyte Books">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Brightbyte Books · Pip and Remi">
-  <meta name="twitter:description" content="Picture books about the AI in your house, for ages 3 to 7.">
+  <meta name="twitter:title" content="Brightbyte Books · Picture books about AI for kids">
+  <meta name="twitter:description" content="The Pip and Remi picture books, free printables and a monthly club for parents and teachers. Ages 3 to 7.">
   <meta name="twitter:image" content="https://brightbytestudio.com/assets/img/share-card.jpg">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://brightbytestudio.com/#publisher",
-        "name": "Brightbyte Books",
-        "alternateName": "Brightbyte Studio",
-        "url": "https://brightbytestudio.com/",
-        "logo": "https://brightbytestudio.com/assets/email/logo.png",
-        "description": "Publisher of the Pip and Remi picture books: stories for ages 3 to 7 about the AI and clever machines in your house."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://brightbytestudio.com/#studio",
+      "name": "Brightbyte Books",
+      "alternateName": "Brightbyte Studio",
+      "url": "https://brightbytestudio.com/",
+      "logo": "https://brightbytestudio.com/assets/email/logo.png",
+      "slogan": "Picture books about the AI in your house.",
+      "description": "A children's picture-book studio. Brightbyte Books makes the Pip and Remi series for ages 3 to 7, about the AI and clever machines kids see at home, plus free printables and Pip's Mail Club for parents and teachers.",
+      "knowsAbout": [
+        "AI for kids",
+        "Children's picture books",
+        "Technology education for young children",
+        "Early STEM"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brightbytestudio.com/#website",
+      "url": "https://brightbytestudio.com/",
+      "name": "Brightbyte Books",
+      "publisher": {
+        "@id": "https://brightbytestudio.com/#studio"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://brightbytestudio.com/#website",
-        "url": "https://brightbytestudio.com/",
-        "name": "Brightbyte Books",
-        "publisher": { "@id": "https://brightbytestudio.com/#publisher" },
-        "inLanguage": "en-US"
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://brightbytestudio.com/#home",
+      "url": "https://brightbytestudio.com/",
+      "name": "Brightbyte Books · Picture books about AI for kids 3 to 7",
+      "description": "Brightbyte Books makes the Pip and Remi picture books: stories for ages 3 to 7 about the AI and clever machines in every home. One big idea per book, plus free printables and a monthly club for parents and teachers.",
+      "isPartOf": {
+        "@id": "https://brightbytestudio.com/#website"
       },
-      {
-        "@type": "BookSeries",
-        "@id": "https://brightbytestudio.com/#series",
-        "name": "A Pip and Remi Story",
-        "description": "Picture books in which a curious boy, Remi, and a little AI robot, Pip, find the clever machines in a family's house. Every book teaches one big idea a five-year-old can say back.",
-        "publisher": { "@id": "https://brightbytestudio.com/#publisher" }
+      "about": {
+        "@id": "https://brightbytestudio.com/#series"
       },
-      {
-        "@type": "Book",
-        "@id": "https://brightbytestudio.com/#remi-and-the-ai-bot",
-        "name": "Remi and the AI Bot",
-        "description": "Pip can name any bird by its song, with his eyes shut. Then a gray bird whistles, and Pip is very, very sure, and very, very wrong. A picture book about how AI guesses, and why people check.",
-        "image": "https://brightbytestudio.com/assets/img/remi-and-the-ai-bot/cover.webp",
-        "isPartOf": { "@id": "https://brightbytestudio.com/#series" },
-        "position": 1,
-        "publisher": { "@id": "https://brightbytestudio.com/#publisher" },
-        "author": { "@id": "https://brightbytestudio.com/#publisher" },
-        "bookFormat": "https://schema.org/Paperback",
-        "numberOfPages": 30,
-        "inLanguage": "en-US",
-        "genre": ["Children's picture book", "Science and technology for kids"],
-        "about": ["Artificial intelligence", "Birds", "Checking your guesses"],
-        "audience": { "@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 7 }
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedMinAge": 3,
+        "suggestedMaxAge": 7
+      },
+      "mainEntity": {
+        "@id": "https://brightbytestudio.com/#books"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BookSeries",
+      "@id": "https://brightbytestudio.com/#series",
+      "name": "A Pip and Remi Story",
+      "description": "Picture books in which a curious boy, Remi, and a little AI robot, Pip, find the clever machines in a family's house: the speaker, the robot vacuum, the router, the tablet. Every book teaches one big idea a five-year-old can say back.",
+      "publisher": {
+        "@id": "https://brightbytestudio.com/#studio"
+      },
+      "inLanguage": "en-US",
+      "genre": "Children's picture books",
+      "about": [
+        "Artificial intelligence",
+        "Technology at home"
+      ],
+      "hasPart": [
+        {
+          "@id": "https://brightbytestudio.com/#book-remi-and-the-ai-bot"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://brightbytestudio.com/#books",
+      "name": "Brightbyte books on the shelf",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Book",
+            "@id": "https://brightbytestudio.com/#book-remi-and-the-ai-bot",
+            "name": "Remi and the AI Bot",
+            "image": "https://brightbytestudio.com/assets/img/remi-and-the-ai-bot/cover.webp",
+            "isPartOf": {
+              "@id": "https://brightbytestudio.com/#series"
+            },
+            "publisher": {
+              "@id": "https://brightbytestudio.com/#studio"
+            },
+            "bookFormat": "https://schema.org/Paperback",
+            "numberOfPages": 30,
+            "inLanguage": "en-US",
+            "about": "How AI makes guesses, and why people check"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <meta name="theme-color" content="#FFF6E6">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -92,9 +146,11 @@
     <!-- COVER -->
     <section class="cover" id="top">
       <div class="cover__words">
-        <p class="kicker">Picture books for ages 3 to 7</p>
-        <h1 class="cover__title">Picture books about the AI in your house.</h1>
-        <p class="cover__lede">Every story teaches one real idea, small enough for a five-year-old to say back to you at dinner. Meet a boy who asks a lot of questions, and a little robot who doesn't know everything.</p>
+        <p class="sticker">Picture books · ages 3 to 7</p>
+        <h1 class="cover__title">Picture books about the
+          <span class="ink ink--circle">AI<svg viewBox="0 0 120 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 6 C 34 2, 6 14, 7 35 C 8 58, 44 66, 76 62 C 106 58, 118 42, 112 24 C 106 9, 82 4, 52 8"/></svg></span>
+          in <span class="ink ink--wave">your house.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 28 3, 50 3, 75 11 S 125 19, 150 11 S 200 3, 225 11 S 272 18, 297 9"/></svg></span></h1>
+        <p class="cover__lede">One big idea per book. Small enough to say back at dinner.</p>
         <div class="cover__actions">
           <a class="btn btn--ink" href="#story">Read the story</a>
           <a class="btn btn--line" href="/free/">Free printables</a>
@@ -107,6 +163,9 @@
           <span class="lid" style="left:38.3%;top:31.4%;width:6.4%;height:9.2%;--lid:#fcdd9b"></span>
           <span class="glow" style="left:25.8%;top:12.5%"></span>
         </div>
+        <p class="note note--pip"><b>Pip</b> an AI robot who doesn't know everything
+          <svg viewBox="0 0 80 70" aria-hidden="true"><path pathLength="1" d="M8 6 C 22 34, 42 50, 70 58"/><path pathLength="1" d="M58 50 L 71 58 L 58 66"/></svg></p>
+        <p class="note note--remi"><svg viewBox="0 0 80 70" aria-hidden="true"><path pathLength="1" d="M70 62 C 58 38, 40 22, 12 12"/><path pathLength="1" d="M24 4 L 11 12 L 22 22"/></svg><b>Remi</b> asks a lot of questions</p>
       </figure>
       <a class="turn" href="#story" aria-label="Turn the page"><span>Turn the page</span></a>
     </section>

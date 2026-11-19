@@ -68,7 +68,10 @@ turn motion off, and works on phones.
   filled in, the book button says "Coming soon to Amazon". Until Resend's keys are in Vercel, the
   sign-up box says "opens very soon" and saves nothing.
 - **Add a new book or new art:** add it to `tools/build_website_assets.py` and run it; add the book to
-  the shelf in `website/index.html`.
+  the shelf in `website/index.html`, and add it as one more item in the page's book list for Google
+  (the `ItemList` in the `ld+json` block, plus `hasPart` of the series).
+- **SEO is for the whole studio**, not one book: titles and descriptions sell Brightbyte and the Pip
+  and Remi series; each book is one item in the collection.
 - Book back pages now end with "Free coloring pages and activities: brightbytestudio.com/free"
   (from `brand/site.json`).
 

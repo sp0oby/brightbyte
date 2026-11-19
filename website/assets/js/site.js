@@ -84,10 +84,16 @@
   });
 
   /* ---------- the cover ---------- */
+  gsap.set(".cover .ink path, .cover .note path", { strokeDashoffset: 1 });
   gsap.timeline({ defaults: { ease: "power3.out" } })
     .from(".cover__words > *", { y: 28, opacity: 0, duration: 0.8, stagger: 0.09 })
+    .from(".sticker", { rotation: -14, scale: 0.6, duration: 0.7, ease: "back.out(2.4)" }, 0.05)
     .from(".cover__art .char", { y: 60, scale: 0.92, opacity: 0, duration: 1, ease: "back.out(1.6)" }, 0.15)
-    .from(".turn", { opacity: 0, duration: 0.6 }, 0.9);
+    .to(".ink--circle path", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" }, 0.75)
+    .to(".ink--wave path", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.15)
+    .from(".note", { opacity: 0, y: 10, duration: 0.5, stagger: 0.35 }, 1.4)
+    .to(".note path", { strokeDashoffset: 0, duration: 0.45, stagger: 0.15, ease: "power1.inOut" }, 1.55)
+    .from(".turn", { opacity: 0, duration: 0.6 }, 1.2);
   gsap.to(".turn", { rotation: -2, transformOrigin: "100% 100%", duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
 
   /* ---------- helpers for the pinned pages ---------- */

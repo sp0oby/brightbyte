@@ -311,7 +311,7 @@
           <input id="clubTopic" type="text" placeholder="Topic (optional), e.g. a voice helper" aria-label="Topic">
           <button class="btn go" id="clubBtn" type="button">✉ Make this month's goodies</button>
         </div>
-        <div class="muted" style="font-size:.8rem;margin-top:8px">A letter from Pip, a coloring page, an activity sheet, and the email draft for Kit. For grown-ups to print. ~1–2 credits + up to $4 AI.</div>
+        <div class="muted" style="font-size:.8rem;margin-top:8px">A letter from Pip, a coloring page, an activity sheet, and the email, ready to become a Resend draft. For grown-ups to print. ~1–2 credits + up to $4 AI.</div>
         <div class="months" id="clubList"></div>
       </div>
     </section>
@@ -710,11 +710,36 @@
     const body = m.email.split("\n").slice(3).join("\n").trim();
     const box = document.createElement("div"); box.className = "email-box";
     box.innerHTML = `
-      <div class="muted" style="font-size:.85rem">Paste into a Kit broadcast (Send → Broadcasts → New). Review it, then you press send. The pack link works once the website is pushed to Vercel.</div>
+      <div class="muted" style="font-size:.85rem">The team never sends. Make the letter as a <b>draft in Resend</b>, open it there, send yourself a test, then press Send. Save a version and push first, so the pack link works.</div>
+      <div class="row2" style="margin:10px 0 4px;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" data-r="preview">👀 Preview the email</button>
+        ${m.resend_id
+          ? `<a class="btn gold" href="https://resend.com/broadcasts/${esc(m.resend_id)}" target="_blank" rel="noopener">Open the draft in Resend</a>`
+          : `<button class="btn gold" type="button" data-r="draft">Make the draft in Resend</button>`}
+      </div>
+      <pre class="rout" hidden style="white-space:pre-wrap"></pre>
       <div class="label">Subject</div><div class="row2"><pre style="flex:1;margin:0">${esc(subject)}</pre><button class="btn" type="button" data-c="s">Copy</button></div>
       <div class="label">Preview text</div><div class="row2"><pre style="flex:1;margin:0">${esc(preview)}</pre><button class="btn" type="button" data-c="p">Copy</button></div>
       <div class="label">Email</div><pre>${esc(body)}</pre><div style="margin-top:8px"><button class="btn gold" type="button" data-c="b">Copy email</button></div>`;
-    box.onclick = async e => { const b = e.target.closest("button[data-c]"); if (!b) return;
+    box.onclick = async e => {
+      const r = e.target.closest("button[data-r]");
+      if (r) {
+        const out = box.querySelector(".rout"); out.hidden = false;
+        if (r.dataset.r === "draft" && !r.dataset.armed) {
+          r.dataset.armed = "1"; r.textContent = "Click again: make the draft (sends nothing)";
+          setTimeout(() => { delete r.dataset.armed; r.textContent = "Make the draft in Resend"; }, 4000); return;
+        }
+        r.disabled = true; out.textContent = r.dataset.r === "draft" ? "Making the draft in Resend…" : "Building the preview…";
+        try {
+          const res = await api("/api/club-draft", {month: m.id, preview: r.dataset.r === "preview"});
+          out.textContent = res.out;
+          if (r.dataset.r === "preview" && res.ok) window.open(`/file?goodies=${enc(m.id)}&file=email.html&v=${Date.now()}`, "_blank");
+          if (r.dataset.r === "draft" && res.ok) { toast("Draft made in Resend. Nothing was sent."); tick(); }
+        } catch (err) { out.textContent = err.message; }
+        finally { r.disabled = false; }
+        return;
+      }
+      const b = e.target.closest("button[data-c]"); if (!b) return;
       try { await navigator.clipboard.writeText({s:subject, p:preview, b:body}[b.dataset.c]); toast("Copied!"); } catch { toast("Select the text and copy it manually."); } };
     openModal(`Email draft · ${monthName(m.id.slice(0, 7))}`, box, false);
   }

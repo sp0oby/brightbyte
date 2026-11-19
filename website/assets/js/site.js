@@ -25,22 +25,36 @@
     }
   });
 
-  // Sign-up: posts to Kit when the form id is set; until then it says so honestly and sends nothing
+  // Sign-up: our own /api/subscribe (Resend behind it). It emails a "tap to say yes" link.
+  var SAY = {
+    sent: "Check your email: Pip just sent you a note. Tap the button inside to say yes. (Peek in spam if it's shy.)",
+    already: "You're already on Pip's list. The next letter is on its way at the start of the month.",
+    not_open: "Pip's Mail Club opens very soon. Nothing was sent or saved yet, so please come back in a few days.",
+    email: "That email address doesn't look quite right. Could you check it?",
+    grown_up: "Please tick the box to say you're a grown-up. Pip's letters are for parents and teachers.",
+    later: "Pip's mailbag is stuck for a moment. Please try again in a few minutes."
+  };
   $$("[data-signup]").forEach(function (form) {
     var msg = $(".signup__msg", form);
-    if (cfg.kitFormId) {
-      form.action = "https://app.kit.com/forms/" + encodeURIComponent(cfg.kitFormId) + "/subscriptions";
-      form.addEventListener("submit", function () {
-        msg.hidden = false;
-        msg.textContent = "Thank you! Check your inbox: Pip just sent you a little note to confirm.";
-      });
-    } else {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        msg.hidden = false;
-        msg.textContent = "Pip's Mail Club opens very soon. Nothing was sent or saved yet, so please come back in a few days.";
-      });
-    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.classList.contains("is-sending")) return;
+      var data = {
+        email: (form.elements.email || {}).value || "",
+        grown_up: !!(form.elements.grown_up && form.elements.grown_up.checked),
+        website: (form.elements.website || {}).value || ""
+      };
+      form.classList.add("is-sending");
+      msg.hidden = false; msg.textContent = "Sending…";
+      fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return { code: r.status === 503 ? "not_open" : "later" }; }); })
+        .then(function (d) {
+          msg.textContent = SAY[d.code] || SAY.later;
+          if (d.ok) form.reset();
+        })
+        .catch(function () { msg.textContent = SAY.later; })
+        .then(function () { form.classList.remove("is-sending"); });
+    });
   });
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

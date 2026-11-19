@@ -32,33 +32,66 @@ Double-click **`Brightbyte Studio.bat`** → http://127.0.0.1:8787. See `00-STAR
 ---
 
 ## Website on Vercel (you do this part)
-The website is the `website` folder. Vercel hosts it for free.
+The website is the `website` folder. The project lives in the private GitHub repo
+`sp0oby/brightbyte`, and Vercel publishes the site from it for free, by itself, every time a new
+version is pushed.
 
 **First time (about 15 minutes):**
-1. Open a terminal in `C:\Users\brand\OneDrive\Desktop\Brightbyte\website` and run `npx vercel login`.
-   It opens your browser; sign in or create a free Vercel account there.
-2. Run `npx vercel --prod`. Answer: set up and deploy **yes**, your account as the scope, link to an
-   existing project **no**, project name **brightbyte-website**, directory **./** (the defaults are fine).
-   It prints a web address like `brightbyte-website.vercel.app`. Open it and look.
-3. In vercel.com → the project → **Settings → Domains**, add `brightbytestudio.com` and
-   `www.brightbytestudio.com`. Vercel shows the exact DNS records to add; put them in at the company
-   where you bought the domain. It can take from minutes to a few hours to go live.
+1. Go to vercel.com and choose **Sign up → Continue with GitHub** (the free Hobby plan is fine).
+2. **Add New… → Project → Import** the `brightbyte` repo. Vercel asks for permission to see it:
+   allow just that one repo.
+3. Before clicking Deploy, set **Root Directory** to `website` (click Edit next to it).
+   Framework preset: **Other**. Leave the build command empty. Click **Deploy**.
+   You get an address like `brightbyte-xxxx.vercel.app`. Open it and look.
+4. Project → **Settings → Domains**: add `brightbytestudio.com`, and let Vercel add
+   `www.brightbytestudio.com` too. Vercel shows the exact DNS records; enter them at the company
+   where you bought the domain. It goes live in minutes to a few hours.
 
 **Every time something changes** (a new month of goodies, a new book, an Amazon link):
-run `npx vercel --prod` in the `website` folder again.
+save a version and push it (`git push`, or ask Claude to "save a version and push"). Vercel
+republishes by itself in about a minute.
 
-## Pip's Mail Club on Kit (you do this part)
-1. Create a free account at kit.com. Kit asks for a mailing address to print at the bottom of every
-   email (US anti-spam law). A PO box works if you don't want to use your home address.
-2. In Kit, make a **Form** (inline). Turn on the confirmation email (double opt-in). In the form's
-   settings, say it's for grown-ups. Optional: set the confirmation email's download to this month's
-   `goodies_pack.pdf`.
-3. Find the form's number (in its embed code: `app.kit.com/forms/<number>/...`) and paste it into
-   `website/assets/js/config.js` as `kitFormId: "<number>"`. Publish the website again.
-4. Sign up yourself on the live site to test it.
-5. **Each month:** Studio → Pip's Mail Club → **Make this month's goodies** → read the pack →
-   publish the website → in Kit, **Broadcasts → New**, paste the subject, preview text and email from
-   the Studio's **Email draft** → send yourself a test → send.
+## Pip's Mail Club on Resend (you do this part)
+The sign-up box is on our website. Behind it, Resend keeps the list and sends the letters.
+Free for up to 1,000 families on the list (then $40/month up to 5,000). Menu names may differ
+slightly as Resend updates its site. Never paste keys into chat; they go only where these steps say.
+
+**1. Account (5 min).** Sign up free at resend.com.
+
+**2. Your domain (10 min + waiting).** Resend → **Domains → Add domain** → `brightbytestudio.com`.
+   Resend shows a few DNS records (MX, SPF/TXT, DKIM). Add them where you bought the domain, like the
+   Vercel ones, then click **Verify**. This is what keeps Pip's letters out of spam.
+
+**3. The club list.** Resend → **Audience / Contacts → Segments → Create segment**, name it
+   `Pip's Mail Club`. Copy its **ID** (in the segment's page or URL).
+
+**4. A key.** Resend → **API Keys → Create API key**, name `brightbyte`, permission
+   **Full access** (adding contacts needs it). It's shown once: keep the tab open for step 5 and 6.
+
+**5. Tell the website (Vercel).** vercel.com → the project → **Settings → Environment Variables**,
+   add these three (all environments), then **Deployments → ⋯ → Redeploy**:
+   - `RESEND_API_KEY` = the key from step 4
+   - `RESEND_SEGMENT_ID` = the ID from step 3
+   - `CLUB_SECRET` = a long random string that signs the "tap to say yes" links. Make one in
+     PowerShell (it prints only on your screen):
+     `[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')`
+
+**6. Tell the Studio.** Open `.env` in Notepad and add the same two lines as in `.env.example`:
+   `RESEND_API_KEY=...` and `RESEND_SEGMENT_ID=...` (the Studio makes each month's draft with them).
+
+**7. Your details** in `brand/site.json`:
+   - `mailing_address`: required by US law on every letter. A PO box or virtual mailbox is fine.
+   - `club_from`: already `Pip at Brightbyte Books <pip@brightbytestudio.com>`.
+   - `club_reply_to` (optional): where parents' replies go. To have a real `pip@brightbytestudio.com`
+     inbox, set up email forwarding where you bought the domain, to your own email.
+
+**8. Test it.** On the live site, sign up with your own email and tick the grown-up box. Pip's
+   "tap to say yes" email arrives; tap it and you land on the welcome page. In Resend → Contacts you
+   now show as subscribed. (If you never tap it, you stay unsubscribed and never get letters.)
+
+**9. Each month.** Studio → Pip's Mail Club → **Make this month's goodies** → read the pack → save a
+   version and push → **✉ Email draft → Preview the email → Make the draft in Resend → Open the draft
+   in Resend** → send yourself a test → press **Send** (or schedule it). The team never sends.
 
 ---
 

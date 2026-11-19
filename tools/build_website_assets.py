@@ -91,6 +91,15 @@ def main():
     card.paste(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2), logo)
     card.save(IMG / "share-card.jpg", quality=88)
 
+    # email images: PNG, because many email apps can't show WebP
+    mail = WEB / "assets" / "email"
+    mail.mkdir(parents=True, exist_ok=True)
+    for src, name, longest in [("brand/marketing/logo_master.png", "logo.png", 600),
+                               ("brand/web-art/pip_letter.png", "pip-letter.png", 330)]:
+        im = trim(Image.open(ROOT / src).convert("RGBA"))
+        im.thumbnail((longest, longest), Image.LANCZOS)
+        im.save(mail / name, optimize=True)
+
     # favicons from Pip's head (top of the spot art)
     pip = trim(Image.open(ROOT / "brand/art/pip_spot_color.png").convert("RGBA"))
     head = pip.crop((0, 0, pip.width, int(pip.height * 0.52)))

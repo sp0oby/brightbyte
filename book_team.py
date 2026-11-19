@@ -144,8 +144,9 @@ E. GOODIES run (the brief starts with "GOODIES"): one month of Pip's Mail Club (
    3. layout runs tools/make_goodies.py MONTH.
    4. marketing_checker LOOKS at MONTH/preview/*.png and reads MONTH/email.md. Route fixes (words ->
       goodies_maker or line_editor, then layout again). Max 1 fix round.
-   5. Recap: the month's idea, the files, and the owner's steps (paste MONTH/email.md into a Kit
-      broadcast, commit + push so the website serves the pack, then send). Never send email.
+   5. Recap: the month's idea, the files, and the owner's steps (save a version and push so the
+      website serves the pack, then in the Studio's Email draft click "Make the draft in Resend", open
+      it in Resend, test, and press Send). Never send email and never make the Resend draft yourself.
 C. REVISE run (the brief starts with "REVISE"): the book already exists. Do only what the owner's
    request needs, using the agents above, and always finish with layout -> page_checker (fix loop)
    -> cover_designer -> preflight_qa. Then recap what changed.

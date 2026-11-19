@@ -1,0 +1,7 @@
+{
+  "name": "brightbyte-website",
+  "private": true,
+  "type": "module",
+  "description": "brightbytestudio.com: a static site plus two small Vercel functions for Pip's Mail Club (api/). No dependencies, no build step.",
+  "engines": { "node": ">=18" }
+}

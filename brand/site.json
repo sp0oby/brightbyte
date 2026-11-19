@@ -1,7 +1,11 @@
 {
-  "_about": "The brand website. Every tool that prints or emails a web address reads it from here. The Kit form number and Amazon links live in website/assets/js/config.js.",
+  "_about": "The brand website and Pip's Mail Club. Every tool that prints or emails a web address reads it from here. Secrets (Resend keys) live in .env and in Vercel, never here.",
   "url": "https://brightbytestudio.com",
   "display": "brightbytestudio.com",
   "free_path": "/free",
-  "club_path": "/club"
+  "club_path": "/club",
+  "club_from": "Pip at Brightbyte Books <pip@brightbytestudio.com>",
+  "club_reply_to": "",
+  "mailing_address": "Brightbyte Studio, 2210 Riverside Ave, Jacksonville, FL 32204",
+  "_mailing_address_note": "Required before the first letter: US law (CAN-SPAM) says every marketing email shows a postal address. A PO box or virtual mailbox is fine. One line, e.g. 'Brightbyte Studio, PO Box 123, Springfield, IL 62701'."
 }

@@ -8,7 +8,7 @@ Reads   goodies.json (written by the goodies_maker agent), the coloring line art
 Writes  coloring_page.pdf     one big coloring page (US Letter, black and white)
         activity_sheet.pdf    this month's activity (US Letter)
         goodies_pack.pdf      Pip's letter + coloring page + activity sheet
-        email.md              the email draft, ready to paste into Kit (link to the pack filled in)
+        email.md              the email text (link to the pack filled in); tools/club_broadcast.py turns it into a Resend draft
         preview/*.png         previews for the Marketing Check agent and the Studio
         website/club/<YYYY-MM>-<8 hex>/goodies_pack.pdf   the copy subscribers download
                               (the folder name is unguessable; reused for the same month)
@@ -375,7 +375,7 @@ def main(month_dir):
     e = g.get("email") or {}
     url = f"{site_url()}/{web_path}"
     body = e.get("body_md", "").replace("{{PACK_URL}}", url)
-    body = re.sub(r"\*\*|__|^#+\s*", "", body, flags=re.M)      # Kit's editor pastes plain text, not markdown
+    body = re.sub(r"\*\*|__|^#+\s*", "", body, flags=re.M)      # plain text: the email is built from it, not rendered markdown
     (d / "email.md").write_text(
         f"Subject: {e.get('subject', '')}\nPreview text: {e.get('preview_text', '')}\n\n{body}\n", encoding="utf-8")
 

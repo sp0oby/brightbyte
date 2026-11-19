@@ -8,6 +8,7 @@ Only listens on this computer (127.0.0.1). It starts/stops book runs, streams th
 books/<id>/run_log.jsonl, serves page thumbnails, opens finished PDFs, and edits the idea inbox.
 """
 
+import asyncio
 import datetime
 import json
 import os
@@ -100,6 +101,7 @@ def goodies_summary(d):
                      for p in sorted(pv.glob("pack_*.png"))] if pv.exists() else [],
         "pdfs": [n for n in ("goodies_pack.pdf", "coloring_page.pdf", "activity_sheet.pdf") if (d / n).exists()],
         "email": email, "web_path": g.get("web_path", ""),
+        "resend_id": g.get("resend_broadcast_id", ""), "email_html": (d / "email.html").exists(),
         "cost": round(sum(costs), 2) if costs else None,
         "feed": [{"t": e.get("t"), "agent": e.get("agent"), "kind": e.get("kind"), "msg": e.get("msg", "")[:200]}
                  for e in run[-6:]],
@@ -317,6 +319,22 @@ async def api_goodies(request):
     return JSONResponse({"months": months, "options": month_options()})
 
 
+async def api_club_draft(request):
+    """Make (or just preview) this month's letter as a DRAFT in Resend. Never sends."""
+    body = await request.json()
+    try:
+        d = safe_goodies(str(body.get("month", "")))
+    except PermissionError:
+        return JSONResponse({"ok": False, "out": "unknown month"}, status_code=400)
+    if not (d / "goodies.json").exists():
+        return JSONResponse({"ok": False, "out": "this month has no goodies.json yet"}, status_code=400)
+    cmd = [str(PY), "tools/club_broadcast.py", str(d)] + (["--preview"] if body.get("preview") else [])
+    p = await asyncio.to_thread(subprocess.run, cmd, cwd=str(ROOT), capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=90)
+    out = (p.stdout + p.stderr).strip()
+    return JSONResponse({"ok": p.returncode == 0, "out": out})
+
+
 def start(cmd, run_id, product):
     proc = subprocess.Popen(
         cmd, cwd=str(ROOT), env=env_with_keys(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -421,7 +439,7 @@ async def thumb(request):
 async def raw_file(request):
     """Serve a book file as-is (videos for the marketing panel)."""
     src = target_from(request.query_params)
-    if not src.exists() or src.suffix.lower() not in (".mp4", ".png", ".pdf"):
+    if not src.exists() or src.suffix.lower() not in (".mp4", ".png", ".pdf", ".html"):
         return JSONResponse({"error": "missing"}, status_code=404)
     return FileResponse(str(src))
 
@@ -471,6 +489,7 @@ app = Starlette(routes=[
     Route("/api/open", api_open, methods=["POST"]),
     Route("/api/ideas", api_ideas, methods=["GET", "POST"]),
     Route("/api/goodies", api_goodies),
+    Route("/api/club-draft", api_club_draft, methods=["POST"]),
     Route("/thumb", thumb),
     Route("/file", raw_file),
 ])

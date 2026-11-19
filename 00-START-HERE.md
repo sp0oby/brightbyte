@@ -63,10 +63,10 @@ big idea.", the bookshelf with a look inside, Pip's Mail Club at dusk, and The E
 turn motion off, and works on phones.
 - **See it locally:** `.venv\Scripts\python.exe -m http.server 8790 --directory website`, then open
   http://localhost:8790
-- **Publish it:** see SETUP.md, "Website on Vercel" (one command each time).
-- **The only file you edit:** `website/assets/js/config.js`: the Kit form number and each book's
-  Amazon link. Until they're filled in, the sign-up says "opens very soon" and sends nothing, and the
-  book button says "Coming soon to Amazon".
+- **Publish it:** see SETUP.md, "Website on Vercel". After the first setup, every push republishes it.
+- **The only file you edit:** `website/assets/js/config.js`: each book's Amazon link. Until it's
+  filled in, the book button says "Coming soon to Amazon". Until Resend's keys are in Vercel, the
+  sign-up box says "opens very soon" and saves nothing.
 - **Add a new book or new art:** add it to `tools/build_website_assets.py` and run it; add the book to
   the shelf in `website/index.html`.
 - Book back pages now end with "Free coloring pages and activities: brightbytestudio.com/free"
@@ -81,9 +81,11 @@ letter from Pip, a coloring page and an activity sheet, all built around one big
 2. The team writes it, draws the coloring page, checks the art and words, and builds
    `goodies/<YYYY-MM>/`: `goodies_pack.pdf` (3 pages), `coloring_page.pdf`, `activity_sheet.pdf`,
    `email.md`. It also copies the pack to `website/club/<month>-<random>/goodies_pack.pdf`.
-3. **You:** publish the website (SETUP.md, "Website on Vercel") so the pack's link works.
-4. **You:** open **✉ Email draft** in the card, copy the subject, preview text and email into a
-   Kit broadcast, read it over, and send. The agents never send email.
+3. **You:** save a version and push it, so Vercel publishes the pack and its link works.
+4. **You:** open **✉ Email draft** in the card → **Preview the email** → **Make the draft in Resend**
+   → **Open the draft in Resend** → send yourself a test → press Send. The agents never send email.
+The club runs on **Resend**: the website's sign-up box (`website/api/`) adds people as unconfirmed and
+emails a "tap to say yes" link; only people who tap it get letters. Every letter has an unsubscribe link.
 The site address comes from `brand/site.json` (`url`). Months never repeat an idea.
 
 ## The team (19 agents)
@@ -139,7 +141,7 @@ the reader · Remi uses the idea on something new at the end · easy words, one 
 Brightbyte Studio.bat   <- double-click to start
 books/                  <- one folder per book (art, PDFs, KDP listing, previews, run log)
 goodies/                <- Pip's Mail Club: one folder per month (pack PDFs, email draft)
-website/                <- brightbytestudio.com (publish with: npx vercel --prod)
+website/                <- brightbytestudio.com (Vercel republishes it on every push)
 brand/                  <- refs, art, fonts, voice.md, typography.json
 tools/                  <- print tools: interior, cover, preflight, preview (+ Higgsfield API fallback)
 studio/ + studio_server.py  <- the Studio

@@ -1,9 +1,6 @@
-/* The only settings the owner ever edits. */
+/* The only settings the owner ever edits on the website itself.
+   (Pip's Mail Club runs on Resend; its keys live in Vercel's Environment Variables, never here.) */
 window.BRIGHTBYTE = {
-  // Kit (the email club). Paste the sign-up form's number here once the free Kit account and form exist.
-  // Until then the sign-up box says the club opens soon and sends nothing.
-  kitFormId: "",
-
   // Amazon links per book, once each book is live on Amazon.
   amazon: {
     "remi-and-the-ai-bot": ""

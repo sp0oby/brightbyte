@@ -316,7 +316,8 @@ async def api_goodies(request):
     GOODIES.mkdir(exist_ok=True)
     months = [goodies_summary(d) for d in GOODIES.iterdir() if d.is_dir() and not d.name.startswith("_")]
     months.sort(key=lambda m: m["id"], reverse=True)
-    return JSONResponse({"months": months, "options": month_options()})
+    auto = read_json(GOODIES / "_automation.json")       # written by tools/monthly_club.py
+    return JSONResponse({"months": months, "options": month_options(), "auto": auto})
 
 
 async def api_club_draft(request):

@@ -114,6 +114,9 @@
 
   /* Pip's Mail Club */
   .clubgo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+  .autopilot{margin-top:10px;padding:8px 10px;border:2px dashed currentColor;border-radius:12px;font-size:.8rem;line-height:1.45;opacity:.9}
+  .autopilot[data-state="stopped"]{border-style:solid;color:#b4442a}
+  .autopilot a{font-weight:700}
   .clubgo select,.clubgo input{padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);width:100%}
   .clubgo button{grid-column:1/-1;justify-self:start}
   .months{display:flex;flex-direction:column;gap:12px;margin-top:12px}
@@ -312,6 +315,7 @@
           <button class="btn go" id="clubBtn" type="button">✉ Make this month's goodies</button>
         </div>
         <div class="muted" style="font-size:.8rem;margin-top:8px">A letter from Pip, a coloring page, an activity sheet, and the email, ready to become a Resend draft. For grown-ups to print. ~1–2 credits + up to $4 AI.</div>
+        <div class="autopilot" id="clubAuto"><b>Autopilot:</b> on the 20th of each month the team makes next month's pack, publishes it, and puts the letter in Resend as a draft. You read it and press Send.</div>
         <div class="months" id="clubList"></div>
       </div>
     </section>
@@ -666,6 +670,14 @@
   }
   function gThumb(month, file, mtime, w) { return `/thumb?goodies=${enc(month)}&file=${enc(file)}&w=${w}&v=${mtime}`; }
   function renderClub(data) {
+    const a = data.auto;
+    if (a && a.state) {
+      const when = a.time ? new Date(a.time).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "";
+      const icon = {running:"⏳", ready:"✅", stopped:"⚠️"}[a.state] || "•";
+      $("clubAuto").innerHTML = `<b>Autopilot</b> ${icon} ${esc(monthName(a.month || ""))} · ${esc(when)}<br>${esc(a.message || "")}`
+        + (a.draft_url ? ` <a href="${esc(a.draft_url)}" target="_blank" rel="noopener">Open the draft in Resend</a>` : "");
+      $("clubAuto").dataset.state = a.state;
+    }
     const sel = $("clubMonth");
     if (sel._k !== data.options.join()) {
       sel._k = data.options.join();

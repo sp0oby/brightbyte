@@ -89,9 +89,27 @@ slightly as Resend updates its site. Never paste keys into chat; they go only wh
    "tap to say yes" email arrives; tap it and you land on the welcome page. In Resend → Contacts you
    now show as subscribed. (If you never tap it, you stay unsubscribed and never get letters.)
 
-**9. Each month.** Studio → Pip's Mail Club → **Make this month's goodies** → read the pack → save a
-   version and push → **✉ Email draft → Preview the email → Make the draft in Resend → Open the draft
-   in Resend** → send yourself a test → press **Send** (or schedule it). The team never sends.
+**9. Each month: autopilot.** Windows runs **Brightbyte Mail Club** (Task Scheduler) on the 20th at
+   10:00. It makes next month's pack, publishes it (commits only that month's files and pushes), waits
+   until the pack link is live, and puts the letter in Resend as a **draft**. A Windows notice says
+   "Pip's letter is ready". **You:** open the draft in Resend (the Studio's Mail Club card links to it),
+   send yourself a test, then press **Send** or schedule it for the 1st. The team never sends.
+   - Your computer must be on and you logged in; if it was off on the 20th, it runs when you're back.
+   - Log: `goodies\_automation.log`. Status shows on the Studio's Mail Club card.
+   - Run it now by hand: Task Scheduler → **Brightbyte Mail Club** → Run, or
+     `.venv\Scripts\python.exe tools\monthly_club.py`
+   - Turn it off: Task Scheduler → **Brightbyte Mail Club** → Disable.
+   - The Studio button **Make this month's goodies** still works for an extra or redo month; then use
+     **✉ Email draft → Make the draft in Resend** yourself.
+
+## Google: get found (you do this part, once, 10 minutes)
+1. Go to search.google.com/search-console, **Add property → Domain** → `brightbytestudio.com`.
+2. Google shows a TXT record. Add it where you bought the domain (like the Vercel/Resend ones), then
+   click **Verify**.
+3. **Sitemaps** → enter `sitemap.xml` → Submit. Google starts reading the site within a few days.
+4. Optional, same idea for Bing: bing.com/webmasters → **Import from Google Search Console**.
+5. Once the book is on Amazon, put its link in `website/assets/js/config.js`: links from Amazon
+   back and forth help both.
 
 ---
 

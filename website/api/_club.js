@@ -52,7 +52,7 @@ function mac(c, email, exp) {
 
 export function confirmLink(c, email, days = 7) {
   const exp = Math.floor(Date.now() / 1000) + days * 86400;
-  return `${c.site}/api/confirm?e=${b64url(email)}&x=${exp}&t=${mac(c, email, exp)}`;
+  return `${c.site}/api/confirm/?e=${b64url(email)}&x=${exp}&t=${mac(c, email, exp)}`;
 }
 
 export function checkLink(c, e, x, t) {

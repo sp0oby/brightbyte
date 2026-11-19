@@ -46,7 +46,8 @@
       };
       form.classList.add("is-sending");
       msg.hidden = false; msg.textContent = "Sending…";
-      fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      // trailing slash on purpose: vercel.json adds one to every path, so this skips a redirect
+      fetch("/api/subscribe/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return { code: r.status === 503 ? "not_open" : "later" }; }); })
         .then(function (d) {
           msg.textContent = SAY[d.code] || SAY.later;

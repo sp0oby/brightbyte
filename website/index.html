@@ -11,7 +11,63 @@
   <meta property="og:description" content="Picture books about the AI in your house, for ages 3 to 7.">
   <meta property="og:url" content="https://brightbytestudio.com/">
   <meta property="og:image" content="https://brightbytestudio.com/assets/img/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brightbyte Books: Pip the robot waving beside the hand-lettered logo">
+  <meta property="og:site_name" content="Brightbyte Books">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brightbyte Books · Pip and Remi">
+  <meta name="twitter:description" content="Picture books about the AI in your house, for ages 3 to 7.">
+  <meta name="twitter:image" content="https://brightbytestudio.com/assets/img/share-card.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://brightbytestudio.com/#publisher",
+        "name": "Brightbyte Books",
+        "alternateName": "Brightbyte Studio",
+        "url": "https://brightbytestudio.com/",
+        "logo": "https://brightbytestudio.com/assets/email/logo.png",
+        "description": "Publisher of the Pip and Remi picture books: stories for ages 3 to 7 about the AI and clever machines in your house."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://brightbytestudio.com/#website",
+        "url": "https://brightbytestudio.com/",
+        "name": "Brightbyte Books",
+        "publisher": { "@id": "https://brightbytestudio.com/#publisher" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BookSeries",
+        "@id": "https://brightbytestudio.com/#series",
+        "name": "A Pip and Remi Story",
+        "description": "Picture books in which a curious boy, Remi, and a little AI robot, Pip, find the clever machines in a family's house. Every book teaches one big idea a five-year-old can say back.",
+        "publisher": { "@id": "https://brightbytestudio.com/#publisher" }
+      },
+      {
+        "@type": "Book",
+        "@id": "https://brightbytestudio.com/#remi-and-the-ai-bot",
+        "name": "Remi and the AI Bot",
+        "description": "Pip can name any bird by its song, with his eyes shut. Then a gray bird whistles, and Pip is very, very sure, and very, very wrong. A picture book about how AI guesses, and why people check.",
+        "image": "https://brightbytestudio.com/assets/img/remi-and-the-ai-bot/cover.webp",
+        "isPartOf": { "@id": "https://brightbytestudio.com/#series" },
+        "position": 1,
+        "publisher": { "@id": "https://brightbytestudio.com/#publisher" },
+        "author": { "@id": "https://brightbytestudio.com/#publisher" },
+        "bookFormat": "https://schema.org/Paperback",
+        "numberOfPages": 30,
+        "inLanguage": "en-US",
+        "genre": ["Children's picture book", "Science and technology for kids"],
+        "about": ["Artificial intelligence", "Birds", "Checking your guesses"],
+        "audience": { "@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 7 }
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#FFF6E6">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -193,7 +249,7 @@
             <li>One small AI idea to talk about at dinner</li>
             <li>The news first, when a new book is out</li>
           </ul>
-          <form class="signup" data-signup method="post" action="/api/subscribe">
+          <form class="signup" data-signup method="post" action="/api/subscribe/">
             <label class="signup__label" for="club-email">Your email</label>
             <div class="signup__hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="signup__row">

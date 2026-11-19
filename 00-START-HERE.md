@@ -75,6 +75,10 @@ turn motion off, and works on phones.
 ## Pip's Mail Club (monthly goodies)
 A free monthly email for **grown-ups** (parents and teachers; never children). Each month's pack is a
 letter from Pip, a coloring page and an activity sheet, all built around one big idea.
+**Autopilot:** on the 20th of each month Windows runs the whole thing (`tools/monthly_club.py`): the
+team makes next month's pack, it's published to the website, and the letter waits in Resend as a
+draft. You get a Windows notice; you read it in Resend and press Send. Details: SETUP.md, step 9.
+The manual way, still available:
 1. In the Studio's **Pip's Mail Club** card, pick the month (an optional topic too) and click
    **Make this month's goodies** twice. Cost: ~1–2 Higgsfield credits + up to $4 AI, about 10–15 min.
    (Terminal: `.venv\Scripts\python.exe book_team.py --goodies --month 2026-12`)

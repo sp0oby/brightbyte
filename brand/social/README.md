@@ -73,6 +73,17 @@ Hashtags (pick 3 to 5, never a wall): #PipAndRemi #AIForKids #PictureBooks #KidL
 | Classroom activities about AI | `pin_board_classroom.png` | teacher sheets |
 | Pip and Remi books | `pin_board_books.png` | covers and pages, linking to the website |
 
+Profile cover (Edit profile → Cover): `pinterest_cover_1920x1080.png`.
+Board covers: Pinterest only lets a board use one of its own pins as the cover, so pin each
+`pin_board_*.png` to its board first (link: brightbytestudio.com), then **Edit board → Change cover**.
+
+Board descriptions (paste as-is; Pinterest searches them, so they carry the words parents and teachers type):
+
+- **AI for kids, explained simply:** How does the smart speaker know what you said? How does the robot vacuum find the couch? Short, plain answers about the AI kids meet at home, for ages 3 to 7, each with one question to ask at dinner. From the Pip and Remi picture books at brightbytestudio.com.
+- **Free AI printables for kids:** Free printable coloring pages and activity sheets starring Pip the robot and Remi, for preschool and kindergarten (ages 3 to 7). Print them for the kitchen table, a rainy afternoon or the classroom. A new one every month at brightbytestudio.com/free.
+- **Pip and Remi books:** Pages from the Pip and Remi picture books for ages 3 to 7. Remi asks a lot of questions. Pip is a little AI robot who doesn't know everything, so when he isn't sure he says "Let's find out." Each book is about one machine kids see at home.
+- **Classroom activities about AI:** Screen-free lessons about AI for Pre-K to Grade 2: a guess-and-check game, questions to talk about, about 20 minutes each. Free for teachers and homeschool families, from the Pip and Remi books at brightbytestudio.com.
+
 ## 6. Teachers Pay Teachers (free store)
 Open a free seller account at teacherspayteachers.com as **Brightbyte Books**. List the classroom
 sheets as **free** resources (free products are how new stores get found and followed):

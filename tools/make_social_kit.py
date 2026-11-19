@@ -7,6 +7,7 @@ Writes brand/social/:
   banner_youtube_2560x1440.png YouTube channel art (logo inside YouTube's 1546x423 safe area)
   banner_facebook_1640x624.png Facebook page cover
   banner_x_1500x500.png        X / Threads-style header
+  pinterest_cover_1920x1080.png Pinterest profile cover (big logo and tagline)
   pin_board_*.png  (1000x1500) Pinterest board covers
 The words to paste (bios, pinned posts, posting rhythm) live in brand/social/README.md.
 """
@@ -27,6 +28,7 @@ def font(name, size):
 
 def cut(path):
     im = Image.open(ROOT / path).convert("RGBA")
+    im.putalpha(im.getchannel("A").point(lambda a: 0 if a <= 40 else a))   # near-invisible specks add up to a pale box
     return im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
 
 
@@ -41,10 +43,11 @@ def paste_center(base, im, cx, cy):
 
 
 def shadow(base, im, x, y, blur=18, offset=10, alpha=70):
-    s = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    s.putalpha(im.getchannel("A").point(lambda a: alpha if a > 40 else 0))
-    s = s.filter(ImageFilter.GaussianBlur(blur))
-    base.paste(Image.new("RGBA", im.size, INK + (255,)), (x, y + offset), s)
+    pad = blur * 3                     # room for the blur to fade out; without it the shadow ends in a hard box edge
+    mask = Image.new("L", (im.width + 2 * pad, im.height + 2 * pad), 0)
+    mask.paste(im.getchannel("A").point(lambda a: alpha if a > 40 else 0), (pad, pad))
+    mask = mask.filter(ImageFilter.GaussianBlur(blur))
+    base.paste(Image.new("RGBA", mask.size, INK + (255,)), (x - pad, y + offset - pad), mask)
 
 
 def text_center(d, xy, text, f, fill=INK):
@@ -93,6 +96,32 @@ def banner(logo, pair, w, h, safe_h, name, tagline=True):
     im.convert("RGB").save(OUT / name, optimize=True)
 
 
+def pinterest_cover(logo, pair, name="pinterest_cover_1920x1080.png"):
+    """Pinterest profile cover (16:9): the whole frame shows, so the logo and tagline can be big."""
+    w, h = 1920, 1080
+    im = Image.new("RGBA", (w, h), CREAM + (255,))
+    house = Image.open(ROOT / "brand/web-art/house.png").convert("RGB")
+    bg = house.resize((w, int(house.height * w / house.width)), Image.LANCZOS)
+    bg = bg.crop((0, (bg.height - h) // 2, w, (bg.height - h) // 2 + h)).filter(ImageFilter.GaussianBlur(6))
+    im.paste(Image.blend(bg, Image.new("RGB", (w, h), CREAM), 0.62).convert("RGBA"))
+    lg = fit(logo, int(w * 0.50), 400)
+    ch = fit(pair, 560, int(h * 0.80))
+    f = font("BBStory-Fraunces.ttf", 82)
+    lines = ["Picture books about", "the AI in your house."]
+    gap, lead = 80, int(f.size * 1.22)
+    block_h = lg.height + 40 + lead * len(lines)
+    x0 = (w - (lg.width + gap + ch.width)) // 2
+    ly = (h - block_h) // 2
+    im.paste(lg, (x0, ly), lg)
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        text_center(d, (x0 + lg.width / 2, ly + lg.height + 40 + i * lead), ln, f, INK)
+    cx, cy = x0 + lg.width + gap, (h - ch.height) // 2 + 20
+    shadow(im, ch, cx, cy, blur=16, offset=10, alpha=45)
+    im.paste(ch, (cx, cy), ch)
+    im.convert("RGB").save(OUT / name, optimize=True)
+
+
 def pin_cover(title, sub, art, name, tint):
     w, h = 1000, 1500
     im = Image.new("RGBA", (w, h), CREAM + (255,))
@@ -136,6 +165,7 @@ def main():
     banner(word, pair, 2560, 1440, 423, "banner_youtube_2560x1440.png")
     banner(word, pair, 1640, 624, 560, "banner_facebook_1640x624.png")
     banner(word, pair, 1500, 500, 440, "banner_x_1500x500.png")
+    pinterest_cover(word, pair)
     pin_cover("Free AI printables for kids", "brightbytestudio.com/free", "brand/web-art/pip_letter.png", "pin_board_printables.png", CORAL)
     pin_cover("AI for kids, explained simply", "Pip and Remi picture books", "brand/web-art/pip_listen.png", "pin_board_ai_for_kids.png", MINT)
     pin_cover("Classroom activities about AI", "Pre-K to Grade 2", "brand/web-art/remi_binoculars.png", "pin_board_classroom.png", GOLD)

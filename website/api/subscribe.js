@@ -30,13 +30,12 @@ export default async function handler(req, res) {
     const made = Date.parse(found.data.created_at || "");
     if (Number.isFinite(made) && Date.now() - made < 10 * 60 * 1000) return json(res, 200, { ok: true, code: "sent" });
   } else {
-    const made = await resend(c, "POST", "/contacts", {
-      email, unsubscribed: true, segments: [{ id: c.segment }],
-      properties: { source: "website", grown_up: "yes" },
-    });
-    if (!made.ok && made.status !== 409 && made.status !== 422) {
+    // (No "properties": Resend rejects any property not created in its dashboard first.)
+    const made = await resend(c, "POST", "/contacts", { email, unsubscribed: true, segments: [{ id: c.segment }] });
+    const exists = made.status === 409 || /already exist/i.test(String(made.data && made.data.message));
+    if (!made.ok && !exists) {
       console.error("resend create contact failed", made.status, made.data);
-      return json(res, 502, { ok: false, code: "later" });
+      return json(res, 502, { ok: false, code: "later" });   // nothing saved, so no confirm email either
     }
   }
 

@@ -24,8 +24,8 @@ sends people to the books, and it's where they join Pip's Mail Club, the one aud
 > Picture books about the AI in your house. Pip guesses, Remi checks. Ages 3 to 7.
 > Free printables and Pip's monthly letter ↓
 
-**TikTok** (80 max):
-> Picture books about the AI in your house. Ages 3 to 7. Free printables ↓
+**TikTok** (80 max; a personal account gets no clickable link until 1,000 followers, so the address is in the words):
+> AI picture books for ages 3 to 7. Free printables: brightbytestudio.com
 
 **X / Threads** (160 max):
 > Picture books about the AI in your house, for ages 3 to 7. A robot who doesn't know everything, and a boy who checks. Free printables at the link.

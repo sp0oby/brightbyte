@@ -114,7 +114,7 @@ slightly as Resend updates its site. Never paste keys into chat; they go only wh
 Every Saturday at 10:00 Windows runs **Brightbyte Social Posts**: the team plans next week's three
 posts, renders two animated videos plus a carousel and pins from art we own (no Higgsfield credits,
 about $2 to $3 of AI time), publishes the media on the website, and schedules 8 posts in Buffer at
-7:30 pm Eastern (Mon, Wed, Fri). Nothing goes out before its time, and you can edit or delete any
+7:30 pm Eastern (Mon, Wed, Fri, plus a video from the library on Tue and Sat). Nothing goes out before its time, and you can edit or delete any
 post in Buffer first.
 
 1. **Make the accounts, all named @brightbytebooks** (pictures and bios: `brand/social/README.md`):

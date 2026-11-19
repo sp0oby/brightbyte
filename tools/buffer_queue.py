@@ -71,7 +71,9 @@ def due(monday, day, cfg):
     return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
-TIKTOK_CTA = "Free printables at the link in bio."
+# A personal TikTok account gets no clickable bio link until 1,000 followers, so TikTok names the site
+# in plain words. Change it in brand/site.json "social" -> "tiktok_cta" (e.g. "...link in bio." later).
+TIKTOK_CTA = "Free printables at brightbytestudio.com."
 NL = chr(10)
 
 
@@ -88,12 +90,17 @@ def split_tags(text):
     return " ".join(words[:i]).rstrip(), " ".join(words[i:])
 
 
-def with_tiktok_cta(text):
-    """TikTok captions route people to the bio link (the website), before the hashtags."""
-    if not text or "link in bio" in text.lower():
+def with_tiktok_cta(text, cta=TIKTOK_CTA):
+    """TikTok captions send people to the website, before the hashtags."""
+    low = (text or "").lower()
+    if not text or "brightbytestudio.com" in low:
         return text
+    if "link in bio" in low:   # keep a caption's own wording, pointed where the CTA points
+        if "link in bio" in cta.lower():
+            return text
+        return text.replace("link in bio", "brightbytestudio.com").replace("Link in bio", "brightbytestudio.com")
     body, tags = split_tags(text)
-    return f"{body} {TIKTOK_CTA}" + (f" {tags}" if tags else "")
+    return f"{body} {cta}" + (f" {tags}" if tags else "")
 
 
 def amazon_books():
@@ -135,7 +142,7 @@ def plan(week, manifest, base, cfg, site_url):
     wk = int(week["week"].split("W")[-1])
     for n, post in enumerate(sorted(week["posts"], key=lambda p: cfg.get("days", {}).get(p["day"], 9))):
         m, cap, kind, day = by_day[post["day"]], dict(post.get("captions", {})), post["kind"], post["day"]
-        cap["tiktok"] = with_tiktok_cta(cap.get("tiktok", ""))
+        cap["tiktok"] = with_tiktok_cta(cap.get("tiktok", ""), cfg.get("tiktok_cta", TIKTOK_CTA))
         # once a book is on Amazon, about every third Instagram caption mentions it (book-page posts already do)
         if title and kind != "book_page" and (wk * 4 + n) % 3 == 0:
             cap["instagram"] = with_book_line(cap.get("instagram", ""), title)
@@ -197,6 +204,9 @@ def main(argv):
         if net == "pinterest":
             want = inp["metadata"]["pinterest"].pop("_board", "").lower()
             boards = (ch.get("metadata") or {}).get("boards") or []
+            # Buffer's API can return no boards even when they exist; brand/site.json keeps their public IDs
+            boards = boards or [{"name": n, "serviceId": i} for n, i in cfg.get("pinterest_board_ids", {}).items()
+                                if not n.startswith("_")]
             board = next((b for b in boards if b["name"].lower() == want), boards[0] if boards else None)
             if not board:
                 skipped.append(f"{label} (make a Pinterest board first)")

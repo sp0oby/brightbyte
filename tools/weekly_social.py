@@ -7,8 +7,8 @@
 
 Windows Task Scheduler runs it every Saturday (see SETUP.md). Steps:
   1. The agent team plans and renders next week (book_team.py --social): 3 posts, 2 animated
-     videos, a carousel, pins. Skipped if that week is already rendered. Then the Saturday post is
-     added: the next approved episode from the video library (tools/library_episode.py).
+     videos, a carousel, pins. Skipped if that week is already rendered. Then the Tuesday and
+     Saturday posts are added: the next approved videos from the library (tools/library_episode.py).
   2. Copies the week's media to website/social/<week>-<random>/ and commits ONLY that folder and
      social/<week>/, then pushes so Vercel serves the files at public links (Buffer needs links).
   3. Waits until the media is online, then queues every post in Buffer at the set time.
@@ -65,7 +65,7 @@ def main(argv):
         mc.run([str(mc.PY), "book_team.py", "--social"], timeout=2 * 3600, check=False)
     if not (wd / "out" / "manifest.json").exists():
         raise RuntimeError(f"the team didn't finish {week}; see social/{week}/run_log.jsonl")
-    # 1b. the Saturday post: next approved episode from the video library (social/library/)
+    # 1b. the Tuesday and Saturday posts: next approved episodes from the video library (social/library/)
     import library_episode  # noqa: E402
     log(library_episode.add(wd))
     manifest = json.loads((wd / "out" / "manifest.json").read_text(encoding="utf-8"))
@@ -100,9 +100,9 @@ def main(argv):
         if mc.git("rev-list", "--count", "@{u}..HEAD").strip() != "0":
             mc.git("push", "-q")
             log("pushed; Vercel is publishing")
-        first = next((n for n in names if n.endswith(".mp4")), names[0])
-        if not mc.wait_live(f"{base}/{first}"):
-            raise RuntimeError(f"the media never came online at {base}; check Vercel")
+        for n in names:   # every file: a re-run adds new ones (the Saturday episode) next to ones already live
+            if not mc.wait_live(f"{base}/{n}"):
+                raise RuntimeError(f"{n} never came online at {base}; check Vercel")
         log("media is online")
 
     # 3. queue in Buffer

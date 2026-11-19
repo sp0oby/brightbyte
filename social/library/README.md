@@ -37,9 +37,9 @@ Overview of every episode: `out/all_episodes.jpg`.
 
 ## On the autopilot
 
-Approved 2026-11-19. One episode goes out every **Saturday** at the usual post time (Instagram
+Approved 2026-11-19. Two episodes go out every week, **Tuesday and Saturday**, at the usual post time (Instagram
 reel, TikTok, Pinterest pin to the website's free page), added to each week by
 `tools/library_episode.py`, which `tools/weekly_social.py` runs on its own. "Meet Pip" and
 "Meet Remi" go first; an episode about the same machine as that week's Monday post waits a week.
-`schedule.json` records which week got which episode (19 episodes = 19 Saturdays, into April 2027).
+`schedule.json` records which day got which episode (19 episodes = about 10 weeks, into late January 2027).
 To skip or reorder one, edit `schedule.json` before Saturday's run.

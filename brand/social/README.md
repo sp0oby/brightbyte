@@ -4,7 +4,7 @@ One brand, the same everywhere. The images in this folder are made by
 `.venv\Scripts\python.exe tools\make_social_kit.py` (no credits). The agents never post: you do.
 
 ## 1. Claim the same name everywhere (one afternoon)
-Try **@brightbytebooks** first; if it's taken, use **@brightbytestudio** on every platform instead.
+Use **@brightbytebooks** everywhere. If a platform has it taken, use **@brightbyte.books** there (or **@brightbytebooksofficial** where dots aren't allowed); never a different name.
 Same name, same picture, same link, everywhere:
 
 | Platform | Why | Profile picture | Banner |

@@ -123,7 +123,8 @@ post in Buffer first.
    - **TikTok**: a normal account is fine.
    - **Pinterest**: a free **Business** account, with the four boards named exactly:
      *AI for kids, explained simply* · *Free AI printables for kids* · *Pip and Remi books* ·
-     *Classroom activities about AI* (covers in `brand/social/`).
+     *Classroom activities about AI* (covers in `brand/social/`). Pin each cover to its board
+     first: Buffer only sees boards that have at least one pin.
 2. **Buffer** (free plan, 3 channels): sign up at buffer.com, connect Instagram (Professional,
    sign in with Instagram; no Facebook needed), TikTok (choose **automatic publishing**) and
    Pinterest.

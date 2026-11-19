@@ -204,7 +204,7 @@ def main(argv):
         if net == "pinterest":
             want = inp["metadata"]["pinterest"].pop("_board", "").lower()
             boards = (ch.get("metadata") or {}).get("boards") or []
-            # Buffer's API can return no boards even when they exist; brand/site.json keeps their public IDs
+            # Buffer lists only boards with at least one pin; brand/site.json keeps their public IDs as a fallback
             boards = boards or [{"name": n, "serviceId": i} for n, i in cfg.get("pinterest_board_ids", {}).items()
                                 if not n.startswith("_")]
             board = next((b for b in boards if b["name"].lower() == want), boards[0] if boards else None)

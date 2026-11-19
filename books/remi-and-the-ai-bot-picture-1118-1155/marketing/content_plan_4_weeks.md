@@ -33,7 +33,7 @@
 
 ### Post 2 (Instagram feed): A+ header image (01_header_970x600.png)
 - **Hook, first 2 seconds (image text and first line):** "Pip guesses. Remi looks."
-- **Caption:** How does a robot know that's a cardinal? He learned from lots of bird songs, so his guesses are good. Good guesses can still be wrong, and that's where Remi and his grandma's binoculars come in. A Pip and Remi picture book, ages 4 to 8.
+- **Caption:** How does a robot know that's a cardinal? He learned from lots of bird songs, so his guesses are good. Good guesses can still be wrong, and that's where Remi and his grandma's binoculars come in. A Pip and Remi picture book, ages 3 to 7.
 - **Hashtags:** #kidsbooksofinstagram #picturebooks #childrensbooks #AIliteracy #robotbook #grandmashouse #readingaloud
 
 ### Post 3 (Pinterest, teachers): teacher_activity_sheet.pdf cover image

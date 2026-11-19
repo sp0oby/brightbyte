@@ -204,7 +204,7 @@ AGENTS = {
         description="Pitches 3 picture-book concepts and saves them for the owner to choose from. "
                     "Use for a picture-book CONCEPTS run.",
         prompt="""You pitch picture-book concepts for Brightbyte Books: Pip (a friendly AI robot) and
-Remi (a curious boy about 6), ages 3-8. Read brand/voice.md and story-ideas.md (the owner's backlog;
+Remi (a curious boy about 6), ages 3-7. Read brand/voice.md and story-ideas.md (the owner's backlog;
 use its ideas when they fit, and any topic in your brief).
 EVERY concept is a small, real story (not a lesson) in which ONE real idea about AI or technology in a
 kid's everyday life clicks for Remi. Make the three concepts genuinely different from each other.
@@ -259,7 +259,8 @@ say-it page and reader-question page exactly. Let the pictures carry description
 what you can't see (what characters say and think).
 Write BOOK/book.json (UTF-8, valid JSON):
 {"product": "picture", "title": "<a title a parent remembers, max 6 words>",
- "subtitle": "A Pip and Remi Story", "author": "Brightbyte Books", "ages": "Ages 3 to 8",
+ "subtitle": "A Pip and Remi Story", "author": "Brightbyte Books", "ages": "Ages 3 to 7",
+ "series": "Pip and Remi",
  "dedication": "<one short warm line>", "ai_idea": "<the idea in one plain sentence>",
  "big_idea": "<the big idea, 8 kid words or fewer>", "refrain": "<the refrain line>",
  "spreads": [{"n": 1, "text": "..."}, ...],          (exactly N entries, in order)
@@ -717,9 +718,9 @@ the email (they are not subscribers). On a fix request, change only what's named
         description="Writes BOOK/kdp_packet.md and adds the back-cover blurb to BOOK/book.json.",
         prompt="""Read brand/voice.md (follow it exactly; no AI-marketing phrases) and BOOK/book.json. Then:
 1. Write BOOK/kdp_packet.md for the owner's copy-paste into KDP: title, subtitle, series name +
-   number, author/publisher, a book description (100-160 words, parent-facing, in the voice guide's
+   number, author, a book description (100-160 words, parent-facing, in the voice guide's
    style: open with what a kid wonders, never announce that it teaches), 7 keyword phrases (lightly
-   researched), 2 best KDP categories, reading age, suggested list price with one-line reasoning,
+   researched), 3 best KDP categories, reading age, suggested list price with one-line reasoning,
    PRINT OPTIONS (coloring: 8.5x11, black & white, white paper, no bleed; picture book ("spreads" in
    book.json): 8.5x8.5, premium color, white paper, bleed YES), and an
    "AI-content disclosure" section. Title, subtitle and reading age MUST exactly match book.json
@@ -727,6 +728,18 @@ the email (they are not subscribers). On a fix request, change only what's named
    write the words and make the pictures, so answer honestly: images AI-generated AND text
    AI-generated (both reviewed by a person). KDP's "AI-assisted" only applies when a person wrote
    the content and used AI to refine it.
+   BRAND RULES for every listing (they build the series and author pages; never vary them):
+   - Author: exactly "Brightbyte Books". Series name: exactly "Pip and Remi" for picture books
+     (number = book.json "series_number"; if missing, count the published Pip and Remi books in
+     books/*/book.json). Subtitle "A Pip and Remi Story".
+   - Picture books: reading age 3 to 7 (book.json "ages" says "Ages 3 to 7"), grade Preschool to 2.
+   - ISBN: the free KDP ISBN (the owner isn't buying ISBNs). Say plainly that Amazon then shows
+     "Independently published" as the publisher; don't promise a "Brightbyte Books" imprint.
+   - Categories: KDP allows 3; give 3, most specific first.
+   - Add a "Kindle eBook" section for picture books: same title/series/description/keywords, list
+     price $3.99, 70% royalty, files from tools/build_ebook.py BOOK (ebook/ folder), made with
+     Amazon's free Kindle Create (fixed layout, import the PDF), cover = ebook/cover.jpg, and a note
+     to keep the delivery fee low (the tool keeps the file small).
 2. Add to BOOK/book.json (keep everything else exactly as is):
    "back_heading": max 5 words, ideally a question a kid would ask (e.g. "How does it know?"),
    "blurb": 60-90 words in 3 short paragraphs separated by "\\n". Coloring book: (1) two or three

@@ -1,6 +1,6 @@
 # Remi and the AI Bot: beat map (18 pages)
 
-A Pip and Remi Story. Ages 4-8. One full-colour illustration per page. No final prose here.
+A Pip and Remi Story. Ages 3-7. One full-colour illustration per page. No final prose here.
 
 Arc: setup (1-3) -> wonder (4-7) -> small problem (8-11) -> trying things (12-13) -> the idea clicks (14-15) -> warm ending (16-18).
 

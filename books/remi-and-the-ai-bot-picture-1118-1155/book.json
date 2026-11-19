@@ -3,7 +3,7 @@
   "title": "Remi and the AI Bot",
   "subtitle": "A Pip and Remi Story",
   "author": "Brightbyte Books",
-  "ages": "Ages 4 to 8",
+  "ages": "Ages 3 to 7",
   "dedication": "For everyone who has ever been sure it was a robin, and for whoever went to the window to check.",
   "ai_idea": "Pip is an AI that learned by listening to example bird songs, so he makes good guesses, but a guess can sound sure and still be wrong, so people check.",
   "big_idea": "Pip guesses. People check.",
@@ -204,5 +204,7 @@
     }
   ],
   "back_heading": "Is that really a robin?",
-  "blurb": "Remi comes to stay at Grandma's and finds a little robot by the kitchen window. Pip names every bird that sings, with his eyes shut.\nThen a cheery whistle. \"Robin!\" says Pip. \"I'm sure!\" But the bird outside is gray, and Pip has never been so sure and so wrong. (He takes it well. He laughs till he wobbles.)\nSomewhere in Grandma's garden there's a copycat. To catch it, they'll need a bird book, Grandma's old binoculars, and a deal: one listens, one looks."
+  "blurb": "Remi comes to stay at Grandma's and finds a little robot by the kitchen window. Pip names every bird that sings, with his eyes shut.\nThen a cheery whistle. \"Robin!\" says Pip. \"I'm sure!\" But the bird outside is gray, and Pip has never been so sure and so wrong. (He takes it well. He laughs till he wobbles.)\nSomewhere in Grandma's garden there's a copycat. To catch it, they'll need a bird book, Grandma's old binoculars, and a deal: one listens, one looks.",
+  "series": "Pip and Remi",
+  "series_number": 1
 }

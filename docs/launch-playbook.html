@@ -1,0 +1,199 @@
+<title>Brightbyte Launch Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Andika:wght@400;700&family=Lilita+One&display=swap">
+<style>
+/* Layout: one reading column like a picture book's grown-ups page; phases as chapters, each step a tick-box. */
+:root {
+  --bg: #FFF6E6; --panel: #FBEBD0; --ink: #2B211A; --soft: #6B5B4B; --line: rgba(43,33,26,.16);
+  --mint: #3F8468; --coral: #C85A40; --gold: #E2AE48; --chip: #FFFFFF;
+  --story: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Andika", "Trebuchet MS", system-ui, sans-serif;
+  --display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1F2438; --panel: #2A3150; --ink: #FFF1D6; --soft: #C9BFAE; --line: rgba(255,241,214,.16);
+  --mint: #7CC6A6; --coral: #F08A6C; --gold: #F2C46A; --chip: #343C5E; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1F2438; --panel: #2A3150; --ink: #FFF1D6; --soft: #C9BFAE; --line: rgba(255,241,214,.16);
+  --mint: #7CC6A6; --coral: #F08A6C; --gold: #F2C46A; --chip: #343C5E; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.6;
+  padding-block: 32px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--story); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; font-variation-settings: "SOFT" 100; }
+h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.2rem); }
+h2 { font-size: 1.7rem; margin-top: 6px; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+.eyebrow { font-family: var(--display); color: var(--coral); letter-spacing: .04em; font-size: .95rem; margin: 0; }
+.lede { font-family: var(--story); font-size: 1.2rem; color: var(--soft); margin: 14px 0 0; }
+code { font-size: .88em; background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+a { color: var(--mint); }
+.progress { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding: 12px 0; margin-top: 22px; border-bottom: 1px solid var(--line); }
+.bar { height: 10px; background: var(--panel); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.bar i { display: block; height: 100%; width: 0; background: var(--mint); border-radius: 999px; transition: width .3s; }
+.progress p { margin: 6px 0 0; font-size: .9rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.decided { margin-top: 26px; background: var(--panel); border-radius: 16px; padding: 18px 20px; }
+.decided ul { margin: 10px 0 0; padding-left: 20px; }
+.decided li { margin: 4px 0; }
+section.phase { margin-top: 46px; }
+.when { font-family: var(--display); font-size: .85rem; letter-spacing: .04em; color: var(--ink); background: var(--gold); padding: 3px 10px; border-radius: 999px; display: inline-block; }
+.phase > p.why { color: var(--soft); margin: 8px 0 14px; }
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 14px 14px 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--bg) 70%, var(--panel)); min-width: 0; }
+ol.steps li.done { opacity: .62; }
+ol.steps li.done h3 { text-decoration: line-through; text-decoration-thickness: 2px; }
+input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--mint); cursor: pointer; }
+.step-body { min-width: 0; }
+.step-body p { margin: 4px 0 0; }
+.who { font-size: .8rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; margin-left: 6px; }
+.dont { margin-top: 46px; border: 2px dashed var(--coral); border-radius: 16px; padding: 16px 20px; }
+.dont ul { margin: 8px 0 0; padding-left: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tbl { overflow-x: auto; margin-top: 10px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); font-weight: 400; color: var(--coral); letter-spacing: .03em; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Brightbyte Books</p>
+  <h1>Launch and growth playbook</h1>
+  <p class="lede">How the Pip and Remi series goes from files on your computer to a brand people find, follow and buy from. Tick steps off as you go; your ticks stay in this browser.</p>
+
+  <div class="progress" aria-live="polite"><div class="bar"><i id="barFill"></i></div><p id="barText">0 of 0 steps done</p></div>
+
+  <div class="decided">
+    <h3>Already decided (keep these the same on every book, forever)</h3>
+    <ul>
+      <li><b>Author:</b> Brightbyte Books. <b>Series:</b> Pip and Remi. <b>Subtitle:</b> A Pip and Remi Story.</li>
+      <li><b>Ages:</b> 3 to 7 on the cover, the listing and the website.</li>
+      <li><b>ISBN:</b> Amazon's free one. Amazon shows "Independently published" as the publisher; the brand shows through the author name, the series and the cover.</li>
+      <li><b>Home base:</b> brightbytestudio.com. Every bio links there, not straight to Amazon, so people can join Pip's Mail Club.</li>
+    </ul>
+  </div>
+
+  <section class="phase">
+    <span class="when">Week 0 · before anyone can buy</span>
+    <h2>Publish book one (paperback)</h2>
+    <p class="why">Everything you paste is in <code>books/remi-and-the-ai-bot-picture-1118-1155/kdp_packet.md</code> (or the Studio's "KDP listing text" button).</p>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-kdp-account" aria-label="done"><div class="step-body"><h3>Finish the KDP account <span class="who">you</span></h3><p>kdp.amazon.com → Your Account: bank account and tax interview. Amazon won't publish without both.</p></div></li>
+      <li><input type="checkbox" id="s-paperback" aria-label="done"><div class="step-body"><h3>Create the paperback <span class="who">you</span></h3><p>+ Create → Paperback. Paste sections 1 to 9 of the packet: series <b>Pip and Remi</b> #1, reading age 3 to 7, 3 categories, 7 keywords, AI disclosure (text and images: AI-generated), free KDP ISBN, premium color, 8.5 x 8.5, bleed yes. Upload <code>interior.pdf</code> and <code>cover.pdf</code>.</p></div></li>
+      <li><input type="checkbox" id="s-previewer" aria-label="done"><div class="step-body"><h3>Check every page in the Previewer <span class="who">you</span></h3><p>Look for anything near the edges and any text that's hard to read.</p></div></li>
+      <li><input type="checkbox" id="s-proof" aria-label="done"><div class="step-body"><h3>Order a proof copy, then hold it <span class="who">you</span></h3><p>Colors, page order, the spine, how the words read aloud. Fix anything with a Studio revise run before you press Publish.</p></div></li>
+      <li><input type="checkbox" id="s-publish" aria-label="done"><div class="step-body"><h3>Price $12.99 and publish <span class="who">you</span></h3><p>At $9.99 or more Amazon pays 60% before printing; this leaves about $4 a copy. Review takes up to 72 hours.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="phase">
+    <span class="when">Week 1 · the day it goes live</span>
+    <h2>Make the Amazon page whole</h2>
+    <p class="why">A book with two formats, a filled-in author page and A+ images looks like a real publisher's book.</p>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-site-link" aria-label="done"><div class="step-body"><h3>Put the Amazon link on the website <span class="who">you + Claude</span></h3><p>Paste the book's Amazon link into <code>website/assets/js/config.js</code> and save a version and push. The shelf button changes from "Coming soon" to "Buy on Amazon".</p></div></li>
+      <li><input type="checkbox" id="s-ebook" aria-label="done"><div class="step-body"><h3>Add the Kindle eBook <span class="who">you</span></h3><p>Packet section 10. Kindle Create → fixed layout → import <code>ebook/ebook.pdf</code>; cover <code>ebook/cover.jpg</code>; $3.99, 70%; KDP Select for the first 90 days (Kindle Unlimited readers).</p></div></li>
+      <li><input type="checkbox" id="s-aplus" aria-label="done"><div class="step-body"><h3>Add A+ Content <span class="who">you</span></h3><p>KDP → Marketing → A+ Content Manager. Images in <code>marketing/aplus/</code>, words in <code>aplus_copy.md</code>. Use the same layout for every future book so the series looks like one shelf.</p></div></li>
+      <li><input type="checkbox" id="s-author" aria-label="done"><div class="step-body"><h3>Claim the Amazon author page <span class="who">you</span></h3><p>author.amazon.com: claim "Brightbyte Books", add the bio from <code>marketing/author_central_bio.md</code> and the logo. Readers can then Follow, and Amazon tells them about the next book.</p></div></li>
+      <li><input type="checkbox" id="s-series" aria-label="done"><div class="step-body"><h3>Check the series page <span class="who">you</span></h3><p>On Amazon, the "Pip and Remi" series link should show book one. If it doesn't after a few days, ask KDP support to link it.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="phase">
+    <span class="when">Weeks 1 to 4 · launch</span>
+    <h2>Tell the right people, honestly</h2>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-handles" aria-label="done"><div class="step-body"><h3>Claim the same handle everywhere <span class="who">you</span></h3><p>Instagram, TikTok, Pinterest, YouTube, Facebook. Pictures, banners, bios and the pinned post are ready in <code>brand/social/</code> (see its README).</p></div></li>
+      <li><input type="checkbox" id="s-mail-launch" aria-label="done"><div class="step-body"><h3>Tell Pip's Mail Club <span class="who">Claude drafts, you send</span></h3><p>A short letter: the book is out, here's the say-along line, here's the link. Ask Claude to make it a Resend draft.</p></div></li>
+      <li><input type="checkbox" id="s-reviews" aria-label="done"><div class="step-body"><h3>Ask 5 to 10 people for honest reviews <span class="who">you</span></h3><p>Teachers, librarians, parent friends who aren't close family. Templates in <code>marketing/review_outreach.md</code>. Free reviewer copy is fine; anything in return, or asking for good reviews only, isn't.</p></div></li>
+      <li><input type="checkbox" id="s-tpt" aria-label="done"><div class="step-body"><h3>Open a free Teachers Pay Teachers store <span class="who">you</span></h3><p>List the classroom sheet as a free resource. Text is in <code>brand/social/README.md</code>, section 6.</p></div></li>
+      <li><input type="checkbox" id="s-pinterest" aria-label="done"><div class="step-body"><h3>Set up the four Pinterest boards <span class="who">you</span></h3><p>Covers in <code>brand/social/</code>. Pin the printables and the "Which machine is it?" images, all linking to the website.</p></div></li>
+      <li><input type="checkbox" id="s-library" aria-label="done"><div class="step-body"><h3>Give one copy to your local library and one to a kindergarten teacher <span class="who">you</span></h3><p>Ask the librarian if they'd host a story time. Real readers, real reviews, real word of mouth.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="phase">
+    <span class="when">After about 10 reviews, or day 30</span>
+    <h2>Turn on a small, capped ad</h2>
+    <p class="why">Ads convert much better once a book has reviews. Keep it small and measured.</p>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-ads-auto" aria-label="done"><div class="step-body"><h3>Automatic campaign, $5 a day, 14 days <span class="who">you</span></h3><p>KDP → Marketing → Amazon Ads. Paperback only. That's about $70 for the test. Keywords to watch are in <code>marketing/amazon_ads_keywords.md</code>.</p></div></li>
+      <li><input type="checkbox" id="s-ads-review" aria-label="done"><div class="step-body"><h3>Day 14: keep what sold, cut the rest <span class="who">you + Claude</span></h3><p>Move search terms that sold into a manual exact-match campaign; add the ones that only cost money as negatives. If nothing sold, pause and fix the page (cover, reviews, A+) before spending more.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="phase">
+    <span class="when">Every week and every month</span>
+    <h2>The rhythm that builds the brand</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>When</th><th>What</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>"Which machine is it?" post (speaker, robot vacuum, tablet, router, birds at the window)</td><td>you post</td></tr>
+        <tr><td>Wednesday</td><td>Printable Wednesday: a free page, link in bio (grows the Mail Club)</td><td>you post</td></tr>
+        <tr><td>Friday</td><td>From the books: a page and its say-along line</td><td>you post</td></tr>
+        <tr><td>The 20th</td><td>Autopilot makes next month's goodies and the Resend draft</td><td>automatic</td></tr>
+        <tr><td>The 1st</td><td>Read the draft, send yourself a test, press Send; post "Pip's letter is out"</td><td>you</td></tr>
+        <tr><td>Monthly</td><td>Check KDP Reports, Mail Club sign-ups in Resend, and ad spend</td><td>you + Claude</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="phase">
+    <span class="when">Months 2 to 6</span>
+    <h2>Grow the series</h2>
+    <p class="why">A series sells itself: every new book sends readers back to book one, and Amazon shows the whole series on each book's page.</p>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-book2" aria-label="done"><div class="step-body"><h3>Publish book two within 2 to 3 months <span class="who">the team + you</span></h3><p>Same author, same series name, number 2. Pick it from the Studio's concept cards by how clearly a five-year-old would learn it.</p></div></li>
+      <li><input type="checkbox" id="s-shelf" aria-label="done"><div class="step-body"><h3>Add each new book to the website shelf <span class="who">Claude</span></h3><p>Cover, look-inside pages, Amazon link, and one more item in the book list Google reads.</p></div></li>
+      <li><input type="checkbox" id="s-readaloud" aria-label="done"><div class="step-body"><h3>Post a read-aloud of book one on YouTube <span class="who">you</span></h3><p>Grown-up voice, pages on screen. Parents and teachers search for read-alouds; it sends them to the books.</p></div></li>
+      <li><input type="checkbox" id="s-coloring" aria-label="done"><div class="step-body"><h3>Publish the full coloring book <span class="who">the team + you</span></h3><p>A second kind of product in the same world, for all ages, priced as a gift.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="phase">
+    <span class="when">Later, when money allows</span>
+    <h2>Bigger moves</h2>
+    <ol class="steps">
+      <li><input type="checkbox" id="s-isbn" aria-label="done"><div class="step-body"><h3>Buy your own ISBNs <span class="who">you</span></h3><p>A Bowker 10-pack puts "Brightbyte Books" on the listing as the publisher. Use them on new editions; the free one stays with the first paperback.</p></div></li>
+      <li><input type="checkbox" id="s-ingram" aria-label="done"><div class="step-body"><h3>IngramSpark for libraries, schools and hardcovers <span class="who">you</span></h3><p>Amazon won't print hardcovers under 75 pages; IngramSpark reaches libraries and bookstores. Needs your own ISBNs.</p></div></li>
+      <li><input type="checkbox" id="s-tm" aria-label="done"><div class="step-body"><h3>Trademark "Brightbyte Books" and "Pip and Remi" <span class="who">you</span></h3><p>Once the series has a few books and a following.</p></div></li>
+    </ol>
+  </section>
+
+  <div class="dont">
+    <h3>Never</h3>
+    <ul>
+      <li>Pay for reviews, swap reviews, or ask family to review.</li>
+      <li>Change the author name or the series name on a later book.</li>
+      <li>Collect children's emails or ask kids to comment, follow or share.</li>
+      <li>Start ads before the book has reviews, or let an ad run without a daily cap.</li>
+      <li>Link bios straight to Amazon instead of the website.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = "bb-playbook-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ol.steps input[type=checkbox]"));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (b) { b.closest("li").classList.toggle("done", b.checked); if (b.checked) done++; });
+    document.getElementById("barFill").style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
+    document.getElementById("barText").textContent = done + " of " + boxes.length + " steps done";
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>

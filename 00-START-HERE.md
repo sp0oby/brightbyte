@@ -41,6 +41,15 @@ AI spend uses the Anthropic API key in `.env`.
 
 ---
 
+## Launch and growth
+- **The playbook:** `docs/launch-playbook.html`: every step from publishing to growing the series,
+  as a tick-off list (also published as a private page in your Claude artifacts).
+- **Brand social kit:** `brand/social/`: profile picture, banners, Pinterest board covers, "Which
+  machine is it?" post images, and `README.md` with bios, the pinned post, the weekly rhythm and the
+  Teachers Pay Teachers listing. Rebuild the images: `.venv\Scripts\python.exe tools\make_social_kit.py`
+- **Kindle eBook:** `tools/build_ebook.py books/<book>` (see SETUP.md, step 8).
+- **Brand rules:** author Brightbyte Books · series Pip and Remi · ages 3 to 7 · free KDP ISBN.
+
 ## The marketing kit (per book, in `books/<book>/marketing/`)
 | Piece | Where it goes | Your step |
 |---|---|---|
@@ -51,7 +60,7 @@ AI spend uses the Anthropic API key in `.env`.
 | **Teacher activity sheet** (PDF) | Homeschool groups, Teachers Pay Teachers, schools | Share free, mention the book |
 | **Reviewer copy** (watermarked PDF) + `review_outreach.md` | Teachers, librarians, advance-reader services | Send the emails. Ask for honest reviews only, never paid, swapped or from close family |
 | **Ads keywords** (`ads_keywords.md`) | KDP → Marketing → Amazon Ads | Start an automatic campaign at $5–10/day; after 14 days move winners to manual |
-| **Author Central bio** (`brand/marketing/author_central.md` + logo) | author.amazon.com | Claim your book, paste the bio (needs a live book) |
+| **Author Central bio** (`marketing/author_central_bio.md` + logo) | author.amazon.com | Claim your book, paste the bio (needs a live book) |
 
 The agents never post, upload, email or start ads. Those are always your steps.
 

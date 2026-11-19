@@ -20,7 +20,10 @@ Double-click **`Brightbyte Studio.bat`** → http://127.0.0.1:8787. See `00-STAR
    every field: title, subtitle, series, description, 7 keywords, categories, reading ages, price.
 3. **Details tab:** paste from the listing. **AI-generated content: Yes.** Images: AI-generated.
    Text: AI-generated. (The agents write and draw; both are reviewed by you.)
-4. **Content tab:** free KDP ISBN. Then:
+   **Brand rules, same on every book forever:** author **Brightbyte Books**, series **Pip and Remi**
+   (Amazon builds the series page from this exact text), reading age **3 to 7**, 3 categories.
+4. **Content tab:** free KDP ISBN (Amazon then shows "Independently published" as the publisher;
+   that's expected). Then:
    - Coloring book: Black & white, white paper, **8.5 × 11**, **No bleed**.
    - Picture book: **Premium color**, white paper, **8.5 × 8.5**, **Bleed: Yes**.
    - Manuscript = `interior.pdf`. Cover = "Upload a cover you already have" → `cover.pdf`.
@@ -28,6 +31,11 @@ Double-click **`Brightbyte Studio.bat`** → http://127.0.0.1:8787. See `00-STAR
 5. **Pricing:** KDP shows print cost and royalty as you type.
 6. **Order a proof copy** before publishing. Holding the real book catches what screens don't.
 7. **Publish.** Amazon reviews it within about 72 hours.
+8. **Kindle eBook** (picture books, after the paperback is live):
+   `.venv\Scripts\python.exe tools\build_ebook.py books\<book>` makes `ebook/ebook.pdf` and `ebook/cover.jpg`; then follow the
+   "Kindle eBook" section of the book's listing packet (Amazon's free Kindle Create, $3.99, 70%).
+9. **Everything after launch** (author page, A+ Content, reviews, social, ads, the monthly rhythm):
+   the launch playbook, `docs/launch-playbook.html` (also published as a page you can tick off).
 
 ---
 

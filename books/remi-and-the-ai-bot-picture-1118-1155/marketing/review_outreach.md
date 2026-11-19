@@ -56,7 +56,7 @@ Thank you for your time,
 
 Hi [Name],
 
-I'm a self-publisher (Brightbyte Books). Remi and the AI Bot is a picture book for ages 4 to 8:
+I'm a self-publisher (Brightbyte Books). Remi and the AI Bot is a picture book for ages 3 to 7:
 Remi's grandma has an AI helper named Pip, who names birds from their songs until a mockingbird
 fools him. The back of the book has a short page for grown-ups, three questions, a game and two
 coloring pages.
@@ -93,7 +93,7 @@ These sites ask for a short listing for readers. Check each site's current rules
 yourself before you sign up, and don't set any condition on the review.
 
 **Title:** Remi and the AI Bot (A Pip and Remi Story)
-**Genre:** Children's picture book, ages 4 to 8
+**Genre:** Children's picture book, ages 3 to 7
 **Listing text:**
 
 Pip is the little AI robot by Grandma's kitchen window. He names every bird that sings, with his eyes

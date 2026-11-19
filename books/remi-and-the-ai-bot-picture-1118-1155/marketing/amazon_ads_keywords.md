@@ -6,7 +6,7 @@ they change.
 
 ## Who we are talking to
 
-Parents, grandparents and teachers shopping for a picture book for ages 4 to 8. Three doors in:
+Parents, grandparents and teachers shopping for a picture book for ages 3 to 7. Three doors in:
 AI (they want to explain it to a kid), birds, and a story about a boy at Grandma's.
 The book is about both AI and backyard birds, so it should show up in both kinds of search.
 
@@ -35,7 +35,7 @@ need every plural.
 **Core book terms**
 - picture book about AI for kids
 - AI picture book for kids
-- robot picture book ages 4-8
+- robot picture book ages 3-7
 - robot story for kids
 - AI books for kindergarten
 - AI book for 5 year old
@@ -47,7 +47,7 @@ need every plural.
 - explain AI to kids
 - what is AI for kids book
 - teaching kids about artificial intelligence
-- AI for kids ages 4-8
+- AI for kids ages 3-7
 - book about robots learning
 - critical thinking book for kindergarten
 - kids book about checking facts

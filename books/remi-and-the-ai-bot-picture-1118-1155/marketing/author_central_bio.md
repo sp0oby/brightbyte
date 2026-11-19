@@ -14,7 +14,7 @@ person.
 
 ## Shorter bio (about 40 words, if a site wants less)
 
-Brightbyte Books makes picture books about AI for ages 4 to 8. In the Pip and Remi series, a small
+Brightbyte Books makes picture books about AI for ages 3 to 7. In the Pip and Remi series, a small
 honest robot and a boy find out how AI learns, why it guesses and gets things wrong, and why people
 check.
 
@@ -26,7 +26,7 @@ one ordinary place, like Grandma's kitchen, with one real idea about AI. The big
 one is "Pip guesses. People check." Every book ends with a page for grown-ups, three questions to
 ask, a game to play together and two pages to color.
 
-**Book 1:** Remi and the AI Bot (A Pip and Remi Story), ages 4 to 8.
+**Book 1:** Remi and the AI Bot (A Pip and Remi Story), ages 3 to 7.
 
 ## Suggested photo
 

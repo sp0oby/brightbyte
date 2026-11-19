@@ -12,12 +12,12 @@ subtitle and reading age below match the cover exactly; don't retype them, paste
 | Language | English |
 | Book title | Remi and the AI Bot |
 | Subtitle | A Pip and Remi Story |
-| Series name | Pip and Remi |
+| Series name | Pip and Remi (type it EXACTLY like this on every book, forever: Amazon builds the series page from it) |
 | Series number | 1 |
 | Edition number | leave blank |
 | Author (primary) | Brightbyte Books |
 | Contributors | none |
-| Publisher (shown on the listing / imprint) | Brightbyte Books |
+| Publisher / imprint | Nothing to type. With the free KDP ISBN, Amazon shows "Independently published". The brand still shows through the author name, the series and the cover. |
 
 ## 2. Description (127 words, paste as plain text)
 
@@ -40,15 +40,15 @@ I own the copyright and I hold the necessary publishing rights.
 | KDP field | Answer |
 |---|---|
 | Sexually explicit images or title | No |
-| Reading age, minimum | 4 |
-| Reading age, maximum | 8 |
-| Matches the cover | "Ages 4 to 8" |
-| Grade range (for retailer listings, if asked) | Preschool to Grade 3 |
+| Reading age, minimum | 3 |
+| Reading age, maximum | 7 |
+| Matches the cover | "Ages 3 to 7" |
+| Grade range (for retailer listings, if asked) | Preschool to Grade 2 |
 
 ## 5. Keywords (7 boxes, one phrase per box)
 
 1. AI picture book for kids
-2. robot story for kids ages 4-8
+2. robot story for kids ages 3-7
 3. how artificial intelligence works for children
 4. bird watching book for kids
 5. mockingbird copycat bird story
@@ -72,7 +72,7 @@ If KDP's picker only offers two, take 1 and 2.
 
 | KDP field | Choose |
 |---|---|
-| ISBN | Get a free KDP ISBN |
+| ISBN | Get a free KDP ISBN (Amazon-only; it stays with this paperback for good) |
 | Ink and paper type | Premium color, white paper |
 | Trim size | 8.5 x 8.5 in (21.59 x 21.59 cm) |
 | Bleed settings | Bleed (PDF only) = YES |
@@ -85,7 +85,7 @@ If KDP's picker only offers two, take 1 and 2.
 **$12.99 USD** (set other marketplaces from it with KDP's auto-convert).
 
 Reasoning: square full-color picture books sell at $11.99 to $14.99, and at about 28 to 32 premium
-color pages $12.99 leaves roughly $4.50 to $5 royalty per copy at 60%; check the exact figure in
+color pages $12.99 leaves roughly $4 royalty per copy at 60% after printing (about $3 to $4); check the exact figure in
 KDP's royalty calculator once the interior is uploaded.
 
 ## 9. AI-content disclosure
@@ -113,3 +113,24 @@ buyers.
   interior and cover are built; it checks this packet against the cover.
 - Order a proof copy first and check the colours and the trim on a real printed page.
 - Bank account and tax interview must be finished in Your Account.
+
+---
+
+## 10. Kindle eBook (second format, same Amazon page)
+
+Make it after the paperback is live, so Amazon links the two formats on one page.
+
+| KDP field | Do this |
+|---|---|
+| Create | KDP → **+ Create** → **Kindle eBook** |
+| Title, subtitle, series, author, description, keywords, categories, reading age | Exactly the same as the paperback (copy from sections 1–6). Series: **Pip and Remi**, number 1 |
+| ISBN | None needed (Amazon gives eBooks their own ID) |
+| Make the file | Install Amazon's free **Kindle Create** → **New project** → **Comics / Kids' / fixed layout** (the wording may differ) → import `ebook/ebook.pdf` → **Publish** → it saves a `.kpf` file |
+| Manuscript | upload the `.kpf` |
+| Cover | upload `ebook/cover.jpg` (2560 x 2560) |
+| Preview | open the Kindle Previewer and flip through every page on the "tablet" view |
+| KDP Select | **Yes** for the first 90 days: the book joins Kindle Unlimited (families read free; you're paid per page read). You can leave after 90 days. |
+| Price | **$3.99**, **70% royalty** |
+| Delivery fee | Amazon charges about $0.15 per MB on 70% eBooks. `ebook.pdf` is about 4.5 MB, so roughly $0.70 a sale: you keep about $2. If the Kindle file comes out much bigger, tell Claude and it will shrink the pages. |
+
+Rebuild the eBook files any time the book changes: `.venv\Scripts\python.exe tools\build_ebook.py books\remi-and-the-ai-bot-picture-1118-1155`

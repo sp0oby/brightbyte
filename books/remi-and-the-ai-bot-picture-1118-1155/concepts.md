@@ -5,7 +5,7 @@ The first book in the series. In every version Remi meets Pip for the first time
 ---
 
 ## Concept 1: Remi and the AI Bot
-*A Pip and Remi Story* · ages 4-8 · **recommended**
+*A Pip and Remi Story* · ages 3-7 · **recommended**
 
 **The hook:** Remi is sure his new robot friend is magic, until a mockingbird fools Pip and Remi works out what really happened by looking out the window.
 
@@ -39,7 +39,7 @@ The first book in the series. In every version Remi meets Pip for the first time
 ---
 
 ## Concept 3: Remi and the AI Bot Build Something New
-*A Pip and Remi Story* · ages 4-8
+*A Pip and Remi Story* · ages 3-7
 
 **The hook:** Remi asks the new robot for the best idea ever, and Pip's ideas turn out to be the ones everybody has already had.
 

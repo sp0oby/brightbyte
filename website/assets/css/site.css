@@ -360,6 +360,7 @@ h1, h2, h3 { font-family: var(--story); font-weight: 400; line-height: 1.12; mar
   .bubble--meet { left: 48%; top: 22%; }
   .scene--house .scene__pin { padding-left: 0; padding-right: 0; }
   .scene--house .beats { padding: 0 var(--gutter); }
+  .js .scene--house .beat { left: var(--gutter); right: var(--gutter); }  /* absolute beats ignore padding */
   .house { margin-top: 1.5rem; }
   .house__frame { max-height: none; border-radius: 0; border-left: 0; border-right: 0; }
   .house-pip { height: 58%; left: 2%; bottom: -34%; }
@@ -369,7 +370,7 @@ h1, h2, h3 { font-family: var(--story); font-weight: 400; line-height: 1.12; mar
   .refrain__pip, .refrain__remi { width: 130px; justify-self: center; }
   .contents li { flex-wrap: wrap; }
   .contents__dots { display: none; }
-  .contents__why { flex-basis: 100%; text-align: left; padding-left: calc(1.4em + 10px); }
+  .contents__why { flex-basis: 100%; max-width: none; text-align: left; padding-left: calc(1.4em + 10px); }
   .shelf__book, .club__inner { grid-template-columns: 1fr; }
   .book3d { width: min(420px, 90%); margin: 0 auto; }
   .club__pip { width: 210px; }

@@ -788,7 +788,9 @@ the email (they are not subscribers). On a fix request, change only what's named
    BRAND RULES for every listing (they build the series and author pages; never vary them):
    - Author: exactly "Brightbyte Books". Series name: exactly "Pip and Remi" for picture books
      (number = book.json "series_number"; if missing, count the published Pip and Remi books in
-     books/*/book.json). Subtitle "A Pip and Remi Story".
+     books/*/book.json). Subtitle "A Pip and Remi Story". KDP series setup: "Main content",
+     ordered. The series and its description already exist after book 1 (brand/series.md); for
+     later books just say "Add to the existing series Pip and Remi", don't write a new description.
    - Picture books: reading age 3 to 7 (book.json "ages" says "Ages 3 to 7"), grade Preschool to 2.
    - ISBN: the free KDP ISBN (the owner isn't buying ISBNs). Say plainly that Amazon then shows
      "Independently published" as the publisher; don't promise a "Brightbyte Books" imprint.

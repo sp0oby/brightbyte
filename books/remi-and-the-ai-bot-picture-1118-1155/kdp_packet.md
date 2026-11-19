@@ -14,10 +14,21 @@ subtitle and reading age below match the cover exactly; don't retype them, paste
 | Subtitle | A Pip and Remi Story |
 | Series name | Pip and Remi (type it EXACTLY like this on every book, forever: Amazon builds the series page from it) |
 | Series number | 1 |
+| Series setup (book 1 only) | **Main content**, a new series, **Ordered**, this book = 1. Series description: paste the text below (also kept in `brand/series.md`). |
 | Edition number | leave blank |
 | Author (primary) | Brightbyte Books |
 | Contributors | none |
 | Publisher / imprint | Nothing to type. With the free KDP ISBN, Amazon shows "Independently published". The brand still shows through the author name, the series and the cover. |
+
+### Series description (Amazon's series page; entered once, with this first book)
+
+Kids today grow up talking to speakers, watching robot vacuums and asking tablets questions. The Pip and Remi books help them understand what those machines are actually doing, in words a five-year-old can say back to you at dinner.
+
+Remi asks a lot of questions. Pip is a little AI robot who doesn't know everything. When he isn't sure, he says, "Let's find out." Each book takes one machine kids really see at home and one big idea about it: AI learns from lots of examples. It makes guesses. Guesses can be wrong, so people check.
+
+The goal isn't to make kids afraid of technology or amazed by it. It's to make them curious and a little bit careful: to ask how it knows, and to look for themselves.
+
+At the back of every book: a page for grown-ups explaining the idea, questions to ask, a game to play together and pages to color. For ages 3 to 7.
 
 ## 2. Description (127 words, paste as plain text)
 

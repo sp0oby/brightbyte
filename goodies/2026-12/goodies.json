@@ -1,0 +1,32 @@
+{
+  "month": "2026-12",
+  "theme": "Snow or No Snow?",
+  "big_idea": "The app sorts pictures. You check.",
+  "coloring": {
+    "image": "coloring.png",
+    "title": "Pip Sorts, Remi Checks",
+    "pip_line": "I put the fluffy sheep in the snow box. Remi checked and caught my mix-up.",
+    "job_id": "15485114-8c8f-4221-89e3-4128cbaa0364"
+  },
+  "activity": {
+    "title": "Snow or No Snow?",
+    "for_grownups": "Photo apps on phones and tablets sort pictures by what they see, like snow, beaches or pets, because they learned from lots of example pictures. They still mix things up, like a white sheep and a snowy hill. In this game, your child sorts pictures, then checks the grown-up 'photo app' and fixes its mistake.",
+    "you_need": "6 to 8 paper squares, crayons or pencils, two bowls or small boxes",
+    "steps": [
+      "Draw 6 small pictures on paper squares: some snowy, some sunny.",
+      "Set out two boxes: one for snow, one for no snow.",
+      "You sort first. Count how many land in each box.",
+      "Now the grown-up is the photo app and sorts them again.",
+      "The app puts one picture in the wrong box. Can you find it and move it?",
+      "Now draw a tricky one, like a white sheep, that could fool the app."
+    ],
+    "box_label": "Draw a picture that could fool the app"
+  },
+  "letter": "Dear friends,\nIt snowed at Remi's house this week. His mom's phone made a little album all by itself: snow pictures, all together.\nSo Remi and I played photo app. I sorted five pictures. Four were right. The fifth was a fluffy white sheep, and I put it with the snow.\nRemi laughed and moved it. \"Snow doesn't say baa,\" he said. \"The app sorts pictures. You check.\"\nYour turn. Can you catch the app's mix-up?",
+  "email": {
+    "subject": "Snow or No Snow? December's free printable pack",
+    "preview_text": "A coloring page, a letter from Pip, and a sorting game about photo apps.",
+    "body_md": "Hello,\n\nDecember's pack from Pip's Mail Club is ready: {{PACK_URL}}\n\nInside: a letter from Pip, a winter coloring page of Pip and Remi sorting photos, and a game called Snow or No Snow? Your child sorts drawings into two boxes, then checks your \"photo app\" and catches its mix-up.\n\nThe real thing: photo apps on phones sort pictures by what they see, because they learned from lots of example pictures. They still make mistakes, like filing a white sheep with the snow. So a person checks.\n\nPrint as many copies as you like, for home or for class.\n\nWarmly,\nPip and the Brightbyte team\n\nP.S. Forwarding this to another parent or teacher is welcome. Sign-ups are for grown-ups only."
+  },
+  "web_path": "club/2026-12-dee47063/goodies_pack.pdf"
+}

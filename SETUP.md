@@ -102,7 +102,8 @@ slightly as Resend updates its site. Never paste keys into chat; they go only wh
    until the pack link is live, and puts the letter in Resend as a **draft**. A Windows notice says
    "Pip's letter is ready". **You:** open the draft in Resend (the Studio's Mail Club card links to it),
    send yourself a test, then press **Send** or schedule it for the 1st. The team never sends.
-   - Your computer must be on and you logged in; if it was off on the 20th, it runs when you're back.
+   - Your computer must be on and you signed in. If it was off, or nobody was signed in on the 20th, it
+     catches up 3 minutes after you next sign in (from the 20th to the 9th; it stays quiet otherwise).
    - Log: `goodies\_automation.log`. Status shows on the Studio's Mail Club card.
    - Run it now by hand: Task Scheduler → **Brightbyte Mail Club** → Run, or
      `.venv\Scripts\python.exe tools\monthly_club.py`
@@ -111,7 +112,9 @@ slightly as Resend updates its site. Never paste keys into chat; they go only wh
      **✉ Email draft → Make the draft in Resend** yourself.
 
 ## Social autopilot on Buffer (you do this part, once, about 30 minutes)
-Every Saturday at 10:00 Windows runs **Brightbyte Social Posts**: the team plans next week's three
+Every Saturday at 10:00 Windows runs **Brightbyte Social Posts** (missed it because the PC was off or
+nobody was signed in? It catches up 3 minutes after the next sign-in, and stays quiet when next week
+is already in Buffer): the team plans next week's three
 posts, renders two animated videos plus a carousel and pins from art we own (no Higgsfield credits,
 about $2 to $3 of AI time), publishes the media on the website, and schedules 8 posts in Buffer at
 7:30 pm Eastern (Mon, Wed, Fri, plus a video from the library on Tue and Sat). Nothing goes out before its time, and you can edit or delete any

@@ -121,9 +121,18 @@ def wait_live(url, minutes=12):
 
 
 def main(argv):
+    # --scheduled = started by Windows (on the 20th, or at sign-in to catch up a missed 20th).
+    # Between the 10th and the 19th there's nothing to catch up (the 20th hasn't come yet), so stay quiet.
+    scheduled = "--scheduled" in argv
+    if scheduled and "--month" not in argv and 10 <= datetime.date.today().day < 20:
+        return
     month = argv[argv.index("--month") + 1] if "--month" in argv else next_month()
     skip_make, no_push, no_draft = "--skip-make" in argv, "--no-push" in argv, "--no-draft" in argv
     d = GOODIES / month
+    g_done = d / "goodies.json"
+    if scheduled and (d / "goodies_pack.pdf").exists() and g_done.exists() and \
+            json.loads(g_done.read_text(encoding="utf-8-sig")).get("resend_broadcast_id"):
+        return                                          # this month is already done: no log, no pop-up
     log(f"=== Pip's Mail Club: {month} ===")
     save_status(month=month, state="running", message="Making the goodies…")
 

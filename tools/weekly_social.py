@@ -54,6 +54,19 @@ def main(argv):
     week, monday = book_team.next_week()
     skip_make, no_push, no_queue = "--skip-make" in argv, "--no-push" in argv, "--no-queue" in argv
     wd = SOCIAL / week
+    # --scheduled = started by Windows (Saturday 10:00, or at sign-in to catch up a missed Saturday).
+    # If next week is already rendered and every post is in Buffer, there's nothing to do: stay quiet.
+    if "--scheduled" in argv and (wd / "out" / "manifest.json").exists() and (wd / "buffer.json").exists():
+        import buffer_queue as bq  # noqa: E402
+        import library_episode  # noqa: E402
+        library_episode.add(wd)
+        site = json.loads((ROOT / "brand" / "site.json").read_text(encoding="utf-8-sig"))
+        jobs = bq.plan(json.loads((wd / "week.json").read_text(encoding="utf-8-sig")),
+                       json.loads((wd / "out" / "manifest.json").read_text(encoding="utf-8-sig")),
+                       "https://x", site.get("social", {}), site.get("url", "").rstrip("/"))
+        done = json.loads((wd / "buffer.json").read_text(encoding="utf-8"))
+        if all(label in done for _, label, _ in jobs):
+            return
     log(f"=== Social posts for {week} (Monday {monday}) ===")
     save_status(week=week, state="running", message="Planning and rendering next week's posts…")
 

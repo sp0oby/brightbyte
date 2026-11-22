@@ -43,8 +43,12 @@ The longer version, with the reasons, is `docs/launch-playbook.html`.
       kids' book accounts. The autopilot posts but never replies. Never ask kids to comment.
 - [ ] **After about 4 weeks**: ask Claude for a check-in (Buffer post stats, Mail Club sign-ups,
       KDP sales) and post more of what brought people to the website.
-- [ ] **By late January 2027**: the 19 library videos (Tue and Sat) run out. Make a new batch
-      (needs Higgsfield credits); the Mon/Wed/Fri posts keep going without credits.
+- [ ] **Decide in early January 2027**: the 19 library videos (Tue and Sat) run out in late January.
+      Options, in Higgsfield credits a month: free book-page videos from each new book (0),
+      one new episode a week plus a book-page video (~75), two new episodes a week (~150; an
+      episode is ~18 credits). Budget context: one book a month is ~40 to 55 credits all in
+      (book ~25-35, marketing kit ~11-17, Mail Club ~1-2, Mon/Wed/Fri social 0), and the owner
+      keeps 250 to 300 a month for a separate YouTube project.
 
 ## Later
 - [ ] **YouTube Shorts** as a 4th autopilot channel (the videos already fit; Buffer's free plan has 3

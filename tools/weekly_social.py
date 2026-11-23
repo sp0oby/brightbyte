@@ -6,6 +6,9 @@
     ... --no-queue      don't send anything to Buffer
 
 Windows Task Scheduler runs it every Saturday (see SETUP.md). Steps:
+  0. Reads what's working in the niche (tools/trend_scan.py: YouTube outliers in kids' learning,
+     read-alouds, kids' tech, teachers) and how our own posts did (tools/social_results.py: Buffer
+     numbers); both go into the team's brief.
   1. The agent team plans and renders next week (book_team.py --social): 3 posts, 2 animated
      videos, a carousel, pins. Skipped if that week is already rendered. Then the Tuesday and
      Saturday posts are added: the next approved videos from the library (tools/library_episode.py).
@@ -74,6 +77,12 @@ def main(argv):
     if (wd / "out" / "manifest.json").exists() or skip_make:
         log("week already rendered; skipping the agent run")
     else:
+        # what's working in the niche, and how our own posts did: the team plans from both
+        for tool in ("trend_scan.py", "social_results.py"):
+            try:
+                log((mc.run([str(mc.PY), f"tools/{tool}"], timeout=600).strip() or f"{tool} done").splitlines()[-1])
+            except Exception as e:  # noqa: BLE001  (never stops the week)
+                log(f"{tool} didn't finish ({str(e)[:150]}); planning without it")
         log("starting the agent team (book_team.py --social)")
         mc.run([str(mc.PY), "book_team.py", "--social"], timeout=2 * 3600, check=False)
     if not (wd / "out" / "manifest.json").exists():

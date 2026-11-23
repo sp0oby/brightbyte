@@ -1,0 +1,32 @@
+{
+  "_about": "Channels the weekly trend scan (tools/trend_scan.py) watches: kids' learning, read-alouds, AI and tech for kids, and teacher channels. It reads YouTube's free public feed for each (latest 15 videos with view counts) and flags 'outliers': recent videos that did far better than that channel's usual. Add or remove channels freely; the id is the part after /channel/ in a channel's address.",
+  "window_days": 90,
+  "min_multiplier": 2.5,
+  "min_views": 1000,
+  "topic_words": ["ai", "a.i.", "artificial intelligence", "robot", "computer", "coding", "code", "technology", "tech", "smart", "machine", "alexa", "siri", "chatbot", "internet", "screen"],
+  "channels": [
+    {"id": "UCxlJ45KjG4XVcQ_hd8j227A", "name": "Peekaboo Kidz", "group": "kids learning"},
+    {"id": "UCRFIPG2u1DxKLNuE3y2SjHA", "name": "SciShow Kids", "group": "kids learning"},
+    {"id": "UCdZ93zOnstul7Yj86I1m1Sg", "name": "Paisley's Corner", "group": "kids learning"},
+    {"id": "UCqb89GqploCXgz4lsdR-_ww", "name": "Kids Academy", "group": "kids learning"},
+    {"id": "UCKCsVSA5THlkHbnkZTPm6-g", "name": "Learn Bright", "group": "kids learning"},
+    {"id": "UCSflvVMj4z8mf9o1J1VknKg", "name": "Bubbles and Friends", "group": "kids learning"},
+    {"id": "UC_dpB5SImaseMZpLu8s-r7w", "name": "Blippi Wonders", "group": "kids learning"},
+    {"id": "UCxoDMG0tvaYO5Xobvtqw5nw", "name": "Smile and Learn", "group": "kids learning"},
+    {"id": "UCnTPDdSyf01jfj2qFwnCNrQ", "name": "Intellect Kids Classroom", "group": "kids learning"},
+    {"id": "UC-5E0ZHSkN6hExW4rDCY4vw", "name": "Rob The Robot", "group": "AI and tech for kids"},
+    {"id": "UC1JLRsmlny2Sy9pGClYbFqg", "name": "CodeMonkey", "group": "AI and tech for kids"},
+    {"id": "UCz7xcfqMYyT3EpXxve31pIw", "name": "Inspirit AI", "group": "AI and tech for kids"},
+    {"id": "UCq2Sm0h2cDmqKtlaonWNUpQ", "name": "LearningMole", "group": "AI and tech for kids"},
+    {"id": "UCGfA6UdZEmpIwBZ4btAKkgA", "name": "Vooks", "group": "read-alouds"},
+    {"id": "UCbqmj1hzxuAXsjk08k-KP6w", "name": "StoryTime at Awnie's House", "group": "read-alouds"},
+    {"id": "UCKt0xucHzm75HOF4eSxG0ow", "name": "Storytime Anytime", "group": "read-alouds"},
+    {"id": "UCH8ZkpFzTu1Ofnns1bo583w", "name": "Mrs. K's Book Worm Adventures", "group": "read-alouds"},
+    {"id": "UC0HVGdolY2HJQfnVHtly6rA", "name": "Junie's Book Nook", "group": "read-alouds"},
+    {"id": "UCm34nNk5l9Yhrya7pmvQ1TQ", "name": "Read Aloud Storytime with Tabish", "group": "read-alouds"},
+    {"id": "UCu378IVA2__mBS_AO5197FQ", "name": "Common Sense Education", "group": "teachers and parents"},
+    {"id": "UCdksaQxXH13BMeHo09MorBg", "name": "Edutopia", "group": "teachers and parents"},
+    {"id": "UCYXeEX0lWlxdYAi1swNyerA", "name": "That Tech Savvy Teacher", "group": "teachers and parents"},
+    {"id": "UC-RKpEc4eE9PwJaupN91xYQ", "name": "Sprouts", "group": "teachers and parents"}
+  ]
+}

@@ -137,6 +137,10 @@ post in Buffer first.
    `.venv\Scripts\python.exe tools\weekly_social.py`. When the Windows notice appears, open Buffer:
    next week's posts are in the queue.
 
+- Before planning, it reads what's working in the niche (`social\_trends\latest.md`: YouTube videos in
+  kids' learning, read-alouds, kids' tech and teaching that beat their channel's usual) and how our own
+  posts did (`social\_results\latest.md`: Buffer views, watch time, saves, clicks). Channels it watches:
+  `brand	rends.json`. Open either file any time to see the same notes the team sees.
 - Status shows on the Studio's Mail Club card; log: `social\_automation.log`.
 - Change the time or boards in `brand/site.json` → `"social"`.
 - Turn it off: Task Scheduler → **Brightbyte Social Posts** → Disable.

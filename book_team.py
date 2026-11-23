@@ -924,11 +924,30 @@ def social_brief(week_dir, week, monday):
     past = sorted(p.parent.name for p in (ROOT / "social").glob("*/week.json")
                   if p.parent.name != week and not p.parent.name.startswith("_"))
     wed, fri = monday + datetime.timedelta(days=2), monday + datetime.timedelta(days=4)
+
+    def notes(path, limit=4000):
+        p = ROOT / "social" / path / "latest.md"
+        return p.read_text(encoding="utf-8")[:limit].strip() if p.exists() else "(not available this week)"
     return f"""SOCIAL run: Brightbyte posts for {week} (Monday {monday:%Y-%m-%d}, Wednesday {wed:%Y-%m-%d},
 Friday {fri:%Y-%m-%d}). WEEK folder: {week_dir}.
 Weeks already planned (rotate, never repeat within 5 weeks): {", ".join(past[-5:]) or "none yet"}.
 Write "week": "{week}" and "monday": "{monday:%Y-%m-%d}" in week.json.
-Run process F. Every brief to a subagent names the WEEK folder. Never post anything."""
+Run process F. Every brief to a subagent names the WEEK folder. Never post anything.
+
+Before planning, read the two notes below and pass the relevant parts to the social_director:
+- HOW OUR POSTS DID: lean toward the kinds, hooks and topics that earned views, saves, shares and
+  clicks; if average watch time is short, make the hook and first line land in the first second.
+  Early numbers are small: treat them as hints until a format has 3+ posts.
+- WHAT'S WORKING IN THE NICHE: topics, seasons and formats parents and teachers want right now
+  (e.g. a holiday angle, "silly", "low stimulation", a 60-second teacher tip). Use them only as
+  inspiration translated into Pip, Remi, the house and our one-big-idea voice. Never copy another
+  channel's title, character, catchphrase or look, and never chase a trend that breaks brand rules.
+
+=== HOW OUR POSTS DID (social/_results/latest.md) ===
+{notes("_results")}
+
+=== WHAT'S WORKING IN THE NICHE (social/_trends/latest.md) ===
+{notes("_trends")}"""
 
 
 def marketing_brief(book_dir):

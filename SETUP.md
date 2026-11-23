@@ -117,7 +117,8 @@ nobody was signed in? It catches up 3 minutes after the next sign-in, and stays 
 is already in Buffer): the team plans next week's three
 posts, renders two animated videos plus a carousel and pins from art we own (no Higgsfield credits,
 about $2 to $3 of AI time), publishes the media on the website, and schedules 8 posts in Buffer at
-7:30 pm Eastern (Mon, Wed, Fri, plus a video from the library on Tue and Sat). Nothing goes out before its time, and you can edit or delete any
+Eastern time: Mon 7 pm, Tue 7 pm (library video), Wed noon, Thu 9 am (from the book), Sun 9 pm (library
+video); times and days live in `brand/site.json` → `"social"` (from Buffer's 2026 timing study). Nothing goes out before its time, and you can edit or delete any
 post in Buffer first.
 
 1. **Make the accounts, all named @brightbytebooks** (pictures and bios: `brand/social/README.md`):

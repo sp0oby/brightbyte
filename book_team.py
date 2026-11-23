@@ -149,8 +149,8 @@ E. GOODIES run (the brief starts with "GOODIES"): one month of Pip's Mail Club (
       it in Resend, test, and press Send). Never send email and never make the Resend draft yourself.
 F. SOCIAL run (the brief starts with "SOCIAL"): next week's posts for Instagram, TikTok and
    Pinterest. WEEK folder is in the brief. No Higgsfield: the posts are built from art we own.
-   1. social_director plans the week and writes WEEK/week.json (3 posts: Monday machine, Wednesday
-      printable, Friday from-the-books, with hooks, on-screen lines and a caption per platform).
+   1. social_director plans the week and writes WEEK/week.json (3 posts: "mon" machine, "wed"
+      printable, "fri" from-the-books (it goes out Thursday), with hooks, on-screen lines and a caption per platform).
    2. line_editor: voice pass on WEEK/week.json (hooks, lines, captions).
    3. layout runs tools/make_social_week.py WEEK.
    4. marketing_checker LOOKS at WEEK/out/ (video stills, slides, pins) and reads WEEK/week.json.
@@ -708,6 +708,7 @@ Captions for every post ("captions" object):
 - "tiktok": 1-2 short sentences + 3 hashtags. Empty string "" for the "wed" printable post.
 - "pinterest_title": under 90 characters, searchable words a teacher or parent would type.
 - "pinterest_description": 1-3 sentences, plain, includes "brightbytestudio.com".
+Never name a weekday in a caption (post days and times change; brand/site.json "social" decides them).
 Rules: never write to kids or ask them to comment, follow or share; no prices, sales, review or
 "best seller" claims; no emoji walls (one emoji per caption at most, usually none); never announce
 that it "teaches". Report the three hooks.""",
@@ -923,13 +924,21 @@ def next_week():
 def social_brief(week_dir, week, monday):
     past = sorted(p.parent.name for p in (ROOT / "social").glob("*/week.json")
                   if p.parent.name != week and not p.parent.name.startswith("_"))
-    wed, fri = monday + datetime.timedelta(days=2), monday + datetime.timedelta(days=4)
+    try:
+        social = json.loads((ROOT / "brand" / "site.json").read_text(encoding="utf-8-sig")).get("social", {})
+    except (OSError, ValueError):
+        social = {}
+    offsets = social.get("days", {"mon": 0, "wed": 2, "fri": 4})
+
+    def when(slot):   # the real day and time each slot goes out (brand/site.json "social")
+        d = monday + datetime.timedelta(days=offsets.get(slot, 0))
+        return f'{d:%A %Y-%m-%d} {social.get("times", {}).get(slot, social.get("post_time", ""))}'.strip()
 
     def notes(path, limit=4000):
         p = ROOT / "social" / path / "latest.md"
         return p.read_text(encoding="utf-8")[:limit].strip() if p.exists() else "(not available this week)"
-    return f"""SOCIAL run: Brightbyte posts for {week} (Monday {monday:%Y-%m-%d}, Wednesday {wed:%Y-%m-%d},
-Friday {fri:%Y-%m-%d}). WEEK folder: {week_dir}.
+    return f"""SOCIAL run: Brightbyte posts for {week}: "mon" goes out {when("mon")}, "wed" {when("wed")},
+"fri" (from the books) {when("fri")}. WEEK folder: {week_dir}.
 Weeks already planned (rotate, never repeat within 5 weeks): {", ".join(past[-5:]) or "none yet"}.
 Write "week": "{week}" and "monday": "{monday:%Y-%m-%d}" in week.json.
 Run process F. Every brief to a subagent names the WEEK folder. Never post anything.

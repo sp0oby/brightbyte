@@ -1,4 +1,4 @@
-"""Add next week's library episodes (the Tuesday and Saturday posts) to a rendered week.
+"""Add next week's library episodes (the "tue" and "sat" slots: Tuesday and Sunday) to a rendered week.
 
     python tools/library_episode.py social/2026-W48
 

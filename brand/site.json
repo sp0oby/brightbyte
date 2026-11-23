@@ -11,13 +11,13 @@
   "social": {
     "_about": "Weekly social autopilot (tools/weekly_social.py): Mon/Wed/Fri from the agent team, Tue and Sat = the next approved videos from social/library/. The Buffer key lives in .env as BUFFER_API_KEY.",
     "timezone": "America/New_York",
-    "post_time": "19:30",
+    "post_time": "19:00",
     "days": {
       "mon": 0,
       "tue": 1,
       "wed": 2,
-      "fri": 4,
-      "sat": 5
+      "fri": 3,
+      "sat": 6
     },
     "pinterest_boards": {
       "machine": "AI for kids, explained simply",
@@ -38,6 +38,14 @@
       "Pip and Remi books": "276478933313488352",
       "Classroom activities about AI": "276478933313488355"
     },
-    "tiktok_cta": "Free printables at brightbytestudio.com."
+    "tiktok_cta": "Free printables at brightbytestudio.com.",
+    "times": {
+      "_about": "Post time per slot (local time in 'timezone'), from Buffer's 2026 study of 9.6M Instagram posts: Wed noon and Thu 9am are the week's best slots, Fri and Sat the worst, so the 'fri' slot goes out Thursday and the 'sat' slot Sunday (days counts from Monday = 0). The slot names stay mon/tue/wed/fri/sat inside the tools.",
+      "mon": "19:00",
+      "tue": "19:00",
+      "wed": "12:00",
+      "fri": "09:00",
+      "sat": "21:00"
+    }
   }
 }

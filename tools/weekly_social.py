@@ -11,7 +11,7 @@ Windows Task Scheduler runs it every Saturday (see SETUP.md). Steps:
      numbers); both go into the team's brief.
   1. The agent team plans and renders next week (book_team.py --social): 3 posts, 2 animated
      videos, a carousel, pins. Skipped if that week is already rendered. Then the Tuesday and
-     Saturday posts are added: the next approved videos from the library (tools/library_episode.py).
+     Sunday posts are added: the next approved videos from the library (tools/library_episode.py).
   2. Copies the week's media to website/social/<week>-<random>/ and commits ONLY that folder and
      social/<week>/, then pushes so Vercel serves the files at public links (Buffer needs links).
   3. Waits until the media is online, then queues every post in Buffer at the set time.

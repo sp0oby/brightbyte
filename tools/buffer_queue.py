@@ -65,7 +65,7 @@ CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
 
 def due(monday, day, cfg):
     tz = ZoneInfo(cfg.get("timezone", "America/New_York"))
-    hh, mm = map(int, cfg.get("post_time", "19:30").split(":"))
+    hh, mm = map(int, cfg.get("times", {}).get(day, cfg.get("post_time", "19:30")).split(":"))
     d = datetime.date.fromisoformat(monday) + datetime.timedelta(days=cfg.get("days", {}).get(day, 0))
     t = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz).astimezone(datetime.timezone.utc)
     return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")

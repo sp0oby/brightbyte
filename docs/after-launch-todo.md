@@ -43,7 +43,7 @@ The longer version, with the reasons, is `docs/launch-playbook.html`.
       kids' book accounts. The autopilot posts but never replies. Never ask kids to comment.
 - [ ] **After about 4 weeks**: ask Claude for a check-in (Buffer post stats, Mail Club sign-ups,
       KDP sales) and post more of what brought people to the website.
-- [ ] **Decide in early January 2027**: the 19 library videos (Tue and Sat) run out in late January.
+- [ ] **Decide in early January 2027**: the 19 library videos (Tue and Sun) run out in late January.
       Options, in Higgsfield credits a month: free book-page videos from each new book (0),
       one new episode a week plus a book-page video (~75), two new episodes a week (~150; an
       episode is ~18 credits). Budget context: one book a month is ~40 to 55 credits all in

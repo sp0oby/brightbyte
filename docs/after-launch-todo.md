@@ -6,13 +6,13 @@ proof copy is ordered. Everything below waits on the proof or on the book going 
 Book files: `books/remi-and-the-ai-bot-picture-1118-1155/` (called BOOK below).
 The longer version, with the reasons, is `docs/launch-playbook.html`.
 
-## When the proof arrives
-- [ ] Check colors, Pip's face (warm cream, never dark), every page's words, the trim. The spine is
+## When the proof arrives (done 2026-11-22: proof looked perfect; paperback and Kindle both submitted)
+- [x] Check colors, Pip's face (warm cream, never dark), every page's words, the trim. The spine is
       a thin mint stripe (0.07 in); a sliver may wrap onto the front or back edge. If that bothers
       you, ask Claude to match the spine to the cover colors.
-- [ ] Looks right → publish the **paperback** (KDP Bookshelf → the draft → Pricing → Publish).
+- [x] Looks right → publish the **paperback** (KDP Bookshelf → the draft → Pricing → Publish).
       Review takes up to 72 hours.
-- [ ] Once the paperback is live → publish the **Kindle eBook** draft.
+- [x] Once the paperback is live → publish the **Kindle eBook** draft.
 
 ## The day it's live
 - [ ] Send Claude the Amazon link (or paste it into `website/assets/js/config.js`). The website

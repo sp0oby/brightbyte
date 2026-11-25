@@ -17,7 +17,7 @@ The longer version, with the reasons, is `docs/launch-playbook.html`.
 ## The day it's live
 Live on Amazon (2026-11-24): paperback https://www.amazon.com/dp/B0HSTC9HST ·
 Kindle https://www.amazon.com/dp/B0HPXLBGC9. First day: the paperback said "not available yet" and
-the Kindle showed a pre-order.
+the Kindle showed a pre-order. 2026-11-25: both buyable.
 - [ ] Send Claude the Amazon link (or paste it into `website/assets/js/config.js`). The website
       button changes from "Coming soon" to the real link, and about every third Instagram caption
       starts mentioning the book.

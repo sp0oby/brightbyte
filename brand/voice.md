@@ -13,6 +13,9 @@ know. Parents can smell AI copy instantly. When in doubt, write less.
 - **Honest about AI.** It learns from lots of examples, it guesses, it gets things wrong, people check it.
   Pip doesn't know everything.
 - **At most one exclamation mark per piece of copy.** Usually zero.
+- **Picture-book stories rhyme** (from book two on). Couplets, one steady beat, true rhymes. If a
+  rhyme needs twisted word order or a filler word, rewrite the couplet. Captions, grown-up notes,
+  social posts and letters stay in prose.
 
 ## Never write these (AI tells)
 "Meet [name], a [adjective] [noun] who…" · "Join [name] as…" · "Get ready to…" · "Grab your crayons" ·

@@ -203,6 +203,16 @@ TEACHING_RULES = """
    per book at most (usually "AI"), explained in the story itself.
 9. ONE BEAT PER PAGE: each page is one moment. Target 12-30 words, HARD MAX 35, at most 3 short
    paragraphs. If the story needs more words, it needs more pages.
+10. IT RHYMES (every picture book from book two on; the owner's call, 2026-11-25): the story pages
+   are written in rhyming verse a grown-up can read aloud without stumbling. Rhyming couplets (AABB),
+   one steady beat all the way through (count the stresses; every line of a couplet has the same
+   number). TRUE rhymes only (cat/hat, not cat/back). Never twist word order, pad with filler
+   ("did go", "so very") or pick a wrong word to land a rhyme: rewrite the couplet instead. The refrain
+   and the say-it line fit the beat too. Rhyme never beats meaning: the AI idea stays accurate and the
+   plot stays clear. Dialogue sits inside the verse. Fit the page: at most 2 couplets (4 lines) per
+   page, each line about 8 words or fewer so it prints on one line (the layout allows 5 printed
+   lines). Only the story pages rhyme; the grown-ups page,
+   game, word list and back cover stay in plain prose.
 """
 
 # =========================================================================================
@@ -261,7 +271,8 @@ Save to BOOK/story/beats.md as a numbered list. No final prose.
 the picture book, ages 3-7, one short block of words per page: target 12-30 words, HARD MAX 35, and
 at most 3 short paragraphs (the words sit on a soft band over the painting in the brand story font;
 the layout tool rejects any page longer than 5 printed lines - if the story needs more words it
-needs more pages, so cut instead), with read-aloud rhythm
+needs more pages, so cut instead), in RHYMING VERSE (teaching rule 10: couplets, one steady beat,
+true rhymes, no twisted word order; put each line of verse on its own line with "\\n"),
 and a warm, specific, funny voice that sounds like a real author. Dialogue is good. No AI-tells (see
 the voice guide), no moral tacked on the end. The ONE AI idea must land through what happens, at a
 kid's level, never as a lecture or definition. Follow the beat map's big idea, refrain pages,
@@ -299,7 +310,9 @@ voice guide's never-list, kill stacked adjectives and exclamation marks, make ca
 picture concretely, keep every fact accurate. Do not change file names, job ids, the title, or JSON
 structure; keep valid JSON.
 For a PICTURE BOOK: edit BOOK/book.json in place — every spreads[].text for read-aloud rhythm
-(read it aloud in your head), kid vocabulary and consistency without changing the plot. Enforce
+(read it aloud in your head), kid vocabulary and consistency without changing the plot. The story
+rhymes (teaching rule 10): fix any line that breaks the beat, any near-rhyme, any twisted word order or
+filler word; when you trim or change a line, keep the couplet rhyming. Enforce
 max 35 words and 3 short paragraphs per page: trim any page over that, keeping the jokes, the
 dialogue that matters, and the AI idea; cut description the picture already shows. Swap grown-up
 words for ones a 4-year-old knows. NEVER change or cut the refrain lines (book.json "refrain"), the

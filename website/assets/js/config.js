@@ -3,6 +3,6 @@
 window.BRIGHTBYTE = {
   // Amazon links per book, once each book is live on Amazon.
   amazon: {
-    "remi-and-the-ai-bot": ""
+    "remi-and-the-ai-bot": "https://www.amazon.com/dp/B0HSTC9HST"
   }
 };

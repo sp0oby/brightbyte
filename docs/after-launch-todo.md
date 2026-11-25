@@ -21,7 +21,7 @@ the Kindle showed a pre-order.
 - [ ] Send Claude the Amazon link (or paste it into `website/assets/js/config.js`). The website
       button changes from "Coming soon" to the real link, and about every third Instagram caption
       starts mentioning the book.
-- [ ] Tell Pip's Mail Club (Claude drafts it in Resend, you send it).
+- [ ] Tell Pip's Mail Club: drafted in Resend 2026-11-24 (letters/2026-11-remi-launch). Send it once the paperback shows Add to Cart.
 
 ## First week live: make the Amazon page complete
 - [ ] **Author page**: author.amazon.com → claim "Brightbyte Books" → bio from

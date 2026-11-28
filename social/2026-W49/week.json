@@ -1,0 +1,76 @@
+{
+  "week": "2026-W49",
+  "monday": "2026-11-30",
+  "posts": [
+    {
+      "day": "mon",
+      "kind": "machine",
+      "machine": "router",
+      "hook": "How does Grandma get inside our tablet?",
+      "lines": [
+        "Her call comes in tiny pieces called packets.",
+        "Routers pass them on. The tablet puts her back together."
+      ],
+      "ask": "Ask at dinner: what if one piece got lost on the way?",
+      "captions": {
+        "instagram": "How does Grandma get inside our tablet?\nWhen she calls, her picture is chopped into thousands of tiny pieces called packets.\nRouters pass the packets along, over wires and through the air, faster than a blink. Ours hands them to the tablet.\nThe tablet puts Grandma back together. When she freezes mid-sneeze, a few pieces ran late.\nAsk at dinner: what if one piece got lost on the way?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #HomeschoolIdeas",
+        "tiktok": "How does Grandma get inside our tablet? Her call travels in tiny pieces called packets. Routers pass them along, and the tablet puts her back together. Ask at dinner: what if one piece got lost? #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does a video call work? Routers explained for kids",
+        "pinterest_description": "When Grandma calls, her picture is chopped into tiny pieces called packets. Routers pass them along, and the tablet puts her back together. One plain explanation and one dinner-table question for ages 3 to 7, from the Pip and Remi picture books."
+      }
+    },
+    {
+      "day": "wed",
+      "kind": "printable",
+      "image": "goodies/2026-12/preview/pack_2.png",
+      "hook": "Why is the sheep in the snow box?",
+      "captions": {
+        "instagram": "Why is the sheep in the snow box?\nPip sorted the winter pictures. The sheep was white and fluffy, so it went in with the snowmen. Remi caught it.\nPhoto apps sort pictures the same way, from lots of examples, and they mix things up too.\nWhile they color, ask what else Pip might put in the snow box by mistake. Then let them draw one to fool him.\nThis free coloring page is in this month's Mail Club pack, for home and class.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #TeachersOfInstagram #HomeschoolIdeas #Kindergarten",
+        "tiktok": "",
+        "pinterest_title": "Free printable winter coloring page for kids: a picture sorting game about AI",
+        "pinterest_description": "A free winter coloring page of Pip the robot and Remi sorting snowy pictures, plus a Snow or No Snow game about how photo apps sort pictures and why a person checks. For preschool and kindergarten, ages 3 to 7, in Pip's free monthly letter."
+      }
+    },
+    {
+      "day": "fri",
+      "kind": "book_page",
+      "book": "books/remi-and-the-ai-bot-picture-1118-1155",
+      "pages": [
+        6,
+        15
+      ],
+      "hook": "Why would a robot need to peek?",
+      "line": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "Why would a robot need to peek?\nPip learned bird songs by listening. One robin song, two, three, even grumpy ones at five in the morning.\nSo his guesses are good. Not perfect.\nAfter a gray bird fooled him, Remi put it this way: it's like guessing what's in a present. You have to peek.\nPip guesses. Remi looks.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Why would a robot need to peek? Pip's guesses are good, not perfect. Remi says it's like guessing what's in a present: you still have to peek. #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "Picture book about AI for kids 3 to 7: guessing and checking",
+        "pinterest_description": "Pip the robot learned bird songs by listening, so his guesses are good, and Remi checks them. Like guessing what's in a present, you have to peek. Two pages from Remi and the AI Bot, a Pip and Remi picture book."
+      }
+    },
+    {
+      "day": "tue",
+      "kind": "episode",
+      "episode": "02-kitchen-speaker",
+      "hook": "How does the speaker know what you said?",
+      "captions": {
+        "instagram": "How does the kitchen speaker know what you said?\nIt listened to lots and lots of people talk. Now it hears your sounds and guesses the words.\nAsk at dinner: what word would trip it up?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #PictureBooks #KidLit",
+        "tiktok": "The speaker learned words from lots of voices, and now it guesses. #PipAndRemi #AIForKids #KidLit",
+        "pinterest_title": "How does the speaker know what you said? A plain answer for kids 3 to 7",
+        "pinterest_description": "It listened to lots and lots of people talk. Now it hears your sounds and guesses the words. Most of the time, it guesses right. The big idea: It learned words from lots of voices. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "sat",
+      "kind": "episode",
+      "episode": "03-tablet-cat",
+      "hook": "How does the tablet know that's a cat?",
+      "captions": {
+        "instagram": "How does the tablet know that's a cat?\nIt has looked at lots and lots of cat pictures. Pointy ears, whiskers, a tail: it learned the pattern.\nAsk at dinner: how would you teach it 'dog'?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "AI learns from lots of examples. Even cats. #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does the tablet know that's a cat? A plain answer for kids 3 to 7",
+        "pinterest_description": "It looked at lots and lots of cat pictures. Pointy ears. Whiskers. A tail. Now it can spot a cat it's never seen. The big idea: AI learns from lots of examples. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    }
+  ]
+}

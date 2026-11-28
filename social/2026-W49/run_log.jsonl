@@ -1,0 +1,15 @@
+{"t": "10:00:26", "agent": "showrunner", "kind": "start", "product": "social", "stage": "social", "pages": 0, "budget": 3.0, "title": "Social 2026-W49", "msg": "New social run for 2026-W49, budget cap $3.0"}
+{"t": "10:00:38", "agent": "showrunner", "kind": "work", "msg": "Starting process F for 2026-W49: handing the plan to social_director now."}
+{"t": "10:00:49", "agent": "social_director", "kind": "dispatch", "msg": "Plan W49 social posts"}
+{"t": "10:00:51", "agent": "showrunner", "kind": "work", "msg": "social_director is planning the week. I'll do the voice pass once it's done."}
+{"t": "10:02:00", "agent": "showrunner", "kind": "work", "msg": "The week is planned: Monday is the router, Wednesday the winter printable, Thursday Remi and the AI Bot. The voice pass is next."}
+{"t": "10:02:04", "agent": "line_editor", "kind": "dispatch", "msg": "Voice pass W49 week.json"}
+{"t": "10:02:05", "agent": "showrunner", "kind": "work", "msg": "The line editor is working on the copy now. The build comes next."}
+{"t": "10:02:42", "agent": "showrunner", "kind": "work", "msg": "The voice pass is done. Next, layout builds the week's media."}
+{"t": "10:02:44", "agent": "layout", "kind": "dispatch", "msg": "Build W49 social media"}
+{"t": "10:02:45", "agent": "showrunner", "kind": "work", "msg": "Layout is building the videos, slides and pins now."}
+{"t": "10:03:20", "agent": "showrunner", "kind": "work", "msg": "All the media is built with no warnings. marketing_checker is looking at it now."}
+{"t": "10:03:25", "agent": "marketing_checker", "kind": "dispatch", "msg": "Check W49 social output"}
+{"t": "10:03:27", "agent": "showrunner", "kind": "work", "msg": "The check is running. I'll fix anything it flags, then give you the recap."}
+{"t": "10:04:07", "agent": "showrunner", "kind": "work", "msg": "Next week's three posts are built and checked, and all three passed. Nothing has been posted.\n\n| Post | Goes out | What it is |\n|---|---|---|\n| **mon**, machine | Mon 11-30, 19:00 | \"How does Grandma get inside our tablet?\" A video call comes in tiny pieces called packets, routers pass them on, and the tablet puts her back together. |\n| **wed**, printable | Wed 12-02, 12:00 | \"Why is the sheep in "}
+{"t": "10:04:07", "agent": "showrunner", "kind": "success", "msg": "run finished, total cost $1.22"}

@@ -1,0 +1,76 @@
+{
+  "week": "2026-W50",
+  "monday": "2026-12-07",
+  "posts": [
+    {
+      "day": "mon",
+      "kind": "machine",
+      "machine": "bird_window",
+      "hook": "Remi asks: how does the app know that bird?",
+      "lines": [
+        "It turns the song into a picture of the sound.",
+        "Then it checks thousands of songs people named."
+      ],
+      "ask": "Ask at dinner: what would your song look like as a picture?",
+      "captions": {
+        "instagram": "Remi asks: how does the app know that bird?\nHold a phone up by the feeder and the app listens.\nIt turns the song into a picture of the sound: stripes and squiggles, high notes near the top.\nThen it compares that picture to thousands of bird songs people have already named, and makes its best guess.\nSometimes it guesses wrong, so look out the window too.\nFeeders are busy and chickadees call all season, so it's a good time to try.\nAsk at dinner: what would your song look like as a picture?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #HomeschoolIdeas",
+        "tiktok": "How does the bird app know who's singing? It turns the song into a picture of the sound, then checks it against thousands of songs people named. #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How a bird song app works: AI for kids, bird watching activity",
+        "pinterest_description": "How does a bird song app know which bird is singing? It turns the song into a picture of the sound, then matches it to thousands of songs people have already named. A plain answer and a dinner-table question for kids 3 to 7, plus free printable coloring pages from the Pip and Remi picture books at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "wed",
+      "kind": "printable",
+      "image": "website/free/remi-and-the-ai-bot/teacher-activity-sheet.webp",
+      "hook": "Free printable: can Pip guess the animal sound?",
+      "captions": {
+        "instagram": "Free printable: can Pip guess the animal sound?\nA 20-minute classroom game for Pre-K to Grade 2. No screens, so it works on an indoor-recess day.\nOne child is Pip, eyes shut. One is Remi, holding a toy animal. Remi makes its real sound, or a sneaky copycat sound.\nPip guesses out loud, very sure. Then Pip opens his eyes and looks.\nThe one-minute version for tonight: two stuffed animals and a grown-up willing to quack like a cow.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #TeachersOfInstagram #Kindergarten #HomeschoolIdeas",
+        "tiktok": "",
+        "pinterest_title": "Free printable AI activity for kids: screen-free guessing game, Pre-K to Grade 2",
+        "pinterest_description": "Free printable AI for kids activity: a screen-free guessing game about how AI helpers guess and why people check. About 20 minutes, for Pre-K to Grade 2 classrooms and indoor recess. Goes with the picture book Remi and the AI Bot. Print it free at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "fri",
+      "kind": "book_page",
+      "book": "books/remi-and-the-ai-bot-picture-1118-1155",
+      "pages": [
+        8,
+        12
+      ],
+      "hook": "Pip kept being right. That was the problem.",
+      "line": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "Pip kept being right. That was the problem.\nChickadee. Cardinal. Blue jay. Pip named every bird at Grandma's window, and Remi wrote them down.\nPip was right so often that Remi stopped looking up.\nIt's an easy habit with any helper that's usually right. Grown-ups do it too.\nThen a gray bird landed on the fence, and Remi went for Grandma's bird book.\nPip guesses. Remi looks.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Pip kept being right, so Remi stopped looking. Then a gray bird landed on the fence. #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "Picture book about AI for kids 3 to 7: why we still check what AI says",
+        "pinterest_description": "AI for kids picture book: Pip the robot names every bird at Grandma's window, and he is right so often that Remi stops looking. Then a gray bird lands on the fence. Two pages from Remi and the AI Bot, a Pip and Remi picture book for ages 3 to 7. Free printable coloring pages at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "tue",
+      "kind": "episode",
+      "episode": "04-router",
+      "hook": "Where does a message go when you press send?",
+      "captions": {
+        "instagram": "Where does a message go when you press send?\nFirst to the router, the house's mail sorter. It sends messages out to the whole wide world, and brings the answers back.\nAsk at dinner: who would you send a message to?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #PictureBooks #KidLit",
+        "tiktok": "The router is the house's mail sorter. #PipAndRemi #STEMForKids #KidLit",
+        "pinterest_title": "Where does a message go when you press send? A plain answer for kids 3 to 7",
+        "pinterest_description": "First it flies to the router. The router is the house's mail sorter. Out to the world, and back again. The big idea: The router sends your messages out and back. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "sat",
+      "kind": "episode",
+      "episode": "05-map-app",
+      "hook": "How does the map know the fastest way to Grandma's?",
+      "captions": {
+        "instagram": "How does the map know the fastest way to Grandma's?\nIt looks at lots of cars on the roads right now, then guesses the quickest way. If there's a jam, it finds a new one.\nAsk at dinner: what would you do if the map was wrong?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #PictureBooks #HomeschoolIdeas",
+        "tiktok": "The map guesses the quickest way to Grandma's. #PipAndRemi #AIForKids #PictureBooks",
+        "pinterest_title": "How does the map know the fastest way to Grandma's? A plain answer for kids 3 to 7",
+        "pinterest_description": "It looks at lots of cars on the roads right now. Then it guesses the quickest way. We still watch the road too. The big idea: It guesses the best way. People still watch the road. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    }
+  ]
+}

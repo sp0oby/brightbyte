@@ -1,0 +1,76 @@
+{
+  "week": "2026-W51",
+  "monday": "2026-12-14",
+  "posts": [
+    {
+      "day": "mon",
+      "kind": "machine",
+      "machine": "robot_vacuum",
+      "hook": "How does a vacuum see stairs?",
+      "lines": [
+        "Tiny lights underneath look for the floor.",
+        "No light back? A drop. It backs up."
+      ],
+      "ask": "Ask at dinner: what else might look like a cliff to it?",
+      "captions": {
+        "instagram": "How does a vacuum see stairs?\nUnder the robot vacuum are tiny lights that shine at the floor. The light bounces off the floor and comes back.\nAt the top of the stairs, nothing comes back. No floor, so it backs up.\nA black rug swallows the light too. So to some robot vacuums, the dark doormat full of winter boots looks like a very deep hole.\nAsk at dinner: what else might look like a cliff to it?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #HomeschoolIdeas",
+        "tiktok": "Why the robot vacuum stops at the stairs: tiny lights underneath look for the floor. A black rug can fool them. #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does a robot vacuum know not to fall down the stairs? A plain answer for kids",
+        "pinterest_description": "Robot vacuums have tiny lights underneath that check for the floor. When no light comes back, it's a drop, so the vacuum backs up. A black rug can fool it. Includes a dinner-table question for kids 3 to 7, from the Pip and Remi books at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "wed",
+      "kind": "printable",
+      "image": "goodies/2026-12/preview/pack_3.png",
+      "hook": "You play the phone. Badly.",
+      "captions": {
+        "instagram": "You play the phone. Badly.\nPhone photo apps sort pictures on their own, snow with snow and pets with pets, because they learned from lots of examples. They still mix things up, like filing a white sheep with the snow.\nSo in this game, you're the photo app. Your child draws six little pictures, some snowy, some sunny, and sorts them into two bowls. Then you sort them again and put one in the wrong bowl on purpose. Your child finds it and moves it.\nThe one-minute version for a waiting room: search your phone's photos for \"snow\" and let your child spot the one that doesn't belong.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #TeachersOfInstagram #HomeschoolIdeas #Kindergarten",
+        "tiktok": "",
+        "pinterest_title": "Free printable winter AI activity for kids: Snow or No Snow sorting game",
+        "pinterest_description": "A free printable sorting game for preschool and kindergarten. Kids draw snowy and sunny pictures and sort them. Then a grown-up plays the photo app, makes one mistake on purpose, and the kids catch it. A screen-free way to show how photo apps sort pictures and why a person checks, in Pip's free monthly letter at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "fri",
+      "kind": "book_page",
+      "book": "books/remi-and-the-ai-bot-picture-1118-1155",
+      "pages": [
+        5,
+        7
+      ],
+      "hook": "Remi whistled. Pip guessed.",
+      "line": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "Remi whistled. Pip guessed.\nFirst Remi decided Pip was magic. Pip waved both mittens. \"Oh no. I'm not magic.\"\nPip learned bird songs by listening to lots of them. So Remi puffed out his cheeks and whistled his best bird.\nPip thought very hard. \"That is... a Remi.\"\nPip makes good guesses, but they're still guesses. Later in the book one of them is wrong, and Remi goes to the window to check.\nPip guesses. Remi looks.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "Remi whistled his best bird song. Pip thought very hard: \"That is... a Remi.\" #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "Funny picture book about AI for kids 3 to 7: Remi and the AI Bot",
+        "pinterest_description": "Remi thinks Pip the robot is magic. Pip says he learned by listening to lots of bird songs, so Remi whistles one of his own. Pip's guess: \"That is... a Remi.\" Two pages from Remi and the AI Bot, a Pip and Remi picture book for ages 3 to 7, at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "tue",
+      "kind": "episode",
+      "episode": "06-music-app",
+      "hook": "How does the music app know what songs I like?",
+      "captions": {
+        "instagram": "How does the music app know what songs you like?\nIt notices the songs you play again and again. Then it guesses what else you might like. Guesses, not mind-reading.\nAsk at dinner: what song would surprise it?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #KidLit #ParentingTips",
+        "tiktok": "It learns from what you choose. #PipAndRemi #AIForKids #KidLit",
+        "pinterest_title": "How does the music app know what songs I like? A plain answer for kids 3 to 7",
+        "pinterest_description": "It notices the songs you play again and again. Then it guesses what else you might like. You can always pick something new. The big idea: It learns from what you choose. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "sat",
+      "kind": "episode",
+      "episode": "07-next-word",
+      "hook": "How does the phone guess your next word?",
+      "captions": {
+        "instagram": "How does the phone guess your next word?\nIt has seen lots and lots of sentences. So after \"Happy\", it guesses \"birthday\". You still pick the word.\nAsk at dinner: what word would it never guess?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #Kindergarten",
+        "tiktok": "After \"Happy\", it guesses \"birthday\". You still choose. #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does the phone guess your next word? A plain answer for kids 3 to 7",
+        "pinterest_description": "It has seen lots and lots of sentences. So after 'Happy', it guesses 'birthday'. You pick the word. You're the boss. The big idea: It guesses the next word. You choose. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    }
+  ]
+}

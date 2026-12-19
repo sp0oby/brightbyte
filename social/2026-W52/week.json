@@ -1,0 +1,76 @@
+{
+  "week": "2026-W52",
+  "monday": "2026-12-21",
+  "posts": [
+    {
+      "day": "mon",
+      "kind": "machine",
+      "machine": "tablet",
+      "hook": "How does the tablet find every photo of our cat?",
+      "lines": [
+        "First it finds the cat's face in every photo.",
+        "Look-alike faces go in one pile. You tell it: Biscuit."
+      ],
+      "ask": "Ask at dinner: which two pets might it mix up?",
+      "captions": {
+        "instagram": "How does the tablet find every photo of our cat?\nFirst it finds the cat's face in every photo.\nThen it puts faces that look alike in one pile. It doesn't know her name until somebody types it in: Biscuit.\nIt can still get it wrong. Grandma's orange cat might end up in Biscuit's pile too.\nWith all the holiday photos piling up, open the app together and see how many it found.\nAsk at dinner: which two pets might it mix up?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #STEMForKids #HomeschoolIdeas",
+        "tiktok": "How does the tablet find every photo of our cat? It piles up cat faces that look alike, and a person tells it her name. #PipAndRemi #AIForKids #STEMForKids",
+        "pinterest_title": "How does a photo app find pet photos? A plain answer for kids",
+        "pinterest_description": "Photo apps on tablets and phones find the cat or dog face in each picture and put faces that look alike in one pile. A person types the pet's name, and the app can still mix up two look-alike pets. A plain answer and a dinner-table question for kids 3 to 7, from the Pip and Remi books at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "wed",
+      "kind": "printable",
+      "image": "goodies/2026-12/preview/pack_1.png",
+      "hook": "Why did Pip put a sheep with the snow pictures?",
+      "captions": {
+        "instagram": "Why did Pip put a sheep with the snow pictures?\nIt snowed at Remi's house, and his mom's phone made a snow album all by itself.\nSo Remi and Pip played photo app. Pip sorted five pictures. Four were right. The fifth was a fluffy white sheep, and he put it with the snow.\n\"Snow doesn't say baa,\" said Remi.\nThat's Pip's letter for December, a free printable to read aloud. It's page one of this month's Mail Club pack, with a coloring page and a sorting game.\nOver the holiday break, read it aloud and stop before Remi answers. Let your child say what went wrong.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #HomeschoolIdeas #Kindergarten #TeachersOfInstagram",
+        "tiktok": "",
+        "pinterest_title": "Free printable winter letter for kids: a read-aloud about photo apps and AI",
+        "pinterest_description": "A free printable winter letter from Pip the robot for ages 3 to 7. Pip sorts snow pictures, files a fluffy white sheep with the snow, and Remi catches the mix-up. The free December pack also has a coloring page and a sorting game. Sign up for Pip's monthly letter at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "fri",
+      "kind": "book_page",
+      "book": "books/remi-and-the-ai-bot-picture-1118-1155",
+      "pages": [
+        2,
+        18
+      ],
+      "hook": "What is Grandma's robot listening for?",
+      "line": "Pip guesses. Remi looks.",
+      "captions": {
+        "instagram": "What is Grandma's robot listening for?\nRemi comes to stay at Grandma's. Pip sits at the kitchen window and doesn't even turn around. \"Shh. Listen.\"\nPip names birds by their songs. He learned by listening to lots of bird songs, so his guesses are good. Not always right.\nOn the last page it's dusk, a song drifts in, and Pip asks, \"Robin?\" Remi reaches for the binoculars.\nA calm one for a slow holiday morning. Read it quietly, and pause at each bird so your child can guess first.\nPip guesses. Remi looks.\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #PictureBooks #KidLit #AIForKids",
+        "tiktok": "What is Grandma's robot listening for? Remi says hi, and Pip just holds up one mitten: \"Shh. Listen.\" #PipAndRemi #PictureBooks #KidLit",
+        "pinterest_title": "Calm read-aloud picture book about AI for kids 3 to 7: Remi and the AI Bot",
+        "pinterest_description": "Remi comes to stay at Grandma's, where Pip the robot names birds by their songs. His guesses are good, and Remi checks them. Two pages from Remi and the AI Bot, a gentle Pip and Remi picture book for ages 3 to 7, at brightbytestudio.com."
+      }
+    },
+    {
+      "day": "tue",
+      "kind": "episode",
+      "episode": "08-weather",
+      "hook": "How does the weather app know it might rain?",
+      "captions": {
+        "instagram": "How does the weather app know it might rain?\nComputers study what clouds and wind did lots of times before, then make a good guess about tomorrow. A guess, so the umbrella comes too.\nAsk at dinner: what would you pack for a 'maybe rain' day?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #STEMForKids #KidLit #HomeschoolIdeas",
+        "tiktok": "A forecast is a very good guess. Bring the umbrella. #PipAndRemi #STEMForKids #KidLit",
+        "pinterest_title": "How does the weather app know it might rain? A plain answer for kids 3 to 7",
+        "pinterest_description": "Computers study what clouds and wind did before. Then they make a good guess about tomorrow. A guess, so pack the umbrella just in case. The big idea: A forecast is a very good guess. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    },
+    {
+      "day": "sat",
+      "kind": "episode",
+      "episode": "09-translator",
+      "hook": "How can a phone help two friends talk?",
+      "captions": {
+        "instagram": "How can a phone help two friends talk?\nA translator app learned lots of words in two languages. It listens, then says it the other way. The kite part they figured out themselves.\nAsk at dinner: what's a word you'd love to know in another language?\nFree printables and Pip's monthly letter: link in bio.\n#PipAndRemi #AIForKids #KidLit #PictureBooks",
+        "tiktok": "A translator helps two new friends play. #PipAndRemi #AIForKids #KidLit",
+        "pinterest_title": "How can a phone help two friends talk? A plain answer for kids 3 to 7",
+        "pinterest_description": "It learned lots of words in two languages. It listens, then says it the other way. Now two friends can play. The big idea: It helps people understand each other. A short Pip and Remi video for ages 3 to 7. Free printables at brightbytestudio.com/free."
+      }
+    }
+  ]
+}

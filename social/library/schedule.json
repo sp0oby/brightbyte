@@ -7,5 +7,7 @@
   "2026-W50 sat": "05-map-app",
   "2026-W50 tue": "04-router",
   "2026-W51 sat": "07-next-word",
-  "2026-W51 tue": "06-music-app"
+  "2026-W51 tue": "06-music-app",
+  "2026-W52 sat": "09-translator",
+  "2026-W52 tue": "08-weather"
 }

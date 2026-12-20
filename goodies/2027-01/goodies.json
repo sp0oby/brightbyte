@@ -1,0 +1,32 @@
+{
+  "month": "2027-01",
+  "theme": "Mitten or Kitten?",
+  "big_idea": "Voice helpers guess what they hear.",
+  "coloring": {
+    "image": "coloring.png",
+    "title": "Mitten or Kitten?",
+    "pip_line": "Remi said mitten. I heard kitten. So Remi said it again, slowly, and I got it.",
+    "job_id": "4594d47f-54b3-4cdc-80a8-90032b2a3fdd"
+  },
+  "activity": {
+    "title": "The Listening Game",
+    "for_grownups": "Voice helpers, like a kitchen speaker or the microphone button on a phone, turn the sounds you make into words. They learned from lots of recordings of people talking and pick the word that best fits the sounds, so words that sound alike, like mitten and kitten, can trip them up. In this game you play the voice helper and mishear on purpose. Your child catches the mix-up and says it again, slowly and clearly.",
+    "you_need": "6 things from around the house you can name, like a mitten, a hat, a sock, a cup, a spoon and a toy",
+    "steps": [
+      "Set out 6 things you can name, like a mitten, a hat and a cup.",
+      "Your grown-up is the voice helper. Ask for one thing: \"Find the hat.\"",
+      "The helper guesses. Sometimes it hears the wrong word, like \"cat\" for \"hat\".",
+      "Did it get it right? If not, say it again, slowly and clearly.",
+      "Count how many of the 6 the helper got right the first time.",
+      "Now think of two words that sound alike, like mitten and kitten."
+    ],
+    "box_label": "Draw two words that sound alike"
+  },
+  "letter": "Dear friends,\nRemi came in from the snow with one cold hand. \"Pip, find my mitten,\" he said. I heard \"kitten,\" so I brought him Biscuit, the kitten who lives at his house.\nRemi laughed. \"Mitten, not kitten,\" he said again, slowly. I found the mitten by the door.\nVoice helpers guess what they hear. If the guess is wrong, say it again. Your turn. Can you catch a mix-up?",
+  "email": {
+    "subject": "Mitten or Kitten? January's free printable pack",
+    "preview_text": "A coloring page, a letter from Pip, and a listening game about voice helpers.",
+    "body_md": "Hello, and happy new year,\n\nJanuary's pack from Pip's Mail Club is ready: {{PACK_URL}}\n\nInside: a letter from Pip, a snowy coloring page where Pip hears \"kitten\" instead of \"mitten\", and The Listening Game. You play the voice helper and mishear on purpose. Your child catches each mix-up and says it again, slowly and clearly.\n\nThe real thing: voice helpers, like a kitchen speaker or the microphone button on a phone, turn sounds into words by guessing the word that best fits. They learned from lots of recordings of people talking, but words that sound alike can still trip them up. Saying it again, a little slower, often fixes it.\n\nPrint as many copies as you like, for home or for class.\n\nWarmly,\nPip and the Brightbyte team\n\nP.S. Forwarding this to another parent or teacher is welcome. Sign-ups are for grown-ups only."
+  },
+  "web_path": "club/2027-01-78235bec/goodies_pack.pdf"
+}
